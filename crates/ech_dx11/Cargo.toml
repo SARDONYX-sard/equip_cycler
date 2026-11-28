@@ -1,0 +1,16 @@
+[package]
+name                   = "ech_dx11"
+description            = "Dear ImGui Direct3D 11 renderer (game independent)"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies]
+imgui   = { workspace = true }
+rex_com = { workspace = true }
+
+[dependencies.windows-sys]
+workspace = true
+features  = ["Win32_Foundation", "Win32_System_LibraryLoader"]

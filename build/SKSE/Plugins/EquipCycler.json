@@ -1,0 +1,51 @@
+{
+  // trace, debug, info (default), warning, error, off
+  "log_level": "info",
+
+  // Where the hotkey editor is shown.
+  // auto (default): inside SKSE Menu Framework when it is installed, otherwise an own window
+  // own: always an own window
+  // menu_framework: SKSE Menu Framework only
+  "ui_backend": "auto",
+
+  // Translation file: Data/SKSE/Plugins/EquipCycler/translations/<language>.json
+  // Empty (default): the game's language (sLanguage), e.g. "japanese".
+  "language": "",
+
+  // Pixel size of the editor text. Default: 13
+  "menu_font_size": 13,
+
+  // Font file, e.g. "C:/Windows/Fonts/meiryo.ttc".
+  // Empty (default): a Windows font that covers the language (Japanese, Chinese, Korean, ...),
+  // or Dear ImGui's built-in Latin font.
+  "menu_font_file": "",
+
+  // dark (default), light, classic
+  "menu_color_style": "dark",
+
+  // Keys that open/close the editor (with ui_backend menu_framework: the framework menu).
+  // A key set is up to 4 keys pressed together: ["LShift", "\\"]
+  // Double/triple tap: {"keys": ["GamepadBack"], "taps": 2}
+  // Key names: LShift, RCtrl, A, 1, F1, Numpad0, LMouse, MWheelUp, DpadUp, GamepadA, GamepadLT, ...
+  "menu_toggle_keysets": [
+    ["LShift", "\\"],
+    ["RShift", "\\"]
+  ],
+
+  // Show what a hotkey equipped. Default: true
+  "notify_equipset_change": true,
+  // subtitle (default), notification, none
+  "notify_style": "subtitle",
+  // Seconds the subtitle stays. Default: 2.5
+  "notify_duration_secs": 2.5,
+
+  // Max seconds between the taps of a double/triple tap. Default: 0.25
+  // Single-tap bindings of a key that also has a double-tap binding wait this long before firing.
+  "multi_tap_window_secs": 0.25,
+  // Hold a hotkey this long to go back to its first equipset. Default: 0.5
+  "hold_threshold_secs": 0.5,
+
+  // Preset used until one is picked in the editor. Presets are shared by every save:
+  // Data/SKSE/Plugins/EquipCycler/presets/<name>.json
+  "default_preset": "Default"
+}

@@ -1,0 +1,36 @@
+//! HUD feedback after a hotkey activation.
+
+use ech_core::gear::{Gear, GearSlot};
+use ech_core::i18n::Texts;
+use ech_core::settings::NotifyStyle;
+use libskyrim::sdk::ui::notifications;
+
+/// `[L] Iron Sword, [S] Unrelenting Force`
+pub fn equipset_text(equipped: &[Gear], texts: &Texts) -> String {
+    equipped
+        .iter()
+        .map(|g| {
+            let prefix = match g.slot() {
+                GearSlot::Left => texts.get("notify_left"),
+                GearSlot::Right => texts.get("notify_right"),
+                GearSlot::Ammo => texts.get("notify_ammo"),
+                GearSlot::Shout => texts.get("notify_shout"),
+            };
+            let name = crate::gear::gear_name(g).filter(|_| g.extra_name.is_empty()).unwrap_or_else(|| g.display_name());
+            format!("{prefix} {name}")
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+pub fn show(text: &str, style: NotifyStyle) -> bool {
+    match style {
+        NotifyStyle::Subtitle => notifications::queue_subtitle(text),
+        NotifyStyle::Notification => notifications::queue_notification(text),
+        NotifyStyle::None => false,
+    }
+}
+
+pub fn hide_subtitle() {
+    notifications::hide_subtitle();
+}

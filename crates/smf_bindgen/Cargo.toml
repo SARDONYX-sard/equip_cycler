@@ -1,0 +1,11 @@
+[package]
+name                   = "smf_bindgen"
+description            = "Generates the skse_menu_framework Rust bindings from SKSEMenuFramework.h"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies]
+regex = "1.12"

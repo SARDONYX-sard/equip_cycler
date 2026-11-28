@@ -1,0 +1,31 @@
+{
+  "words": [
+    "bindgen",
+    "bitfield",
+    "cdylib",
+    "cimgui",
+    "commonlibsse",
+    "cosave",
+    "Dpad",
+    "DXGI",
+    "equipset",
+    "equipsets",
+    "Gearslot",
+    "imgui",
+    "jsonc",
+    "libskyrim",
+    "nextest",
+    "repr",
+    "RTTI",
+    "serde",
+    "SKSE",
+    "Skyrim",
+    "sLanguage",
+    "Unequip",
+    "VaList",
+    "VTABLE",
+    "VFUNC",
+    "WEAP",
+    "xtask"
+  ]
+}

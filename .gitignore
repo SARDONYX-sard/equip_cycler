@@ -1,0 +1,7 @@
+/target
+# build/ is the mod folder (Data/ layout); only the built binaries are ignored.
+/build/SKSE/Plugins/*.dll
+/build/SKSE/Plugins/*.pdb
+/build/SKSE/Plugins/EquipCycler/presets/
+/build/SKSE/Plugins/EquipCycler/state.json
+/build/SKSE/Plugins/EquipCycler/imgui.ini

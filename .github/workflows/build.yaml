@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  MOD_NAME: EquipCycler
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          # SKSE Menu Framework support (default features): the editor lives in its menu when installed.
+          - suffix: ""
+            flags: ""
+          # Own editor window only.
+          - suffix: "-no-menu-framework"
+            flags: "--no-menu-framework"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-rust
+        with:
+          cache-key: debug${{ matrix.suffix }}
+
+      - name: Build dll
+        run: cargo xtask build --dest-mode root ${{ matrix.flags }}
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ env.MOD_NAME }}${{ matrix.suffix }}
+          path: |
+            ./build/

@@ -1,0 +1,17 @@
+[package]
+name                   = "ech_imgui"
+description            = "Equipment Cycle Hotkeys editor window on Dear ImGui (game independent)"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies]
+ech_core            = { path = "../ech_core" }
+imgui               = { workspace = true }
+skse_menu_framework = { path = "../skse_menu_framework", optional = true }
+
+[features]
+# Draw the editor inside SKSE Menu Framework when it is installed.
+menu-framework = ["dep:skse_menu_framework"]

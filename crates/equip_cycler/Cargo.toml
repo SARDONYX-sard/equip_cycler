@@ -1,0 +1,40 @@
+[package]
+name                   = "equip_cycler"
+description            = "Equipment Cycle Hotkeys for Skyrim, written in Rust"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest    = false
+
+[features]
+default = ["menu-framework"]
+# Draw the editor inside SKSE Menu Framework when it is installed
+# (`ui_backend` in EquipCycler.json). Without it, only the own window exists.
+menu-framework = ["dep:skse_menu_framework", "ech_imgui/menu-framework"]
+
+[dependencies]
+skse_menu_framework = { path = "../skse_menu_framework", optional = true }
+ech_core            = { path = "../ech_core" }
+ech_dx11            = { path = "../ech_dx11" }
+ech_imgui           = { path = "../ech_imgui" }
+imgui               = { workspace = true }
+libskyrim           = { workspace = true }
+serde_json          = { workspace = true }
+
+[dependencies.windows-sys]
+workspace = true
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+winresource = "0.1"

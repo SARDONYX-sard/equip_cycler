@@ -1,0 +1,6 @@
+{
+  "files.associations": {
+    "**/build/SKSE/**/*.json": "jsonc"
+  },
+  "toml.formatter.alignEntries": true
+}

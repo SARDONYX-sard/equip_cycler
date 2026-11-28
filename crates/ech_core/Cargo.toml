@@ -1,0 +1,15 @@
+[package]
+name                   = "ech_core"
+description            = "Equipment Cycle Hotkeys logic that does not depend on the game"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies]
+serde      = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

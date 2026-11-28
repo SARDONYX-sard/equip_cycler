@@ -1,0 +1,12 @@
+[package]
+name                   = "skse_menu_framework"
+description            = "Rust bindings for SKSE Menu Framework (SKSEMenuFramework.dll), generated from SKSEMenuFramework.h"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies.windows-sys]
+workspace = true
+features  = ["Win32_Foundation", "Win32_System_LibraryLoader"]
