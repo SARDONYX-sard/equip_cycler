@@ -68,12 +68,12 @@ checksum = "c00d31b1d19317b4777ec879192d3745bd97d05262b4b19cb1dda284b9d22f19"
 [[package]]
 name = "core-util"
 version = "0.1.0"
-source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=bb47b92#bb47b92931819f58272e75c558c7f34778c12579"
+source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=9fac4fc#9fac4fc5557dc30224b0def4028720478a6a53cb"
 
 [[package]]
 name = "cstd"
 version = "0.1.0"
-source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=bb47b92#bb47b92931819f58272e75c558c7f34778c12579"
+source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=9fac4fc#9fac4fc5557dc30224b0def4028720478a6a53cb"
 dependencies = [
  "core-util",
 ]
@@ -218,7 +218,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 [[package]]
 name = "libskyrim"
 version = "1.1.0"
-source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=bb47b92#bb47b92931819f58272e75c558c7f34778c12579"
+source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=9fac4fc#9fac4fc5557dc30224b0def4028720478a6a53cb"
 dependencies = [
  "bitflags 2.11.0",
  "bytemuck",
@@ -235,7 +235,7 @@ dependencies = [
 [[package]]
 name = "libskyrim-macros"
 version = "0.1.0"
-source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=bb47b92#bb47b92931819f58272e75c558c7f34778c12579"
+source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=9fac4fc#9fac4fc5557dc30224b0def4028720478a6a53cb"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -361,7 +361,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 [[package]]
 name = "rex_com"
 version = "0.1.0"
-source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=bb47b92#bb47b92931819f58272e75c558c7f34778c12579"
+source = "git+https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git?rev=9fac4fc#9fac4fc5557dc30224b0def4028720478a6a53cb"
 
 [[package]]
 name = "scopeguard"

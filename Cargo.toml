@@ -10,8 +10,8 @@ default-members = ["crates/equip_cycler"]
 resolver        = "3"
 
 [workspace.dependencies]
-libskyrim = { git = "https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git", rev = "bb47b92", features = ["se", "ae"] }
-rex_com   = { git = "https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git", rev = "bb47b92" }
+libskyrim = { git = "https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git", rev = "9fac4fc", features = ["se", "ae"] }
+rex_com   = { git = "https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git", rev = "9fac4fc" }
 # libskyrim = { path = "../CommonLib-SkyrimLib/libskyrim", features = ["se", "ae"] }
 # rex_com   = { path = "../CommonLib-SkyrimLib/rex_com" }
 
