@@ -5,7 +5,7 @@ use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
-use ech_core::gear::Gear;
+use ech_core::gear::{Gear, GearSlot};
 use ech_core::equipset::Equipset;
 use ech_imgui::EditorHost;
 use imgui::{BackendFlags, ConfigFlags};
@@ -100,6 +100,24 @@ impl EditorHost for GameHost {
     fn gear_name(&mut self, gear: &Gear) -> Option<String> {
         gear::gear_name(gear)
     }
+
+    fn candidates(&mut self, slot: GearSlot) -> Vec<Gear> {
+        gear::candidates(slot)
+    }
+
+    fn languages(&mut self) -> Vec<String> {
+        let Ok(entries) = std::fs::read_dir(paths::TRANSLATION_DIR) else {
+            return Vec::new();
+        };
+        let mut langs: Vec<String> = entries
+            .filter_map(Result::ok)
+            .map(|e| e.path())
+            .filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("json")))
+            .filter_map(|p| p.file_stem().and_then(|s| s.to_str()).map(str::to_ascii_lowercase))
+            .collect();
+        langs.sort();
+        langs
+    }
 }
 
 extern "C" fn present_thunk(p1: u32) {
@@ -154,6 +172,7 @@ extern "C" fn present_thunk(p1: u32) {
     if let Some(editor) = st.editor.as_mut() {
         editor.draw_window(&ech_imgui::RsGui(ui), &st.texts, &mut GameHost);
     }
+    st.apply_editor_settings();
     let draw_data = rs.imgui.render();
     if let Err(e) = rs.renderer.render(draw_data) {
         skse_error!("ImGui DX11 render failed: {e}");

@@ -84,13 +84,6 @@ pub unsafe fn skse_plugin_rust_entry(skse: &LoadInterface) -> Result<(), ()> {
     Ok(())
 }
 
-/// `sLanguage:General` of the game INI (`ENGLISH`, `JAPANESE`, ...).
-fn game_language() -> Option<String> {
-    let setting = libskyrim::re::get_ini_setting(c"sLanguage:General".as_ptr());
-    let s = unsafe { setting.as_ref() }?.get_string_as_str().trim().to_owned();
-    (!s.is_empty()).then_some(s)
-}
-
 fn register_messages() {
     // Every SKSE plugin is loaded now: pick where the editor lives.
     plugin::on_post_load(|_| {
@@ -101,12 +94,7 @@ fn register_messages() {
     plugin::on_input_loaded(|_| {
         {
             let mut st = state::lock();
-            let language = if st.settings.language.is_empty() {
-                game_language().unwrap_or_else(|| "english".into())
-            } else {
-                st.settings.language.clone()
-            };
-            st.texts = state::load_texts(&language);
+            st.texts = state::load_texts(&state::resolve_language(&st.settings));
             skse_message!("language: {}", st.texts.language);
         }
         if let Err(e) = render::init() {

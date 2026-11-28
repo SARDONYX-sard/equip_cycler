@@ -34,6 +34,18 @@ pub trait Gui {
     /// `width` 0 = fit the label.
     fn button(&self, label: &str, width: f32) -> bool;
     fn arrow_button(&self, id: &str, up: bool) -> bool;
+    /// A button without frame padding (fits in a table row).
+    fn small_button(&self, label: &str) -> bool;
+    fn checkbox(&self, label: &str, value: &mut bool) -> bool;
+    /// `format` is a printf format such as `"%.2f s"`.
+    fn slider_f32(&self, label: &str, value: &mut f32, min: f32, max: f32, format: &str) -> bool;
+
+    /// Pair with [`Gui::end_tab_bar`] when it returns true.
+    fn begin_tab_bar(&self, id: &str) -> bool;
+    fn end_tab_bar(&self);
+    /// Pair with [`Gui::end_tab_item`] when it returns true.
+    fn begin_tab_item(&self, label: &str) -> bool;
+    fn end_tab_item(&self);
     fn radio(&self, label: &str, active: bool) -> bool;
     /// Single-line text input (up to 255 bytes).
     fn input_text(&self, id: &str, hint: &str, value: &mut String) -> bool;
@@ -56,6 +68,10 @@ pub trait Gui {
     fn push_transparent_buttons(&self);
     fn pop_style_color(&self);
     fn push_cell_padding(&self, padding: [f32; 2]);
+    /// Smaller frame padding and item spacing (2 style vars: pop with
+    /// `pop_style_vars(2)`).
+    fn push_compact(&self, frame_padding: [f32; 2], item_spacing: [f32; 2]);
+    fn pop_style_vars(&self, count: usize);
     fn pop_style_var(&self);
     fn begin_disabled(&self, disabled: bool);
     fn end_disabled(&self);
@@ -190,6 +206,47 @@ macro_rules! impl_gui {
                 unsafe { sys::igArrowButton(id.as_ptr(), dir as _) }
             }
 
+            fn small_button(&self, label: &str) -> bool {
+                use $sys as sys;
+                let label = $crate::gui::cs(label);
+                unsafe { sys::igSmallButton(label.as_ptr()) }
+            }
+
+            fn checkbox(&self, label: &str, value: &mut bool) -> bool {
+                use $sys as sys;
+                let label = $crate::gui::cs(label);
+                unsafe { sys::igCheckbox(label.as_ptr(), value) }
+            }
+
+            fn slider_f32(&self, label: &str, value: &mut f32, min: f32, max: f32, format: &str) -> bool {
+                use $sys as sys;
+                let label = $crate::gui::cs(label);
+                let format = $crate::gui::cs(format);
+                unsafe { sys::igSliderFloat(label.as_ptr(), value, min, max, format.as_ptr(), 0) }
+            }
+
+            fn begin_tab_bar(&self, id: &str) -> bool {
+                use $sys as sys;
+                let id = $crate::gui::cs(id);
+                unsafe { sys::igBeginTabBar(id.as_ptr(), 0) }
+            }
+
+            fn end_tab_bar(&self) {
+                use $sys as sys;
+                unsafe { sys::igEndTabBar() }
+            }
+
+            fn begin_tab_item(&self, label: &str) -> bool {
+                use $sys as sys;
+                let label = $crate::gui::cs(label);
+                unsafe { sys::igBeginTabItem(label.as_ptr(), core::ptr::null_mut(), 0) }
+            }
+
+            fn end_tab_item(&self) {
+                use $sys as sys;
+                unsafe { sys::igEndTabItem() }
+            }
+
             fn radio(&self, label: &str, active: bool) -> bool {
                 use $sys as sys;
                 let label = $crate::gui::cs(label);
@@ -304,6 +361,19 @@ macro_rules! impl_gui {
             fn push_cell_padding(&self, p: [f32; 2]) {
                 use $sys as sys;
                 unsafe { sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_CellPadding as _, sys::ImVec2 { x: p[0], y: p[1] }) }
+            }
+
+            fn push_compact(&self, fp: [f32; 2], sp: [f32; 2]) {
+                use $sys as sys;
+                unsafe {
+                    sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_FramePadding as _, sys::ImVec2 { x: fp[0], y: fp[1] });
+                    sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_ItemSpacing as _, sys::ImVec2 { x: sp[0], y: sp[1] });
+                }
+            }
+
+            fn pop_style_vars(&self, count: usize) {
+                use $sys as sys;
+                unsafe { sys::igPopStyleVar(count as _) }
             }
 
             fn pop_style_var(&self) {

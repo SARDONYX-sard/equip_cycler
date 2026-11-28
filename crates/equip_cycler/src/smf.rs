@@ -57,6 +57,7 @@ unsafe extern "system" fn render() {
     if let Some(editor) = st.editor.as_mut() {
         editor.draw_contents(&SmfGui, &st.texts, &mut GameHost);
     }
+    st.apply_editor_settings();
 }
 
 /// Saves and applies the edits when the framework menu closes.

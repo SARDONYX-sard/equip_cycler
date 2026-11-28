@@ -122,7 +122,7 @@ impl State {
             self.store.clone(),
             self.preset.clone(),
             &self.hotkeys,
-            self.settings.hold_threshold_secs,
+            self.settings.clone(),
         ));
         self.ui_input = UiInput { reset: true, ..UiInput::default() };
         self.detector.reset_keys();
@@ -162,6 +162,26 @@ impl State {
         self.rebuild_detector();
         self.detector.reset_keys();
         skse_debug!("editor closed");
+    }
+
+    /// Applies settings edited in the editor and saves `EquipCycler.json`.
+    pub fn apply_editor_settings(&mut self) {
+        let Some(settings) = self.editor.as_mut().and_then(Editor::take_changed_settings) else {
+            return;
+        };
+        let language_changed = settings.language != self.settings.language;
+        self.settings = settings;
+        if language_changed {
+            self.texts = load_texts(&resolve_language(&self.settings));
+        }
+        self.rebuild_detector();
+        if !self.settings.notify_equipset_change && self.clear_notification_at.take().is_some() {
+            notify::hide_subtitle();
+        }
+        match std::fs::write(paths::SETTINGS_PATH, self.settings.to_jsonc()) {
+            Ok(()) => skse_debug!("'{}' saved", paths::SETTINGS_PATH),
+            Err(e) => skse_error!("cannot save '{}': {e}", paths::SETTINGS_PATH),
+        }
     }
 
     pub fn toggle_editor(&mut self) {
@@ -292,6 +312,18 @@ fn import_legacy_profiles() {
             Err(e) => skse_error!("cannot import C++ profile '{name}': {e}"),
         }
     }
+}
+
+/// `settings.language`, or the game's `sLanguage` when empty.
+pub fn resolve_language(settings: &Settings) -> String {
+    if !settings.language.is_empty() {
+        return settings.language.clone();
+    }
+    let setting = libskyrim::re::get_ini_setting(c"sLanguage:General".as_ptr());
+    unsafe { setting.as_ref() }
+        .map(|s| s.get_string_as_str().trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "english".into())
 }
 
 /// Loads `translations/<language>.json`. English when missing.

@@ -5,7 +5,7 @@ use ech_core::equipset::Equipset;
 use ech_core::gear::{EquipItem, FormRef, Gear, GearSlot};
 use libskyrim::re::{
     Actor, ActorEquipManager, BGSEquipSlot, EquipOptions, ExtraDataList, ExtraDataType, ExtraEnchantment,
-    ExtraHealth, ExtraCharge, ExtraTextDisplayData, FormType, PlayerCharacter, SpellItem, TESBoundObject,
+    ExtraHealth, ExtraCharge, ExtraTextDisplayData, FormType, PlayerCharacter, SpellItem, SpellType, TESBoundObject,
     TESDataHandler, TESForm, TESObjectARMO, TESObjectREFR, TESObjectWEAP, TESShout,
 };
 use libskyrim::skse_debug;
@@ -511,4 +511,118 @@ pub fn gear_name(gear: &Gear) -> Option<String> {
     let form = resolve(&gear.form)?;
     let name = form.get_name_as_str();
     Some(if name.is_empty() { "???".to_owned() } else { name.to_owned() })
+}
+
+/// Every inventory item: `(object, total count, extra lists)`.
+fn full_inventory(actor: &Actor) -> Vec<(*mut TESBoundObject, i32, Vec<*mut ExtraDataList>)> {
+    let mut items: Vec<(*mut TESBoundObject, i32, Vec<*mut ExtraDataList>, bool)> = Vec::new();
+    if let Some(changes) = inventory_changes(actor)
+        && let Some(entries) = unsafe { changes.entry_list.as_ref() }
+    {
+        for &entry in entries.iter() {
+            let Some(entry) = (unsafe { entry.as_ref() }) else {
+                continue;
+            };
+            if entry.object.is_null() {
+                continue;
+            }
+            let xls = unsafe { entry.extra_lists.as_ref() }
+                .map(|lists| lists.iter().copied().filter(|xl| !xl.is_null()).collect())
+                .unwrap_or_default();
+            items.push((entry.object, entry.count_delta, xls, entry.is_leveled()));
+        }
+    }
+    if let Some(container) = unsafe { as_refr(actor).get_container().as_mut() } {
+        container.for_each_container_object(|entry| {
+            match items.iter_mut().find(|i| i.0 == entry.obj) {
+                Some(item) if !item.3 => item.1 += entry.count,
+                Some(_) => {}
+                None if !entry.obj.is_null() => items.push((entry.obj, entry.count, Vec::new(), false)),
+                None => {}
+            }
+            libskyrim::re::BSContainerForEachResult::Continue
+        });
+    }
+    items.into_iter().map(|(o, c, x, _)| (o, c, x)).collect()
+}
+
+/// Spells and shouts the player knows: `(spells, shouts)`.
+fn known_magic(actor: &Actor) -> (Vec<*mut SpellItem>, Vec<*mut TESShout>) {
+    let mut spells: Vec<*mut SpellItem> = unsafe { actor.get_actor_runtime_data().added_spells.as_slice() }.to_vec();
+    let mut shouts = Vec::new();
+    if let Some(npc) = unsafe { actor.get_actor_base().as_ref() }
+        && let Some(data) = unsafe { npc.actor_base.spell_list.actor_effects.as_ref() }
+    {
+        if !data.spells.is_null() {
+            spells.extend_from_slice(unsafe { core::slice::from_raw_parts(data.spells, data.num_spells as usize) });
+        }
+        if !data.shouts.is_null() {
+            shouts.extend_from_slice(unsafe { core::slice::from_raw_parts(data.shouts, data.num_shouts as usize) });
+        }
+    }
+    spells.retain(|s| !s.is_null());
+    shouts.retain(|s| !s.is_null());
+    (spells, shouts)
+}
+
+/// What the player could put into `slot`: owned weapons/shields/torches/
+/// scrolls/ammo (one entry per custom name/enchantment) and known spells,
+/// powers and shouts. Sorted by name.
+pub fn candidates(slot: GearSlot) -> Vec<Gear> {
+    let Some(actor) = player_actor() else {
+        return Vec::new();
+    };
+    let left = slot == GearSlot::Left;
+    let mut out: Vec<Gear> = Vec::new();
+    let mut push = |gear: Option<Gear>| {
+        if let Some(g) = gear
+            && g.slot() == slot
+            && !out.contains(&g)
+        {
+            out.push(g);
+        }
+    };
+
+    for (obj, count, xls) in full_inventory(actor) {
+        if count <= 0 {
+            continue;
+        }
+        let Some(form) = (unsafe { obj.cast::<TESForm>().as_ref() }) else {
+            continue;
+        };
+        if !matches!(form.get_form_type(), FormType::Weapon | FormType::Armor | FormType::Light | FormType::Scroll | FormType::Ammo) {
+            continue;
+        }
+        if count - xl_count(&xls) > 0 {
+            push(new_gear(form, left, Extra::default()));
+        }
+        for xl in xls {
+            push(new_gear(form, left, Extra::of(unsafe { xl.as_ref() })));
+        }
+    }
+
+    let (spells, shouts) = known_magic(actor);
+    for spell in spells {
+        // Only castable spells and powers (not abilities, diseases, ...).
+        let castable = unsafe { spell.as_ref() }.is_some_and(|s| {
+            matches!(
+                s.data.spell_type,
+                SpellType::Spell | SpellType::Power | SpellType::LesserPower | SpellType::VoicePower
+            )
+        });
+        if !castable {
+            continue;
+        }
+        if let Some(form) = unsafe { spell.cast::<TESForm>().as_ref() } {
+            push(new_gear(form, left, Extra::default()));
+        }
+    }
+    for shout in shouts {
+        if let Some(form) = unsafe { shout.cast::<TESForm>().as_ref() } {
+            push(new_gear(form, false, Extra::default()));
+        }
+    }
+
+    out.sort_by_cached_key(|g| g.display_name().to_lowercase());
+    out
 }

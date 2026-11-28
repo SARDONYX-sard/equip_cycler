@@ -4,12 +4,13 @@
 use ech_core::combo::KeyCombo;
 use ech_core::editor::{EditorModel, EquipsetUi, SlotChoice, swap_rows};
 use ech_core::equipset::Equipset;
-use ech_core::gear::Gear;
+use ech_core::gear::{Gear, GearSlot};
 use ech_core::hotkeys::Hotkeys;
 use ech_core::i18n::Texts;
 use ech_core::keys::{KEYCODE_NAMES, KeyCode};
 use ech_core::presets::{PresetStore, normalize_name};
 use ech_core::recorder::{RecordResult, Recorder};
+use ech_core::settings::{NotifyStyle, Settings};
 use crate::gui::Gui;
 
 /// Game callbacks used by the editor.
@@ -19,6 +20,10 @@ pub trait EditorHost {
     /// Display name of `gear` in the current game, `None` when its form
     /// cannot be found (missing plugin, another save's dynamic form).
     fn gear_name(&mut self, gear: &Gear) -> Option<String>;
+    /// Gear the player owns or knows that fits `slot` (equipset choices).
+    fn candidates(&mut self, slot: GearSlot) -> Vec<Gear>;
+    /// Languages with a translation file (lowercase, without `.json`).
+    fn languages(&mut self) -> Vec<String>;
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -58,7 +63,14 @@ pub struct Editor {
     open_confirm_popup: bool,
     recording: Option<Recording>,
     presets_cache: Option<Vec<String>>,
-    hold_threshold: f64,
+    /// Equipset choices per slot index with labels, built when first needed.
+    candidates: [Option<Vec<(Gear, String)>>; 4],
+    /// Search text of the equipset choice lists.
+    filter: String,
+    languages: Option<Vec<String>>,
+    /// Live-editable settings (Settings tab).
+    settings: Settings,
+    settings_changed: bool,
     open: bool,
 }
 
@@ -72,7 +84,7 @@ pub struct Finished {
 
 impl Editor {
     /// `hotkeys` is the runtime state of `preset`.
-    pub fn new(store: PresetStore, preset: String, hotkeys: &Hotkeys, hold_threshold: f64) -> Self {
+    pub fn new(store: PresetStore, preset: String, hotkeys: &Hotkeys, settings: Settings) -> Self {
         Self {
             store,
             name_input: preset.clone(),
@@ -85,9 +97,18 @@ impl Editor {
             open_confirm_popup: false,
             recording: None,
             presets_cache: None,
-            hold_threshold,
+            candidates: Default::default(),
+            filter: String::new(),
+            languages: None,
+            settings,
+            settings_changed: false,
             open: true,
         }
+    }
+
+    /// Settings changed in the Settings tab since the last call.
+    pub fn take_changed_settings(&mut self) -> Option<Settings> {
+        std::mem::take(&mut self.settings_changed).then(|| self.settings.clone())
     }
 
     /// False once the window's close button was clicked.
@@ -277,21 +298,34 @@ impl Editor {
     /// Draws the editor into the current window (e.g. a SKSE Menu Framework
     /// section).
     pub fn draw_contents(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
-        self.draw_preset_bar(gui, texts);
-        gui.separator();
+        // Tighter rows than the default style (SKSE Menu Framework's is roomy).
+        gui.push_compact(COMPACT_FRAME_PADDING, COMPACT_ITEM_SPACING);
+        if gui.begin_tab_bar("##tabs") {
+            if gui.begin_tab_item(texts.get("tab_hotkeys")) {
+                self.draw_preset_bar(gui, texts);
+                gui.separator();
 
-        let avail = gui.content_avail();
-        if gui.begin_child("hotkey_list", [(avail[0] * 0.3).max(160.0), 0.0], true) {
-            self.draw_hotkey_list(gui, texts);
+                let avail = gui.content_avail();
+                if gui.begin_child("hotkey_list", [(avail[0] * 0.25).max(140.0), 0.0], true) {
+                    self.draw_hotkey_list(gui, texts);
+                }
+                gui.end_child();
+                gui.same_line();
+                if gui.begin_child("hotkey_in_focus", [0.0, 0.0], false) && self.model.focus < self.model.hotkeys.len() {
+                    self.draw_keysets(gui, texts);
+                    gui.dummy([0.0, gui.text_line_height() * 0.5]);
+                    self.draw_equipsets(gui, texts, host);
+                }
+                gui.end_child();
+                gui.end_tab_item();
+            }
+            if gui.begin_tab_item(texts.get("tab_settings")) {
+                self.draw_settings(gui, texts, host);
+                gui.end_tab_item();
+            }
+            gui.end_tab_bar();
         }
-        gui.end_child();
-        gui.same_line();
-        if gui.begin_child("hotkey_in_focus", [0.0, 0.0], false) && self.model.focus < self.model.hotkeys.len() {
-            self.draw_keysets(gui, texts);
-            gui.dummy([0.0, gui.text_line_height()]);
-            self.draw_equipsets(gui, texts, host);
-        }
-        gui.end_child();
+        gui.pop_style_vars(2);
 
         self.draw_confirm_popup(gui, texts);
         self.draw_status_popup(gui);
@@ -454,27 +488,60 @@ impl Editor {
 
         let unbound = texts.get("unbound");
         let tap_labels = [texts.get("taps_1"), texts.get("taps_2"), texts.get("taps_3")];
+        let taps_width = tap_labels.iter().map(|l| gui.text_width(l)).fold(0.0, f32::max) + 16.0;
         let len = self.model.hotkeys[focus].keysets.len();
         let mut op = None;
         let mut start_recording = None;
 
-        // 4 keys + taps + record
-        if begin_table(gui, "keyset_table", &["", "", "", "", "", ""]) {
+        // One row per combo: [keys (click to record)] [taps] [edit keys] [controls]
+        if begin_table(gui, "keyset_table", &["", "", ""]) {
             for row in 0..len {
                 gui.push_id(row);
                 gui.table_next_row();
+
+                gui.table_set_column(0);
                 let recording_row = self.recording.as_ref().filter(|r| r.hotkey == focus && r.keyset == row);
                 if let Some(rec) = recording_row {
-                    gui.table_set_column(0);
                     let peak = rec.recorder.peak().display();
                     let label = if peak.is_empty() { texts.get("recording").to_owned() } else { peak };
                     gui.text_colored([1.0, 0.8, 0.2, 1.0], &label);
                 } else {
-                    let combo = &mut self.model.hotkeys[focus].keysets[row];
+                    let display = self.model.hotkeys[focus].keysets[row].display();
+                    let label = if display.is_empty() { unbound.to_owned() } else { display };
+                    if gui.button(&format!("{label}##record"), gui.content_avail()[0]) {
+                        start_recording = Some(row);
+                    }
+                    if gui.is_item_hovered() {
+                        gui.tooltip(texts.get("record_hint"));
+                    }
+                }
+
+                // Tap count.
+                gui.table_set_column(1);
+                gui.set_next_item_width(taps_width);
+                let combo = &mut self.model.hotkeys[focus].keysets[row];
+                let taps = combo.taps() as usize;
+                if gui.begin_combo("##taps", tap_labels[taps - 1], false) {
+                    for (i, label) in tap_labels.iter().enumerate() {
+                        if gui.selectable(label, i + 1 == taps) {
+                            *combo = combo.with_taps(i as u8 + 1);
+                        }
+                    }
+                    gui.end_combo();
+                }
+
+                // Pick keys from lists (for keys that are hard to press).
+                gui.table_set_column(2);
+                if gui.small_button("...") {
+                    gui.open_popup("##edit_keys");
+                }
+                if gui.is_item_hovered() {
+                    gui.tooltip(texts.get("edit_keys"));
+                }
+                if gui.begin_popup("##edit_keys") {
                     for col in 0..4 {
-                        gui.table_set_column(col);
-                        gui.set_next_item_width(gui.content_avail()[0]);
                         gui.push_id(col);
+                        gui.set_next_item_width(gui.text_width("M") * 12.0);
                         let current = combo.keys().get(col).copied();
                         let preview = current.map_or(unbound, |k| KEYCODE_NAMES[k as usize]);
                         if gui.begin_combo("##key", preview, true) {
@@ -496,29 +563,14 @@ impl Editor {
                             gui.end_combo();
                         }
                         gui.pop_id();
-                    }
-                }
-
-                // Tap count.
-                gui.table_set_column(4);
-                gui.set_next_item_width(gui.content_avail()[0]);
-                let combo = &mut self.model.hotkeys[focus].keysets[row];
-                let taps = combo.taps() as usize;
-                if gui.begin_combo("##taps", tap_labels[taps - 1], false) {
-                    for (i, label) in tap_labels.iter().enumerate() {
-                        if gui.selectable(label, i + 1 == taps) {
-                            *combo = combo.with_taps(i as u8 + 1);
+                        if col < 3 {
+                            gui.same_line();
                         }
                     }
-                    gui.end_combo();
+                    gui.end_popup();
                 }
 
-                gui.table_set_column(5);
-                if gui.button(texts.get("record"), gui.content_avail()[0]) {
-                    start_recording = Some(row);
-                }
-
-                gui.table_set_column(6);
+                gui.table_set_column(3);
                 op = row_controls(gui, row, len).or(op);
                 gui.pop_id();
             }
@@ -545,7 +597,78 @@ impl Editor {
             let row = self.model.hotkeys[focus].keysets.len() - 1;
             self.recording = Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
         }
-        gui.text_disabled(&texts.fmt("hold_hint", &[("secs", &format!("{}", self.hold_threshold))]));
+        gui.text_disabled(&texts.fmt("hold_hint", &[("secs", &format!("{:.2}", self.settings.hold_threshold_secs))]));
+    }
+
+    fn draw_settings(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
+        let languages = self.languages.get_or_insert_with(|| host.languages()).clone();
+        let s = &mut self.settings;
+        let mut changed = false;
+
+        gui.text(texts.get("settings_language_section"));
+        gui.separator();
+        let auto = texts.get("language_auto");
+        let current = if s.language.is_empty() { auto } else { s.language.as_str() };
+        gui.set_next_item_width(gui.text_width("M") * 12.0);
+        if gui.begin_combo(texts.get("settings_language"), current, false) {
+            if gui.selectable(auto, s.language.is_empty()) {
+                s.language.clear();
+                changed = true;
+            }
+            for lang in std::iter::once("english".to_owned()).chain(languages.into_iter().filter(|l| l != "english")) {
+                if gui.selectable(&lang, s.language == lang) {
+                    s.language = lang;
+                    changed = true;
+                }
+            }
+            gui.end_combo();
+        }
+        gui.text_disabled(texts.get("settings_language_hint"));
+
+        gui.dummy([0.0, gui.text_line_height() * 0.5]);
+
+        gui.text(texts.get("settings_notify_section"));
+        gui.separator();
+        changed |= gui.checkbox(texts.get("settings_notify"), &mut s.notify_equipset_change);
+        gui.begin_disabled(!s.notify_equipset_change);
+        let styles = [
+            (NotifyStyle::Subtitle, texts.get("notify_style_subtitle")),
+            (NotifyStyle::Notification, texts.get("notify_style_notification")),
+        ];
+        let current = styles.iter().find(|(st, _)| *st == s.notify_style).map_or(styles[0].1, |(_, l)| l);
+        gui.set_next_item_width(gui.text_width("M") * 12.0);
+        if gui.begin_combo(texts.get("settings_notify_style"), current, false) {
+            for (style, label) in styles {
+                if gui.selectable(label, style == s.notify_style) {
+                    s.notify_style = style;
+                    changed = true;
+                }
+            }
+            gui.end_combo();
+        }
+        gui.set_next_item_width(gui.text_width("M") * 12.0);
+        changed |= gui.slider_f32(texts.get("settings_notify_duration"), &mut s.notify_duration_secs, 0.5, 10.0, "%.1f s");
+        gui.end_disabled();
+
+        gui.dummy([0.0, gui.text_line_height() * 0.5]);
+        gui.text(texts.get("settings_input_section"));
+        gui.separator();
+        let mut tap = s.multi_tap_window_secs as f32;
+        gui.set_next_item_width(gui.text_width("M") * 12.0);
+        if gui.slider_f32(texts.get("settings_tap_window"), &mut tap, 0.05, 1.0, "%.2f s") {
+            s.multi_tap_window_secs = f64::from(tap);
+            changed = true;
+        }
+        let mut hold = s.hold_threshold_secs as f32;
+        gui.set_next_item_width(gui.text_width("M") * 12.0);
+        if gui.slider_f32(texts.get("settings_hold"), &mut hold, 0.1, 3.0, "%.2f s") {
+            s.hold_threshold_secs = f64::from(hold);
+            changed = true;
+        }
+
+        gui.dummy([0.0, gui.text_line_height() * 0.5]);
+        gui.text_disabled(texts.get("settings_file_hint"));
+        self.settings_changed |= changed;
     }
 
     #[allow(clippy::needless_range_loop)] // rows are edited in place
@@ -592,12 +715,48 @@ impl Editor {
                                 gui.set_item_default_focus();
                             }
                         }
+
+                        // Owned / known gear, searchable.
+                        gui.separator();
+                        gui.set_next_item_width(gui.content_avail()[0].max(gui.text_width("M") * 14.0));
+                        gui.input_text("##filter", texts.get("search_hint"), &mut self.filter);
+                        let cands = self.candidates[col].get_or_insert_with(|| {
+                            host.candidates(GearSlot::ALL[col])
+                                .into_iter()
+                                .map(|g| {
+                                    let label = g.display_name();
+                                    (g, label)
+                                })
+                                .collect()
+                        });
+                        let needle = self.filter.to_lowercase();
+                        let mut shown = 0;
+                        for (i, (gear, label)) in cands.iter().enumerate() {
+                            if !needle.is_empty() && !label.to_lowercase().contains(&needle) {
+                                continue;
+                            }
+                            shown += 1;
+                            if shown > MAX_CANDIDATES {
+                                gui.text_disabled("...");
+                                break;
+                            }
+                            let selected = choice == SlotChoice::Gear && slot_ui.gear.as_ref() == Some(gear);
+                            if gui.selectable(&format!("{label}##cand{i}"), selected) {
+                                slot_ui.gear = Some(gear.clone());
+                                slot_ui.choice = SlotChoice::Gear;
+                                self.filter.clear();
+                            }
+                        }
+                        if cands.is_empty() {
+                            gui.text_disabled(texts.get("no_candidates"));
+                        }
                         gui.end_combo();
                     }
+                    // Columns are narrow: the full name is in the tooltip.
                     if gui.is_item_hovered()
                         && let Some(g) = &slot_ui.gear
                     {
-                        gui.tooltip(&g.form.to_string());
+                        gui.tooltip(&format!("{}\n{}", gear_label.as_deref().unwrap_or_default(), g.form));
                     }
                     gui.pop_id();
                 }
@@ -635,7 +794,11 @@ fn gear_label(gear: &Gear, texts: &Texts, host: &mut dyn EditorHost) -> String {
     }
 }
 
-const CELL_PADDING: [f32; 2] = [2.0, 4.0];
+const CELL_PADDING: [f32; 2] = [2.0, 2.0];
+/// Rows shown in an equipset choice list (narrow it down with the search).
+const MAX_CANDIDATES: usize = 200;
+const COMPACT_FRAME_PADDING: [f32; 2] = [4.0, 2.0];
+const COMPACT_ITEM_SPACING: [f32; 2] = [4.0, 3.0];
 
 /// A table with `headers.len()` data columns plus a fixed controls column.
 /// Pair with [`end_table`] when it returns true.
@@ -670,7 +833,7 @@ fn row_controls(gui: &dyn Gui, row: usize, len: usize) -> Option<RowOp> {
         op = Some(RowOp::Down(row));
     }
     gui.same_line_tight();
-    if gui.button("X", 0.0) {
+    if gui.small_button("X") {
         op = Some(RowOp::Remove(row));
     }
     gui.pop_style_color();
