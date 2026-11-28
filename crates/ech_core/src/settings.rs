@@ -1,10 +1,15 @@
 //! Global settings (`EquipCycler.json`). Every field is optional in the file.
+//!
+//! The file is not shipped: the plugin writes it on first start with
+//! [`Settings::to_jsonc`] (comments included), taking the values of the C++
+//! `EquipmentCycleHotkeys.json` when there is one. The C++ keys are a subset
+//! of these, so that file also parses as [`Settings`].
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::combo::KeyCombo;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum NotifyStyle {
     /// Subtitle above the crosshair (C++ behavior).
@@ -16,7 +21,7 @@ pub enum NotifyStyle {
 }
 
 /// Where the editor is drawn.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum UiBackend {
     /// SKSE Menu Framework when installed, otherwise the own window.
@@ -28,7 +33,7 @@ pub enum UiBackend {
     MenuFramework,
 }
 
-#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
     /// trace, debug, info, warning, error, off
@@ -82,9 +87,13 @@ impl Default for Settings {
     }
 }
 
+fn json<T: Serialize + ?Sized>(v: &T) -> String {
+    serde_json::to_string(v).unwrap_or_default()
+}
+
 impl Settings {
-    /// Parses JSONC; invalid fields make the whole file fall back to defaults
-    /// (reported through the error).
+    /// Parses JSONC (also the C++ `EquipmentCycleHotkeys.json`). Out-of-range
+    /// values are clamped; a malformed file is an error.
     pub fn from_jsonc(src: &str) -> Result<Self, serde_json::Error> {
         let mut s: Self = crate::jsonc::from_str(src)?;
         s.menu_toggle_keysets.retain(|k| !k.is_empty());
@@ -98,10 +107,92 @@ impl Settings {
         }
         Ok(s)
     }
+
+    /// The settings file with an explanation of every field.
+    pub fn to_jsonc(&self) -> String {
+        let defaults = Self::default();
+        let keysets = if self.menu_toggle_keysets.is_empty() {
+            "[]".to_owned()
+        } else {
+            let rows: Vec<String> = self.menu_toggle_keysets.iter().map(|k| format!("        {},\n", json(k))).collect();
+            format!("[\n{}    ]", rows.concat())
+        };
+        let d_keysets: Vec<String> = defaults.menu_toggle_keysets.iter().map(KeyCombo::display).collect();
+        format!(
+            r#"{{
+    // trace, debug, info (default), warning, error, off
+    "log_level": {log_level},
+
+    // Where the hotkey editor is shown.
+    // auto (default): inside SKSE Menu Framework when it is installed, otherwise an own window
+    // own: always an own window
+    // menu_framework: SKSE Menu Framework only
+    "ui_backend": {ui_backend},
+
+    // Translation file: Data/SKSE/Plugins/EquipCycler/translations/<language>.json
+    // Empty (default): the game's language (sLanguage), e.g. "japanese".
+    "language": {language},
+
+    // Pixel size of the editor text. Default: {d_font_size}
+    "menu_font_size": {font_size},
+
+    // Font file, e.g. "C:/Windows/Fonts/meiryo.ttc".
+    // Empty (default): a Windows font that covers the language (Japanese, Chinese, Korean, ...),
+    // or Dear ImGui's built-in Latin font.
+    "menu_font_file": {font_file},
+
+    // dark (default), light, classic
+    "menu_color_style": {color_style},
+
+    // Keys that open/close the editor (with SKSE Menu Framework: its menu). Default: {d_keysets}
+    // A key set is up to 4 keys pressed together: ["LShift", "\\"]
+    // Double/triple tap: {{"keys": ["GamepadBack"], "taps": 2}}
+    // Key names: LShift, RCtrl, A, 1, F1, Numpad0, LMouse, MWheelUp, DpadUp, GamepadA, GamepadLT, ...
+    "menu_toggle_keysets": {keysets},
+
+    // Show what a hotkey equipped. Default: true
+    "notify_equipset_change": {notify},
+    // subtitle (default), notification, none
+    "notify_style": {notify_style},
+    // Seconds the subtitle stays. Default: {d_notify_secs}
+    "notify_duration_secs": {notify_secs},
+
+    // Max seconds between the taps of a double/triple tap. Default: {d_tap}
+    // Single-tap bindings of a key that also has a double-tap binding wait this long before firing.
+    "multi_tap_window_secs": {tap},
+    // Hold a hotkey this long to go back to its first equipset. Default: {d_hold}
+    "hold_threshold_secs": {hold},
+
+    // Preset used until one is picked in the editor. Presets are shared by every save:
+    // Data/SKSE/Plugins/EquipCycler/presets/<name>.json
+    "default_preset": {default_preset},
+}}
+"#,
+            log_level = json(&self.log_level),
+            ui_backend = json(&self.ui_backend),
+            language = json(&self.language),
+            d_font_size = defaults.menu_font_size,
+            font_size = json(&self.menu_font_size),
+            font_file = json(&self.menu_font_file),
+            color_style = json(&self.menu_color_style),
+            d_keysets = d_keysets.join(", "),
+            notify = json(&self.notify_equipset_change),
+            notify_style = json(&self.notify_style),
+            d_notify_secs = defaults.notify_duration_secs,
+            notify_secs = json(&self.notify_duration_secs),
+            d_tap = defaults.multi_tap_window_secs,
+            tap = json(&self.multi_tap_window_secs),
+            d_hold = defaults.hold_threshold_secs,
+            hold = json(&self.hold_threshold_secs),
+            default_preset = json(&self.default_preset),
+        )
+    }
 }
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
+
     use super::*;
 
     #[test]
@@ -117,5 +208,44 @@ mod tests {
         assert_eq!(s.menu_toggle_keysets.len(), 2);
         assert_eq!(s.notify_style, NotifyStyle::Notification);
         assert_eq!(s.menu_font_size, 13.0);
+    }
+
+    #[test]
+    fn template_round_trips() {
+        assert_eq!(Settings::from_jsonc(&Settings::default().to_jsonc()).unwrap(), Settings::default());
+        let custom = Settings {
+            menu_font_file: "C:\\Windows\\Fonts\\a \"b\".ttc".into(),
+            menu_toggle_keysets: vec![KeyCombo::new(&[279, 276], 1), KeyCombo::new(&[271], 2)],
+            notify_style: NotifyStyle::None,
+            ui_backend: UiBackend::MenuFramework,
+            ..Settings::default()
+        };
+        assert_eq!(Settings::from_jsonc(&custom.to_jsonc()).unwrap(), custom);
+        let empty = Settings { menu_toggle_keysets: Vec::new(), ..Settings::default() };
+        assert_eq!(Settings::from_jsonc(&empty.to_jsonc()).unwrap(), empty);
+    }
+
+    #[test]
+    fn reads_cpp_settings() {
+        // The C++ EquipmentCycleHotkeys.json (comments trimmed).
+        let src = r#"{
+            // trace
+            "log_level": "critical",
+            "menu_font_size": 13,
+            // Path to a font file, for example "C:/Windows/Fonts/arial.ttf" or "C:\\Windows\\Fonts\\arial.ttf".
+            "menu_font_file": "C:/Windows/Fonts/BIZ-UDMinchoM.ttc",
+            "menu_color_style": "dark",
+            // Default: Shift+\
+            "menu_toggle_keysets": [
+                ["GamepadY", "GamepadA"]
+            ],
+            "notify_equipset_change": false,
+        }"#;
+        let s = Settings::from_jsonc(src).unwrap();
+        assert_eq!(s.log_level, "critical");
+        assert_eq!(s.menu_font_file, "C:/Windows/Fonts/BIZ-UDMinchoM.ttc");
+        assert_eq!(s.menu_toggle_keysets, vec![KeyCombo::new(&[279, 276], 1)]);
+        assert!(!s.notify_equipset_change);
+        assert_eq!(s.ui_backend, UiBackend::Auto);
     }
 }

@@ -19,6 +19,9 @@ Bind equipsets (left/right hand, ammo, voice) to hotkeys and cycle through them.
   game's language. A Windows font is used automatically for CJK text.
 - **SKSE Menu Framework.** When installed, the editor is a section of its menu instead of a
   separate window (`ui_backend` in `EquipCycler.json`).
+- **Migration.** On first start `EquipCycler.json` is created from the C++
+  `EquipmentCycleHotkeys.json` when present, and C++ profiles
+  (`EquipmentCycleHotkeys/*.json`) are imported as presets.
 
 ## Install
 
@@ -29,7 +32,7 @@ Requires [SKSE](https://skse.silverlock.org/) and
 ```text
 SKSE/Plugins/equip_cycler.dll
 SKSE/Plugins/equip_cycler.pdb                 # optional, for crash loggers
-SKSE/Plugins/EquipCycler.json                 # settings (comments allowed)
+SKSE/Plugins/EquipCycler.json                 # settings, created on first start (comments allowed)
 SKSE/Plugins/EquipCycler/translations/*.json
 SKSE/Plugins/EquipCycler/presets/*.json       # created in game
 ```

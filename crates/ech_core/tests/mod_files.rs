@@ -1,13 +1,6 @@
 //! The files shipped in `build/` (the mod folder) parse and match the code.
 
 use ech_core::i18n::{DEFAULTS, Texts};
-use ech_core::settings::Settings;
-
-#[test]
-fn sample_settings_equal_defaults() {
-    let src = include_str!("../../../build/SKSE/Plugins/EquipCycler.json");
-    assert_eq!(Settings::from_jsonc(src).unwrap(), Settings::default());
-}
 
 #[test]
 fn translations_use_known_keys() {

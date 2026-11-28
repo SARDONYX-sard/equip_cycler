@@ -235,6 +235,10 @@ pub fn save_app_state(app: &AppState) {
 }
 
 /// Reads `EquipCycler.json`; defaults when missing or invalid.
+///
+/// The file is not shipped: when it is missing it is created, with the values
+/// of the C++ `EquipmentCycleHotkeys.json` if present, and the C++ profiles
+/// are imported as presets. A file that exists is never overwritten.
 pub fn load_settings() -> Settings {
     match std::fs::read_to_string(paths::SETTINGS_PATH) {
         Ok(src) => Settings::from_jsonc(&src).unwrap_or_else(|e| {
@@ -242,8 +246,50 @@ pub fn load_settings() -> Settings {
             Settings::default()
         }),
         Err(_) => {
-            skse_message!("'{}' not found, using default settings", paths::SETTINGS_PATH);
-            Settings::default()
+            let settings = match std::fs::read_to_string(paths::LEGACY_SETTINGS_PATH) {
+                Ok(src) => match Settings::from_jsonc(&src) {
+                    Ok(s) => {
+                        skse_message!("settings migrated from '{}'", paths::LEGACY_SETTINGS_PATH);
+                        s
+                    }
+                    Err(e) => {
+                        skse_warning!("'{}' cannot be parsed ({e}), using default settings", paths::LEGACY_SETTINGS_PATH);
+                        Settings::default()
+                    }
+                },
+                Err(_) => Settings::default(),
+            };
+            match std::fs::write(paths::SETTINGS_PATH, settings.to_jsonc()) {
+                Ok(()) => skse_message!("'{}' created", paths::SETTINGS_PATH),
+                Err(e) => skse_error!("cannot create '{}': {e}", paths::SETTINGS_PATH),
+            }
+            import_legacy_profiles();
+            settings
+        }
+    }
+}
+
+/// Copies the C++ profiles (`EquipmentCycleHotkeys/*.json`, same format) into
+/// the presets, skipping ones already present with the same hotkeys.
+fn import_legacy_profiles() {
+    let legacy = PresetStore::new(paths::LEGACY_PROFILE_DIR);
+    let store = PresetStore::new(paths::PRESET_DIR);
+    for name in legacy.list().unwrap_or_default() {
+        let hotkeys = match legacy.load(&name) {
+            Ok(h) if !h.is_empty() => h,
+            Ok(_) => continue,
+            Err(e) => {
+                skse_warning!("cannot read C++ profile '{name}': {e}");
+                continue;
+            }
+        };
+        if store.find_equal(&hotkeys).is_some() {
+            continue;
+        }
+        let target = store.unique_name(&name);
+        match store.save(&target, &hotkeys) {
+            Ok(()) => skse_message!("C++ profile '{name}' imported as preset '{target}'"),
+            Err(e) => skse_error!("cannot import C++ profile '{name}': {e}"),
         }
     }
 }
