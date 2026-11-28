@@ -4,16 +4,20 @@
 
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-use ech_core::detector::Fired;
-use ech_core::keys::Key;
-use libskyrim::re::{
-    BSTEventSource, ButtonEvent, CharEvent, ControlMap, INPUT_DEVICE, INPUT_EVENT_TYPE, InputEvent, MouseMoveEvent, UI,
+use ech_core::{detector::Fired, keys::Key};
+use libskyrim::{
+    re::{
+        BSTEventSource, ButtonEvent, CharEvent, ControlMap, INPUT_DEVICE, INPUT_EVENT_TYPE,
+        InputEvent, MouseMoveEvent, UI,
+    },
+    relocation::RelocationID,
+    sdk::gameplay::input::top_context_is_gameplay,
 };
-use libskyrim::relocation::RelocationID;
-use libskyrim::sdk::gameplay::input::top_context_is_gameplay;
 
-use crate::hooks::write_thunk_call;
-use crate::state::{self, Action};
+use crate::{
+    hooks::write_thunk_call,
+    state::{self, Action},
+};
 
 /// Whether hotkeys may equip now: unpaused gameplay with fighting controls.
 pub fn accepting_input() -> bool {
@@ -45,13 +49,24 @@ static DISPATCH_INPUT_EVENT: AtomicUsize = AtomicUsize::new(0);
 pub fn install() {
     let caller = RelocationID::new(67315, 68617).address();
     if caller != 0 {
-        write_thunk_call("InputDispatch", caller + 0x7B, dispatch_input_event as *const () as usize, &DISPATCH_INPUT_EVENT);
+        write_thunk_call(
+            "InputDispatch",
+            caller + 0x7B,
+            dispatch_input_event as *const () as usize,
+            &DISPATCH_INPUT_EVENT,
+        );
     }
 }
 
-extern "C" fn dispatch_input_event(dispatcher: *mut BSTEventSource<*mut InputEvent>, events: *mut *mut InputEvent) {
-    let original: DispatchInputEvent =
-        unsafe { core::mem::transmute::<usize, DispatchInputEvent>(DISPATCH_INPUT_EVENT.load(Ordering::Acquire)) };
+extern "C" fn dispatch_input_event(
+    dispatcher: *mut BSTEventSource<*mut InputEvent>,
+    events: *mut *mut InputEvent,
+) {
+    let original: DispatchInputEvent = unsafe {
+        core::mem::transmute::<usize, DispatchInputEvent>(
+            DISPATCH_INPUT_EVENT.load(Ordering::Acquire),
+        )
+    };
     if !events.is_null() && unsafe { process(events) } {
         // Swallow everything while the editor is open.
         let mut empty: *mut InputEvent = core::ptr::null_mut();

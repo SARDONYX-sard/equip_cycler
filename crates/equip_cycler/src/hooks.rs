@@ -2,8 +2,7 @@
 
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-use libskyrim::relocation;
-use libskyrim::skse_error;
+use libskyrim::{relocation, skse_error};
 
 /// Installs a 5-byte `call` hook only when the patch site really is an
 /// `E8 rel32`, so an unknown runtime is logged instead of corrupting code.

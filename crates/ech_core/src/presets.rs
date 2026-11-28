@@ -1,8 +1,10 @@
 //! Presets: named hotkey sets stored as `<dir>/<name>.json`, shared by every
 //! save. The active one is recorded in [`AppState`].
 
-use std::io;
-use std::path::{Path, PathBuf};
+use std::{
+    io,
+    path::{Path, PathBuf},
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -35,7 +37,9 @@ impl AppState {
 pub fn normalize_name(name: &str) -> Option<String> {
     let cleaned: String = name
         .chars()
-        .filter(|c| !c.is_control() && !matches!(c, '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*'))
+        .filter(|c| {
+            !c.is_control() && !matches!(c, '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*')
+        })
         .take(MAX_NAME_CHARS)
         .collect();
     let trimmed = cleaned.trim().trim_end_matches('.').trim();
@@ -140,9 +144,7 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
-    use crate::combo::KeyCombo;
-use crate::keys::Key;
-    use crate::hotkeys::Hotkey;
+    use crate::{combo::KeyCombo, hotkeys::Hotkey, keys::Key};
 
     #[test]
     fn normalizes_names() {
@@ -166,7 +168,11 @@ use crate::keys::Key;
         assert!(store.load("missing").unwrap().is_empty());
 
         let hk = Hotkeys::new(
-            vec![Hotkey { name: "x".into(), keysets: vec![KeyCombo::new(&[Key::Digit1], 2)], ..Default::default() }],
+            vec![Hotkey {
+                name: "x".into(),
+                keysets: vec![KeyCombo::new(&[Key::Digit1], 2)],
+                ..Default::default()
+            }],
             None,
         );
         store.save("b", &hk).unwrap();

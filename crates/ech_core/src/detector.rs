@@ -10,8 +10,7 @@
 //! - **Hold**: keeping the chord held for the hold threshold after its last
 //!   tap fires [`Gesture::Hold`] for that tap count.
 
-use crate::combo::KeyCombo;
-use crate::keys::Key;
+use crate::{combo::KeyCombo, keys::Key};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Gesture {
@@ -70,7 +69,13 @@ impl<A: Copy> Default for ComboDetector<A> {
 
 impl<A: Copy> ComboDetector<A> {
     pub fn new(tap_window: f64, hold_threshold: f64) -> Self {
-        Self { bindings: Vec::new(), held: Vec::new(), states: Vec::new(), tap_window, hold_threshold }
+        Self {
+            bindings: Vec::new(),
+            held: Vec::new(),
+            states: Vec::new(),
+            tap_window,
+            hold_threshold,
+        }
     }
 
     /// Adds a binding. Empty combos are ignored.

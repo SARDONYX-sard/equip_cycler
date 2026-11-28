@@ -7,8 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::combo::KeyCombo;
-use crate::keys::Key;
+use crate::{combo::KeyCombo, keys::Key};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
@@ -77,7 +76,10 @@ impl Default for Settings {
             menu_font_size: 13.0,
             menu_font_file: String::new(),
             menu_color_style: "dark".into(),
-            menu_toggle_keysets: vec![KeyCombo::new(&[Key::LShift, Key::Backslash], 1), KeyCombo::new(&[Key::RShift, Key::Backslash], 1)],
+            menu_toggle_keysets: vec![
+                KeyCombo::new(&[Key::LShift, Key::Backslash], 1),
+                KeyCombo::new(&[Key::RShift, Key::Backslash], 1),
+            ],
             notify_equipset_change: true,
             notify_style: NotifyStyle::Subtitle,
             notify_duration_secs: 2.5,
@@ -115,10 +117,15 @@ impl Settings {
         let keysets = if self.menu_toggle_keysets.is_empty() {
             "[]".to_owned()
         } else {
-            let rows: Vec<String> = self.menu_toggle_keysets.iter().map(|k| format!("        {},\n", json(k))).collect();
+            let rows: Vec<String> = self
+                .menu_toggle_keysets
+                .iter()
+                .map(|k| format!("        {},\n", json(k)))
+                .collect();
             format!("[\n{}    ]", rows.concat())
         };
-        let d_keysets: Vec<String> = defaults.menu_toggle_keysets.iter().map(KeyCombo::display).collect();
+        let d_keysets: Vec<String> =
+            defaults.menu_toggle_keysets.iter().map(KeyCombo::display).collect();
         format!(
             r#"{{
     // trace, debug, info (default), warning, error, off
@@ -213,10 +220,16 @@ mod tests {
 
     #[test]
     fn template_round_trips() {
-        assert_eq!(Settings::from_jsonc(&Settings::default().to_jsonc()).unwrap(), Settings::default());
+        assert_eq!(
+            Settings::from_jsonc(&Settings::default().to_jsonc()).unwrap(),
+            Settings::default()
+        );
         let custom = Settings {
             menu_font_file: "C:\\Windows\\Fonts\\a \"b\".ttc".into(),
-            menu_toggle_keysets: vec![KeyCombo::new(&[Key::GamepadY, Key::GamepadA], 1), KeyCombo::new(&[Key::GamepadBack], 2)],
+            menu_toggle_keysets: vec![
+                KeyCombo::new(&[Key::GamepadY, Key::GamepadA], 1),
+                KeyCombo::new(&[Key::GamepadBack], 2),
+            ],
             notify_style: NotifyStyle::None,
             ui_backend: UiBackend::MenuFramework,
             ..Settings::default()

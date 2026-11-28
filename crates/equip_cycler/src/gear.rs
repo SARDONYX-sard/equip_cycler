@@ -1,14 +1,20 @@
 //! Game side of gear: reading what is equipped, resolving stored
 //! [`FormRef`]s and equipping (port of the C++ `gear.h`).
 
-use ech_core::equipset::Equipset;
-use ech_core::gear::{EquipItem, FormRef, Gear, GearCategory, GearSlot};
-use libskyrim::re::{
-    Actor, ActorEquipManager, ActorValue, Delivery, MagicItem, BGSEquipSlot, EquipOptions, ExtraDataList, ExtraDataType, ExtraEnchantment,
-    ExtraHealth, ExtraCharge, ExtraTextDisplayData, FormType, PlayerCharacter, SpellItem, SpellType, TESBoundObject,
-    TESDataHandler, TESForm, TESObjectARMO, TESObjectREFR, TESObjectWEAP, TESShout,
+use ech_core::{
+    equipset::Equipset,
+    gear::{EquipItem, FormRef, Gear, GearCategory, GearSlot},
 };
-use libskyrim::skse_debug;
+use libskyrim::{
+    re::{
+        Actor, ActorEquipManager, ActorValue, BGSEquipSlot, Delivery, EquipOptions, ExtraCharge,
+        ExtraDataList, ExtraDataType, ExtraEnchantment, ExtraHealth, ExtraTextDisplayData,
+        FormCastable, FormType, MagicItem, PlayerCharacter, ScrollItem, SpellItem, SpellType,
+        TESBoundObject, TESDataHandler, TESForm, TESObjectARMO, TESObjectREFR, TESObjectWEAP,
+        TESShout,
+    },
+    skse_debug,
+};
 
 const EQUP_RIGHT_HAND: u32 = 0x13F42;
 const EQUP_LEFT_HAND: u32 = 0x13F43;
@@ -40,24 +46,31 @@ pub fn form_ref(form: &TESForm) -> FormRef {
     }
 }
 
-fn cast<T>(form: &TESForm) -> &'static T {
-    unsafe { &*(core::ptr::from_ref(form).cast::<T>()) }
+/// C++ `form->As<T>()` for form classes: checked by form type, then a static
+/// cast. Valid because these classes start with `TESForm` (primary base at
+/// offset 0); components at other offsets are read through fields instead.
+fn form_as<T: FormCastable>(form: &TESForm) -> Option<&T> {
+    form.is(T::TARGET_FORM_TYPE).then(|| unsafe { &*core::ptr::from_ref(form).cast::<T>() })
 }
 
-fn as_spell(form: &TESForm) -> Option<&'static SpellItem> {
-    matches!(form.get_form_type(), FormType::Spell | FormType::Scroll).then(|| cast::<SpellItem>(form))
+/// Spells and scrolls (`ScrollItem` derives from `SpellItem`, but its form
+/// type is `Scroll`).
+fn as_spell(form: &TESForm) -> Option<&SpellItem> {
+    form_as::<SpellItem>(form).or_else(|| form_as::<ScrollItem>(form).map(|scroll| &scroll.base))
 }
 
-fn as_weapon(form: &TESForm) -> Option<&'static TESObjectWEAP> {
-    form.is(FormType::Weapon).then(|| cast::<TESObjectWEAP>(form))
+fn as_weapon(form: &TESForm) -> Option<&TESObjectWEAP> {
+    form_as::<TESObjectWEAP>(form)
 }
 
-fn as_shield(form: &TESForm) -> Option<&'static TESObjectARMO> {
-    form.is(FormType::Armor).then(|| cast::<TESObjectARMO>(form)).filter(|a| a.biped_object_form.is_shield())
+fn as_shield(form: &TESForm) -> Option<&TESObjectARMO> {
+    form_as::<TESObjectARMO>(form).filter(|a| a.biped_object_form.is_shield())
 }
 
 fn is_two_handed_weapon(form: &TESForm) -> bool {
-    as_weapon(form).is_some_and(|w| w.is_two_handed_axe() || w.is_two_handed_sword() || w.is_bow() || w.is_crossbow())
+    as_weapon(form).is_some_and(|w| {
+        w.is_two_handed_axe() || w.is_two_handed_sword() || w.is_bow() || w.is_crossbow()
+    })
 }
 
 fn is_voice_spell(spell: &SpellItem) -> bool {
@@ -77,7 +90,11 @@ pub fn expected_slot(form: &TESForm, prefer_left: bool) -> Option<GearSlot> {
         FormType::Shout => Some(GearSlot::Shout),
         FormType::Light => Some(GearSlot::Left),
         FormType::Armor => as_shield(form).map(|_| GearSlot::Left),
-        FormType::Weapon => Some(if !prefer_left || is_two_handed_weapon(form) { GearSlot::Right } else { GearSlot::Left }),
+        FormType::Weapon => Some(if !prefer_left || is_two_handed_weapon(form) {
+            GearSlot::Right
+        } else {
+            GearSlot::Left
+        }),
         FormType::Spell | FormType::Scroll => {
             let spell = as_spell(form)?;
             Some(if is_voice_spell(spell) {
@@ -204,7 +221,8 @@ fn xl_ench_charge(xl: *mut ExtraDataList) -> f32 {
     let Some(ench) = (unsafe { xl.get_by_type_typed::<ExtraEnchantment>().as_ref() }) else {
         return f32::NEG_INFINITY;
     };
-    unsafe { xl.get_by_type_typed::<ExtraCharge>().as_ref() }.map_or(ench.charge as f32, |c| c.charge)
+    unsafe { xl.get_by_type_typed::<ExtraCharge>().as_ref() }
+        .map_or(ench.charge as f32, |c| c.charge)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -240,7 +258,11 @@ fn first_xl(gear: &Gear, xls: &[*mut ExtraDataList], worn: &[Worn]) -> *mut Extr
 
 /// Count of matching inventory items and the matching extra lists, best
 /// first (tempering, then enchantment charge).
-fn matching_inventory(gear: &Gear, actor: &Actor, obj: *mut TESBoundObject) -> (i32, Vec<*mut ExtraDataList>) {
+fn matching_inventory(
+    gear: &Gear,
+    actor: &Actor,
+    obj: *mut TESBoundObject,
+) -> (i32, Vec<*mut ExtraDataList>) {
     let (count, mut xls) = inventory_of(actor, obj);
     let count_without_xl = count - xl_count(&xls);
     xls.retain(|&xl| xl_matches(gear, xl, Worn::Any));
@@ -263,8 +285,10 @@ fn equip_slot_form(slot: GearSlot) -> *const BGSEquipSlot {
     lookup_id(id).cast::<BGSEquipSlot>()
 }
 
-const NO_QUEUE_SOUND: EquipOptions = EquipOptions { queue_equip: false, force_equip: false, play_sounds: true, apply_now: true };
-const SILENT_NOW: EquipOptions = EquipOptions { queue_equip: false, force_equip: false, play_sounds: false, apply_now: true };
+const NO_QUEUE_SOUND: EquipOptions =
+    EquipOptions { queue_equip: false, force_equip: false, play_sounds: true, apply_now: true };
+const SILENT_NOW: EquipOptions =
+    EquipOptions { queue_equip: false, force_equip: false, play_sounds: false, apply_now: true };
 
 fn unequip_hand(aem: &mut ActorEquipManager, actor: *mut Actor, left: bool) {
     let slot = equip_slot_form(if left { GearSlot::Left } else { GearSlot::Right });
@@ -286,7 +310,14 @@ pub fn unequip_slot(aem: &mut ActorEquipManager, actor: &mut Actor, slot: GearSl
         GearSlot::Ammo => {
             let ammo = as_refr(actor).get_current_ammo();
             if !ammo.is_null() {
-                aem.unequip_object(actor_ptr, ammo.cast(), core::ptr::null_mut(), 1, core::ptr::null(), EquipOptions::DEFAULT);
+                aem.unequip_object(
+                    actor_ptr,
+                    ammo.cast(),
+                    core::ptr::null_mut(),
+                    1,
+                    core::ptr::null(),
+                    EquipOptions::DEFAULT,
+                );
             }
         }
         GearSlot::Shout => {
@@ -322,9 +353,13 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
                 false
             } else {
                 if count == 1 {
-                    if gear.slot() == GearSlot::Left && !first_xl(gear, &xls, &[Worn::Right]).is_null() {
+                    if gear.slot() == GearSlot::Left
+                        && !first_xl(gear, &xls, &[Worn::Right]).is_null()
+                    {
                         unequip_slot(aem, actor, GearSlot::Right);
-                    } else if gear.slot() == GearSlot::Right && !first_xl(gear, &xls, &[Worn::Left]).is_null() {
+                    } else if gear.slot() == GearSlot::Right
+                        && !first_xl(gear, &xls, &[Worn::Left]).is_null()
+                    {
                         unequip_slot(aem, actor, GearSlot::Left);
                     }
                 }
@@ -345,10 +380,14 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
             let (mut count, mut xls) = matching_inventory(gear, actor, obj);
             if count > 0 {
                 if count == 1 {
-                    if gear.slot() == GearSlot::Left && !first_xl(gear, &xls, &[Worn::Right]).is_null() {
+                    if gear.slot() == GearSlot::Left
+                        && !first_xl(gear, &xls, &[Worn::Right]).is_null()
+                    {
                         unequip_slot(aem, actor, GearSlot::Right);
                         (count, xls) = matching_inventory(gear, actor, obj);
-                    } else if gear.slot() == GearSlot::Right && !first_xl(gear, &xls, &[Worn::Left]).is_null() {
+                    } else if gear.slot() == GearSlot::Right
+                        && !first_xl(gear, &xls, &[Worn::Left]).is_null()
+                    {
                         unequip_slot(aem, actor, GearSlot::Left);
                         (count, xls) = matching_inventory(gear, actor, obj);
                     }
@@ -367,7 +406,14 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
         (GearSlot::Left, FormType::Light) => {
             let ok = matching_inventory(gear, actor, obj).0 > 0;
             if ok {
-                aem.equip_object(actor_ptr, obj, core::ptr::null_mut(), 1, core::ptr::null(), EquipOptions::DEFAULT);
+                aem.equip_object(
+                    actor_ptr,
+                    obj,
+                    core::ptr::null_mut(),
+                    1,
+                    core::ptr::null(),
+                    EquipOptions::DEFAULT,
+                );
             }
             ok
         }
@@ -376,7 +422,14 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
                 let (count, xls) = matching_inventory(gear, actor, obj);
                 if count > 0 {
                     let xl = first_xl(gear, &xls, &[Worn::Any]);
-                    aem.equip_object(actor_ptr, obj, xl, 1, armor.equip_type.equip_slot, EquipOptions::DEFAULT);
+                    aem.equip_object(
+                        actor_ptr,
+                        obj,
+                        xl,
+                        1,
+                        armor.equip_type.equip_slot,
+                        EquipOptions::DEFAULT,
+                    );
                 }
                 count > 0
             }
@@ -385,7 +438,14 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
         (GearSlot::Ammo, FormType::Ammo) => {
             let count = matching_inventory(gear, actor, obj).0;
             if count > 0 {
-                aem.equip_object(actor_ptr, obj, core::ptr::null_mut(), count as u32, core::ptr::null(), EquipOptions::DEFAULT);
+                aem.equip_object(
+                    actor_ptr,
+                    obj,
+                    core::ptr::null_mut(),
+                    count as u32,
+                    core::ptr::null(),
+                    EquipOptions::DEFAULT,
+                );
             }
             count > 0
         }
@@ -410,7 +470,9 @@ pub fn equip(aem: &mut ActorEquipManager, actor: &mut Actor, gear: &Gear) -> boo
 
 /// Applies `equipset` to the player. Returns the gear that was equipped.
 pub fn apply(equipset: &Equipset) -> Vec<Gear> {
-    let (Some(aem), Some(actor)) = (unsafe { ActorEquipManager::get_singleton().as_mut() }, player_actor()) else {
+    let (Some(aem), Some(actor)) =
+        (unsafe { ActorEquipManager::get_singleton().as_mut() }, player_actor())
+    else {
         return Vec::new();
     };
     let mut equipped = Vec::new();
@@ -502,7 +564,11 @@ pub fn equipped_gear(actor: &Actor, slot: GearSlot) -> Option<Gear> {
 /// The player's current gear as an equipset (empty slots are ignored).
 pub fn equipped_equipset() -> Option<Equipset> {
     let actor = player_actor()?;
-    let items = GearSlot::ALL.iter().filter_map(|&s| equipped_gear(actor, s)).map(EquipItem::Gear).collect();
+    let items = GearSlot::ALL
+        .iter()
+        .filter_map(|&s| equipped_gear(actor, s))
+        .map(EquipItem::Gear)
+        .collect();
     Some(Equipset::new(items))
 }
 
@@ -537,7 +603,9 @@ fn full_inventory(actor: &Actor) -> Vec<(*mut TESBoundObject, i32, Vec<*mut Extr
             match items.iter_mut().find(|i| i.0 == entry.obj) {
                 Some(item) if !item.3 => item.1 += entry.count,
                 Some(_) => {}
-                None if !entry.obj.is_null() => items.push((entry.obj, entry.count, Vec::new(), false)),
+                None if !entry.obj.is_null() => {
+                    items.push((entry.obj, entry.count, Vec::new(), false))
+                }
                 None => {}
             }
             libskyrim::re::BSContainerForEachResult::Continue
@@ -548,16 +616,21 @@ fn full_inventory(actor: &Actor) -> Vec<(*mut TESBoundObject, i32, Vec<*mut Extr
 
 /// Spells and shouts the player knows: `(spells, shouts)`.
 fn known_magic(actor: &Actor) -> (Vec<*mut SpellItem>, Vec<*mut TESShout>) {
-    let mut spells: Vec<*mut SpellItem> = unsafe { actor.get_actor_runtime_data().added_spells.as_slice() }.to_vec();
+    let mut spells: Vec<*mut SpellItem> =
+        unsafe { actor.get_actor_runtime_data().added_spells.as_slice() }.to_vec();
     let mut shouts = Vec::new();
     if let Some(npc) = unsafe { actor.get_actor_base().as_ref() }
         && let Some(data) = unsafe { npc.actor_base.spell_list.actor_effects.as_ref() }
     {
         if !data.spells.is_null() {
-            spells.extend_from_slice(unsafe { core::slice::from_raw_parts(data.spells, data.num_spells as usize) });
+            spells.extend_from_slice(unsafe {
+                core::slice::from_raw_parts(data.spells, data.num_spells as usize)
+            });
         }
         if !data.shouts.is_null() {
-            shouts.extend_from_slice(unsafe { core::slice::from_raw_parts(data.shouts, data.num_shouts as usize) });
+            shouts.extend_from_slice(unsafe {
+                core::slice::from_raw_parts(data.shouts, data.num_shouts as usize)
+            });
         }
     }
     spells.retain(|s| !s.is_null());
@@ -567,7 +640,10 @@ fn known_magic(actor: &Actor) -> (Vec<*mut SpellItem>, Vec<*mut TESShout>) {
 
 /// School of a spell's costliest effect.
 fn spell_category(spell: &SpellItem) -> GearCategory {
-    if matches!(spell.data.spell_type, SpellType::Power | SpellType::LesserPower | SpellType::VoicePower) {
+    if matches!(
+        spell.data.spell_type,
+        SpellType::Power | SpellType::LesserPower | SpellType::VoicePower
+    ) {
         return GearCategory::Power;
     }
     let magic: &MagicItem = &spell.base;
@@ -622,7 +698,14 @@ pub fn candidates(slot: GearSlot) -> Vec<(Gear, GearCategory)> {
         let Some(form) = (unsafe { obj.cast::<TESForm>().as_ref() }) else {
             continue;
         };
-        if !matches!(form.get_form_type(), FormType::Weapon | FormType::Armor | FormType::Light | FormType::Scroll | FormType::Ammo) {
+        if !matches!(
+            form.get_form_type(),
+            FormType::Weapon
+                | FormType::Armor
+                | FormType::Light
+                | FormType::Scroll
+                | FormType::Ammo
+        ) {
             continue;
         }
         let cat = item_category(form);
@@ -640,13 +723,18 @@ pub fn candidates(slot: GearSlot) -> Vec<(Gear, GearCategory)> {
         let castable = unsafe { spell.as_ref() }.is_some_and(|s| {
             matches!(
                 s.data.spell_type,
-                SpellType::Spell | SpellType::Power | SpellType::LesserPower | SpellType::VoicePower
+                SpellType::Spell
+                    | SpellType::Power
+                    | SpellType::LesserPower
+                    | SpellType::VoicePower
             )
         });
         if !castable {
             continue;
         }
-        if let (Some(form), Some(s)) = (unsafe { spell.cast::<TESForm>().as_ref() }, unsafe { spell.as_ref() }) {
+        if let (Some(form), Some(s)) =
+            (unsafe { spell.cast::<TESForm>().as_ref() }, unsafe { spell.as_ref() })
+        {
             push(new_gear(form, left, Extra::default()), spell_category(s));
         }
     }

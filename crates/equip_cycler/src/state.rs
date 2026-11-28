@@ -1,15 +1,19 @@
 //! Global plugin state: settings, the active preset and its hotkeys, the
 //! gesture detector and the editor.
 
-use std::sync::{LazyLock, Mutex, MutexGuard};
-use std::time::Instant;
+use std::{
+    sync::{LazyLock, Mutex, MutexGuard},
+    time::Instant,
+};
 
-use ech_core::detector::{ComboDetector, Gesture};
-use ech_core::hotkeys::Hotkeys;
-use ech_core::i18n::Texts;
-use ech_core::keys::Key;
-use ech_core::presets::{AppState, PresetStore};
-use ech_core::settings::{NotifyStyle, Settings};
+use ech_core::{
+    detector::{ComboDetector, Gesture},
+    hotkeys::Hotkeys,
+    i18n::Texts,
+    keys::Key,
+    presets::{AppState, PresetStore},
+    settings::{NotifyStyle, Settings},
+};
 use ech_imgui::Editor;
 use libskyrim::{skse_debug, skse_error, skse_message, skse_warning};
 
@@ -213,7 +217,8 @@ impl State {
             hk.name,
             hk.equipsets.selected_index() + 1
         );
-        if !self.settings.notify_equipset_change || self.settings.notify_style == NotifyStyle::None {
+        if !self.settings.notify_equipset_change || self.settings.notify_style == NotifyStyle::None
+        {
             return;
         }
         let text = notify::equipset_text(&equipped, &self.texts);
@@ -224,7 +229,10 @@ impl State {
             && self.settings.notify_style == NotifyStyle::Subtitle
         {
             self.clear_notification_at = Some(
-                Instant::now() + std::time::Duration::from_secs_f32(self.settings.notify_duration_secs.max(0.1)),
+                Instant::now()
+                    + std::time::Duration::from_secs_f32(
+                        self.settings.notify_duration_secs.max(0.1),
+                    ),
             );
         }
     }
@@ -262,7 +270,10 @@ pub fn save_app_state(app: &AppState) {
 pub fn load_settings() -> Settings {
     match std::fs::read_to_string(paths::SETTINGS_PATH) {
         Ok(src) => Settings::from_jsonc(&src).unwrap_or_else(|e| {
-            skse_warning!("'{}' cannot be parsed ({e}), using default settings", paths::SETTINGS_PATH);
+            skse_warning!(
+                "'{}' cannot be parsed ({e}), using default settings",
+                paths::SETTINGS_PATH
+            );
             Settings::default()
         }),
         Err(_) => {
@@ -273,7 +284,10 @@ pub fn load_settings() -> Settings {
                         s
                     }
                     Err(e) => {
-                        skse_warning!("'{}' cannot be parsed ({e}), using default settings", paths::LEGACY_SETTINGS_PATH);
+                        skse_warning!(
+                            "'{}' cannot be parsed ({e}), using default settings",
+                            paths::LEGACY_SETTINGS_PATH
+                        );
                         Settings::default()
                     }
                 },
@@ -337,7 +351,10 @@ pub fn load_texts(language: &str) -> Texts {
         Ok(src) => match Texts::from_jsonc(&language, &src) {
             Ok(texts) => {
                 if !texts.unknown_keys.is_empty() {
-                    skse_warning!("'{path}': unknown keys (ignored): {}", texts.unknown_keys.join(", "));
+                    skse_warning!(
+                        "'{path}': unknown keys (ignored): {}",
+                        texts.unknown_keys.join(", ")
+                    );
                 }
                 texts
             }

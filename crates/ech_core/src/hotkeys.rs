@@ -2,9 +2,11 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::combo::KeyCombo;
-use crate::detector::{ComboDetector, Gesture};
-use crate::equipset::{Equipset, Equipsets};
+use crate::{
+    combo::KeyCombo,
+    detector::{ComboDetector, Gesture},
+    equipset::{Equipset, Equipsets},
+};
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Hotkey {
@@ -39,7 +41,9 @@ impl PartialEq for Hotkeys {
     fn eq(&self, other: &Self) -> bool {
         self.list.len() == other.list.len()
             && self.list.iter().zip(&other.list).all(|(a, b)| {
-                a.name == b.name && a.keysets == b.keysets && a.equipsets.sets() == b.equipsets.sets()
+                a.name == b.name
+                    && a.keysets == b.keysets
+                    && a.equipsets.sets() == b.equipsets.sets()
             })
     }
 }
@@ -202,8 +206,10 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
-    use crate::keys::Key;
-    use crate::gear::{EquipItem, FormRef, Gear, GearSlot};
+    use crate::{
+        gear::{EquipItem, FormRef, Gear, GearSlot},
+        keys::Key,
+    };
 
     fn set(id: u32) -> Equipset {
         Equipset::new(vec![EquipItem::Gear(Gear::new(GearSlot::Right, FormRef::new("a.esp", id)))])

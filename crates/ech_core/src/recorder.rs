@@ -1,7 +1,9 @@
 //! "Press the keys to bind" recording for the editor.
 
-use crate::combo::{KeyCombo, MAX_CHORD_KEYS};
-use crate::keys::Key;
+use crate::{
+    combo::{KeyCombo, MAX_CHORD_KEYS},
+    keys::Key,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RecordResult {
@@ -63,7 +65,10 @@ mod tests {
         assert_eq!(r.on_key(Key::LShift, true, 1), RecordResult::Pending);
         assert_eq!(r.on_key(Key::Digit1, true, 1), RecordResult::Pending);
         assert_eq!(r.on_key(Key::Digit1, false, 1), RecordResult::Pending);
-        assert_eq!(r.on_key(Key::LShift, false, 2), RecordResult::Done(KeyCombo::new(&[Key::LShift, Key::Digit1], 2)));
+        assert_eq!(
+            r.on_key(Key::LShift, false, 2),
+            RecordResult::Done(KeyCombo::new(&[Key::LShift, Key::Digit1], 2))
+        );
     }
 
     #[test]

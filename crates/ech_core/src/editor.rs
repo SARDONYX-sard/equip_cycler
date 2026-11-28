@@ -1,9 +1,11 @@
 //! Editable view model of [`Hotkeys`] for the UI.
 
-use crate::combo::KeyCombo;
-use crate::equipset::{Equipset, Equipsets};
-use crate::gear::{EquipItem, Gear, GearSlot};
-use crate::hotkeys::{Hotkey, Hotkeys};
+use crate::{
+    combo::KeyCombo,
+    equipset::{Equipset, Equipsets},
+    gear::{EquipItem, Gear, GearSlot},
+    hotkeys::{Hotkey, Hotkeys},
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SlotChoice {
@@ -111,7 +113,10 @@ impl EditorModel {
             .map(|hk| Hotkey {
                 name: hk.name.clone(),
                 keysets: hk.keysets.clone(),
-                equipsets: Equipsets::new(hk.equipsets.iter().map(EquipsetUi::to_equipset).collect(), 0),
+                equipsets: Equipsets::new(
+                    hk.equipsets.iter().map(EquipsetUi::to_equipset).collect(),
+                    0,
+                ),
             })
             .collect();
         Hotkeys::new(list, None)
@@ -157,8 +162,7 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
-    use crate::keys::Key;
-    use crate::gear::FormRef;
+    use crate::{gear::FormRef, keys::Key};
 
     #[test]
     fn round_trip() {

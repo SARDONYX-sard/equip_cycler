@@ -14,7 +14,14 @@ use std::ffi::CString;
 pub trait Gui {
     fn display_size(&self) -> [f32; 2];
     /// Always pair with [`Gui::end_window`].
-    fn begin_window(&self, title: &str, open: &mut bool, pos: [f32; 2], size: [f32; 2], min_size: [f32; 2]) -> bool;
+    fn begin_window(
+        &self,
+        title: &str,
+        open: &mut bool,
+        pos: [f32; 2],
+        size: [f32; 2],
+        min_size: [f32; 2],
+    ) -> bool;
     fn end_window(&self);
     /// Always pair with [`Gui::end_child`].
     fn begin_child(&self, id: &str, size: [f32; 2], border: bool) -> bool;
@@ -124,7 +131,14 @@ macro_rules! impl_gui {
                 vp.map_or([1920.0, 1080.0], |v| [v.Size.x, v.Size.y])
             }
 
-            fn begin_window(&self, title: &str, open: &mut bool, pos: [f32; 2], size: [f32; 2], min: [f32; 2]) -> bool {
+            fn begin_window(
+                &self,
+                title: &str,
+                open: &mut bool,
+                pos: [f32; 2],
+                size: [f32; 2],
+                min: [f32; 2],
+            ) -> bool {
                 use $sys as sys;
                 let title = $crate::gui::cs(title);
                 unsafe {
@@ -133,7 +147,10 @@ macro_rules! impl_gui {
                         sys::ImGuiCond_FirstUseEver as _,
                         sys::ImVec2 { x: 0.0, y: 0.0 },
                     );
-                    sys::igSetNextWindowSize(sys::ImVec2 { x: size[0], y: size[1] }, sys::ImGuiCond_FirstUseEver as _);
+                    sys::igSetNextWindowSize(
+                        sys::ImVec2 { x: size[0], y: size[1] },
+                        sys::ImGuiCond_FirstUseEver as _,
+                    );
                     sys::igSetNextWindowSizeConstraints(
                         sys::ImVec2 { x: min[0], y: min[1] },
                         sys::ImVec2 { x: f32::MAX, y: f32::MAX },
@@ -168,7 +185,12 @@ macro_rules! impl_gui {
 
             fn text_colored(&self, c: [f32; 4], s: &str) {
                 use $sys as sys;
-                unsafe { sys::igPushStyleColor_Vec4(sys::ImGuiCol_Text as _, sys::ImVec4 { x: c[0], y: c[1], z: c[2], w: c[3] }) };
+                unsafe {
+                    sys::igPushStyleColor_Vec4(
+                        sys::ImGuiCol_Text as _,
+                        sys::ImVec4 { x: c[0], y: c[1], z: c[2], w: c[3] },
+                    )
+                };
                 self.text(s);
                 unsafe { sys::igPopStyleColor(1) };
             }
@@ -218,7 +240,14 @@ macro_rules! impl_gui {
                 unsafe { sys::igCheckbox(label.as_ptr(), value) }
             }
 
-            fn slider_f32(&self, label: &str, value: &mut f32, min: f32, max: f32, format: &str) -> bool {
+            fn slider_f32(
+                &self,
+                label: &str,
+                value: &mut f32,
+                min: f32,
+                max: f32,
+                format: &str,
+            ) -> bool {
                 use $sys as sys;
                 let label = $crate::gui::cs(label);
                 let format = $crate::gui::cs(format);
@@ -294,7 +323,14 @@ macro_rules! impl_gui {
             fn selectable(&self, label: &str, selected: bool) -> bool {
                 use $sys as sys;
                 let label = $crate::gui::cs(label);
-                unsafe { sys::igSelectable_Bool(label.as_ptr(), selected, 0, sys::ImVec2 { x: 0.0, y: 0.0 }) }
+                unsafe {
+                    sys::igSelectable_Bool(
+                        label.as_ptr(),
+                        selected,
+                        0,
+                        sys::ImVec2 { x: 0.0, y: 0.0 },
+                    )
+                }
             }
 
             fn set_item_default_focus(&self) {
@@ -306,7 +342,15 @@ macro_rules! impl_gui {
                 use $sys as sys;
                 let id = $crate::gui::cs(id);
                 let flags = sys::ImGuiTableFlags_NoPadOuterX | sys::ImGuiTableFlags_BordersInnerH;
-                unsafe { sys::igBeginTable(id.as_ptr(), columns as _, flags as _, sys::ImVec2 { x: 0.0, y: 0.0 }, 0.0) }
+                unsafe {
+                    sys::igBeginTable(
+                        id.as_ptr(),
+                        columns as _,
+                        flags as _,
+                        sys::ImVec2 { x: 0.0, y: 0.0 },
+                        0.0,
+                    )
+                }
             }
 
             fn table_setup_column(&self, label: &str, fixed: bool) {
@@ -350,7 +394,12 @@ macro_rules! impl_gui {
 
             fn push_transparent_buttons(&self) {
                 use $sys as sys;
-                unsafe { sys::igPushStyleColor_Vec4(sys::ImGuiCol_Button as _, sys::ImVec4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 }) }
+                unsafe {
+                    sys::igPushStyleColor_Vec4(
+                        sys::ImGuiCol_Button as _,
+                        sys::ImVec4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 },
+                    )
+                }
             }
 
             fn pop_style_color(&self) {
@@ -360,14 +409,25 @@ macro_rules! impl_gui {
 
             fn push_cell_padding(&self, p: [f32; 2]) {
                 use $sys as sys;
-                unsafe { sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_CellPadding as _, sys::ImVec2 { x: p[0], y: p[1] }) }
+                unsafe {
+                    sys::igPushStyleVar_Vec2(
+                        sys::ImGuiStyleVar_CellPadding as _,
+                        sys::ImVec2 { x: p[0], y: p[1] },
+                    )
+                }
             }
 
             fn push_compact(&self, fp: [f32; 2], sp: [f32; 2]) {
                 use $sys as sys;
                 unsafe {
-                    sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_FramePadding as _, sys::ImVec2 { x: fp[0], y: fp[1] });
-                    sys::igPushStyleVar_Vec2(sys::ImGuiStyleVar_ItemSpacing as _, sys::ImVec2 { x: sp[0], y: sp[1] });
+                    sys::igPushStyleVar_Vec2(
+                        sys::ImGuiStyleVar_FramePadding as _,
+                        sys::ImVec2 { x: fp[0], y: fp[1] },
+                    );
+                    sys::igPushStyleVar_Vec2(
+                        sys::ImGuiStyleVar_ItemSpacing as _,
+                        sys::ImVec2 { x: sp[0], y: sp[1] },
+                    );
                 }
             }
 

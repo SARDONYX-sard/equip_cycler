@@ -1,12 +1,13 @@
 //! Dear ImGui DirectX 11 renderer: a port of upstream `imgui_impl_dx11.cpp`
 //! (the backend the C++ Wheeler links) on top of `libskyrim::rex` COM types.
 
-use core::ffi::{CStr, c_char, c_void};
-use core::ptr::{null, null_mut};
+use core::{
+    ffi::{CStr, c_char, c_void},
+    ptr::{null, null_mut},
+};
 
 use imgui::{DrawCmd, DrawCmdParams, DrawData, DrawIdx, DrawVert, TextureId};
-use rex_com::com_call;
-use rex_com::*;
+use rex_com::{com_call, *};
 use windows_sys::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryA};
 
 const VERTEX_SHADER: &CStr = c"
@@ -192,11 +193,7 @@ impl Renderer {
     }
 
     unsafe fn check(hr: HRESULT, what: &str) -> Result<(), String> {
-        if succeeded(hr) {
-            Ok(())
-        } else {
-            Err(format!("{what} failed: {hr:#X}"))
-        }
+        if succeeded(hr) { Ok(()) } else { Err(format!("{what} failed: {hr:#X}")) }
     }
 
     unsafe fn create_device_objects(&mut self) -> Result<(), String> {
@@ -468,17 +465,14 @@ impl Renderer {
             let [l, t] = draw_data.display_pos;
             let r = l + draw_data.display_size[0];
             let b = t + draw_data.display_size[1];
-            mapped
-                .data
-                .cast::<VertexConstantBuffer>()
-                .write(VertexConstantBuffer {
-                    mvp: [
-                        [2.0 / (r - l), 0.0, 0.0, 0.0],
-                        [0.0, 2.0 / (t - b), 0.0, 0.0],
-                        [0.0, 0.0, 0.5, 0.0],
-                        [(r + l) / (l - r), (t + b) / (b - t), 0.5, 1.0],
-                    ],
-                });
+            mapped.data.cast::<VertexConstantBuffer>().write(VertexConstantBuffer {
+                mvp: [
+                    [2.0 / (r - l), 0.0, 0.0, 0.0],
+                    [0.0, 2.0 / (t - b), 0.0, 0.0],
+                    [0.0, 0.0, 0.5, 0.0],
+                    [(r + l) / (l - r), (t + b) / (b - t), 0.5, 1.0],
+                ],
+            });
             com_call!(ctx, Unmap: fn(*mut ID3D11Buffer, u32); self.constant_buffer.0, 0);
 
             let backup = StateBackup::capture(ctx);
@@ -493,12 +487,7 @@ impl Renderer {
                         DrawCmd::Elements {
                             count,
                             cmd_params:
-                                DrawCmdParams {
-                                    clip_rect,
-                                    texture_id,
-                                    vtx_offset,
-                                    idx_offset,
-                                },
+                                DrawCmdParams { clip_rect, texture_id, vtx_offset, idx_offset },
                         } => {
                             let rect = D3D11_RECT {
                                 left: (clip_rect[0] - clip_off[0]) as i32,
@@ -556,10 +545,7 @@ pub unsafe fn create_texture_rgba(
         mip_levels: 1,
         array_size: 1,
         format: DXGI_FORMAT_R8G8B8A8_UNORM,
-        sample_desc: DXGI_SAMPLE_DESC {
-            count: 1,
-            quality: 0,
-        },
+        sample_desc: DXGI_SAMPLE_DESC { count: 1, quality: 0 },
         usage: D3D11_USAGE_DEFAULT,
         bind_flags: D3D11_BIND_SHADER_RESOURCE,
         cpu_access_flags: 0,
@@ -579,10 +565,7 @@ pub unsafe fn create_texture_rgba(
     let srv_desc = D3D11_SHADER_RESOURCE_VIEW_DESC {
         format: DXGI_FORMAT_R8G8B8A8_UNORM,
         view_dimension: D3D11_SRV_DIMENSION_TEXTURE2D,
-        texture2d: D3D11_TEX2D_SRV {
-            most_detailed_mip: 0,
-            mip_levels: desc.mip_levels,
-        },
+        texture2d: D3D11_TEX2D_SRV { most_detailed_mip: 0, mip_levels: desc.mip_levels },
         _union_tail: [0; 2],
     };
     let mut srv: *mut ID3D11ShaderResourceView = null_mut();

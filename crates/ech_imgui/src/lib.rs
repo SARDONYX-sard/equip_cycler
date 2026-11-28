@@ -10,6 +10,6 @@ pub mod input;
 pub mod style;
 
 pub use editor::{Editor, EditorHost, Finished};
-pub use gui::{Gui, RsGui};
 #[cfg(feature = "menu-framework")]
 pub use gui::SmfGui;
+pub use gui::{Gui, RsGui};

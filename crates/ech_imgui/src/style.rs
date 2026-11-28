@@ -23,7 +23,9 @@ pub fn glyph_ranges_for(language: &str) -> Vec<FontGlyphRanges> {
         // `FontGlyphRanges::japanese()` only has ~3000 common kanji (JIS level 2
         // and item names show as "?"); the full CJK range covers kana too.
         "japanese" => ranges.push(FontGlyphRanges::chinese_full()),
-        "chinese" | "chinese_simplified" | "chinese_traditional" => ranges.push(FontGlyphRanges::chinese_full()),
+        "chinese" | "chinese_simplified" | "chinese_traditional" => {
+            ranges.push(FontGlyphRanges::chinese_full())
+        }
         "korean" => ranges.push(FontGlyphRanges::korean()),
         "russian" | "ukrainian" | "cyrillic" => ranges.push(FontGlyphRanges::cyrillic()),
         "thai" => ranges.push(FontGlyphRanges::thai()),
@@ -36,12 +38,20 @@ pub fn glyph_ranges_for(language: &str) -> Vec<FontGlyphRanges> {
 /// A Windows font covering `language`, used when no font file is configured.
 pub fn system_font_for(language: &str) -> Option<&'static str> {
     let candidates: &[&str] = match language {
-        "japanese" => &["C:\\Windows\\Fonts\\meiryo.ttc", "C:\\Windows\\Fonts\\YuGothM.ttc", "C:\\Windows\\Fonts\\msgothic.ttc"],
-        "chinese" | "chinese_simplified" => &["C:\\Windows\\Fonts\\msyh.ttc", "C:\\Windows\\Fonts\\simhei.ttf"],
+        "japanese" => &[
+            "C:\\Windows\\Fonts\\meiryo.ttc",
+            "C:\\Windows\\Fonts\\YuGothM.ttc",
+            "C:\\Windows\\Fonts\\msgothic.ttc",
+        ],
+        "chinese" | "chinese_simplified" => {
+            &["C:\\Windows\\Fonts\\msyh.ttc", "C:\\Windows\\Fonts\\simhei.ttf"]
+        }
         "chinese_traditional" => &["C:\\Windows\\Fonts\\msjh.ttc", "C:\\Windows\\Fonts\\msyh.ttc"],
         "korean" => &["C:\\Windows\\Fonts\\malgun.ttf", "C:\\Windows\\Fonts\\gulim.ttc"],
         "thai" => &["C:\\Windows\\Fonts\\tahoma.ttf"],
-        "russian" | "ukrainian" | "polish" | "czech" | "vietnamese" => &["C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\arial.ttf"],
+        "russian" | "ukrainian" | "polish" | "czech" | "vietnamese" => {
+            &["C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\arial.ttf"]
+        }
         _ => &[],
     };
     candidates.iter().copied().find(|p| std::path::Path::new(p).exists())
@@ -52,7 +62,11 @@ pub fn system_font_for(language: &str) -> Option<&'static str> {
 ///
 /// Returns the path of the loaded font, if any.
 pub fn load_font(ctx: &mut Context, font_file: &str, size: f32, language: &str) -> Option<String> {
-    let path = if font_file.is_empty() { system_font_for(language).map(str::to_owned) } else { Some(font_file.to_owned()) };
+    let path = if font_file.is_empty() {
+        system_font_for(language).map(str::to_owned)
+    } else {
+        Some(font_file.to_owned())
+    };
     let data = path.as_ref().and_then(|p| std::fs::read(p).ok());
     match data {
         Some(data) => {

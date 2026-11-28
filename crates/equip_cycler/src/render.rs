@@ -2,22 +2,26 @@
 //! `RenderHook` / `ui::Init`).
 
 use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::Mutex;
-use std::time::Instant;
+use std::{sync::Mutex, time::Instant};
 
-use ech_core::gear::{Gear, GearCategory, GearSlot};
-use ech_core::equipset::Equipset;
+use ech_core::{
+    equipset::Equipset,
+    gear::{Gear, GearCategory, GearSlot},
+};
 use ech_imgui::EditorHost;
 use imgui::{BackendFlags, ConfigFlags};
-use libskyrim::re::Renderer;
-use libskyrim::relocation::RelocationID;
-use libskyrim::rex::{DXGI_SWAP_CHAIN_DESC, com_call, succeeded};
-use libskyrim::{skse_error, skse_message};
-use windows_sys::Win32::Foundation::{HWND, RECT};
-use windows_sys::Win32::UI::WindowsAndMessaging::GetClientRect;
+use libskyrim::{
+    re::Renderer,
+    relocation::RelocationID,
+    rex::{DXGI_SWAP_CHAIN_DESC, com_call, succeeded},
+    skse_error, skse_message,
+};
+use windows_sys::Win32::{
+    Foundation::{HWND, RECT},
+    UI::WindowsAndMessaging::GetClientRect,
+};
 
-use crate::hooks::write_thunk_call;
-use crate::{gear, paths, state};
+use crate::{gear, hooks::write_thunk_call, paths, state};
 
 struct RenderState {
     imgui: imgui::Context,
@@ -42,7 +46,12 @@ pub fn is_initialized() -> bool {
 pub fn install() {
     let base = RelocationID::new(75461, 77246).address();
     if base != 0 {
-        write_thunk_call("DXGIPresent", base + 0x9, present_thunk as *const () as usize, &PRESENT_ORIGINAL);
+        write_thunk_call(
+            "DXGIPresent",
+            base + 0x9,
+            present_thunk as *const () as usize,
+            &PRESENT_ORIGINAL,
+        );
     }
 }
 
@@ -62,11 +71,18 @@ pub fn init() -> Result<(), String> {
 
     let (font_file, font_size, color_style, language) = {
         let st = state::lock();
-        (st.settings.menu_font_file.clone(), st.settings.menu_font_size, st.settings.menu_color_style.clone(), st.texts.language.clone())
+        (
+            st.settings.menu_font_file.clone(),
+            st.settings.menu_font_size,
+            st.settings.menu_color_style.clone(),
+            st.texts.language.clone(),
+        )
     };
 
     let mut imgui = imgui::Context::create();
-    let _ = std::fs::create_dir_all(std::path::Path::new(paths::IMGUI_INI_PATH).parent().unwrap_or(std::path::Path::new(".")));
+    let _ = std::fs::create_dir_all(
+        std::path::Path::new(paths::IMGUI_INI_PATH).parent().unwrap_or(std::path::Path::new(".")),
+    );
     imgui.set_ini_filename(Some(std::path::PathBuf::from(paths::IMGUI_INI_PATH)));
     imgui.set_platform_name(Some("equip_cycler-win32".to_owned()));
     {
@@ -77,14 +93,22 @@ pub fn init() -> Result<(), String> {
     }
     match ech_imgui::style::load_font(&mut imgui, &font_file, font_size, &language) {
         Some(path) => skse_message!("font loaded: {path}"),
-        None if !font_file.is_empty() => skse_error!("cannot read font '{font_file}', using the default font"),
+        None if !font_file.is_empty() => {
+            skse_error!("cannot read font '{font_file}', using the default font")
+        }
         None => {}
     }
     ech_imgui::style::apply_color_style(&mut imgui, &color_style);
 
-    let dx11 = unsafe { ech_dx11::Renderer::new(&mut imgui, renderer.device(), renderer.context())? };
-    *RENDER.lock().unwrap_or_else(|e| e.into_inner()) =
-        Some(RenderState { imgui, renderer: dx11, hwnd: desc.output_window, last_frame: Instant::now(), mouse_pos: [0.0; 2] });
+    let dx11 =
+        unsafe { ech_dx11::Renderer::new(&mut imgui, renderer.device(), renderer.context())? };
+    *RENDER.lock().unwrap_or_else(|e| e.into_inner()) = Some(RenderState {
+        imgui,
+        renderer: dx11,
+        hwnd: desc.output_window,
+        last_frame: Instant::now(),
+        mouse_pos: [0.0; 2],
+    });
     INITIALIZED.store(true, Ordering::Release);
     skse_message!("UI initialized");
     Ok(())

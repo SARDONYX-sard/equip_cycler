@@ -146,7 +146,8 @@ impl<'de> Deserialize<'de> for KeyCombo {
             ComboRepr::Keyset(keys) => (keys, 1),
             ComboRepr::Object { keys, taps } => (keys, taps),
         };
-        let keys: Vec<Key> = names.iter().take(MAX_CHORD_KEYS).filter_map(|n| Key::from_name(n)).collect();
+        let keys: Vec<Key> =
+            names.iter().take(MAX_CHORD_KEYS).filter_map(|n| Key::from_name(n)).collect();
         Ok(Self::new(&keys, taps))
     }
 }

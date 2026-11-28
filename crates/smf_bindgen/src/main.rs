@@ -27,8 +27,10 @@
 
 #![allow(clippy::regex_creation_in_loops)] // one-shot generator
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::fmt::Write as _;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fmt::Write as _,
+};
 
 use regex::Regex;
 
@@ -52,14 +54,19 @@ fn strip_comments(src: &str) -> String {
 }
 
 const RUST_KEYWORDS: &[&str] = &[
-    "as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let",
-    "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait",
-    "true", "type", "unsafe", "use", "where", "while", "async", "await", "dyn", "abstract", "become", "box", "do",
-    "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try", "gen",
+    "as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn", "for",
+    "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return",
+    "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where",
+    "while", "async", "await", "dyn", "abstract", "become", "box", "do", "final", "macro",
+    "override", "priv", "typeof", "unsized", "virtual", "yield", "try", "gen",
 ];
 
 fn ident(name: &str) -> String {
-    if RUST_KEYWORDS.contains(&name) || name == "func" { format!("{name}_") } else { name.to_owned() }
+    if RUST_KEYWORDS.contains(&name) || name == "func" {
+        format!("{name}_")
+    } else {
+        name.to_owned()
+    }
 }
 
 #[derive(Default)]
@@ -76,7 +83,9 @@ struct Known {
 
 impl Known {
     fn by_value(&self, name: &str) -> bool {
-        self.scalars.contains(name) || self.full_structs.contains(name) || self.fn_ptrs.contains(name)
+        self.scalars.contains(name)
+            || self.full_structs.contains(name)
+            || self.fn_ptrs.contains(name)
     }
 }
 
@@ -144,7 +153,8 @@ fn rust_type(c: &str, known: &Known, ret: bool) -> Option<String> {
     let spaced = c.replace(['*', '&'], " * ");
     let tokens: Vec<&str> = spaced.split_whitespace().collect();
     let first_ptr = tokens.iter().position(|t| *t == "*").unwrap_or(tokens.len());
-    let base_tokens: Vec<&str> = tokens[..first_ptr].iter().copied().filter(|t| *t != "const" && *t != "struct").collect();
+    let base_tokens: Vec<&str> =
+        tokens[..first_ptr].iter().copied().filter(|t| *t != "const" && *t != "struct").collect();
     let base_const = tokens[..first_ptr].contains(&"const");
     let base_name = base_tokens.join(" ");
     let pointers = &tokens[first_ptr..];
@@ -157,7 +167,9 @@ fn rust_type(c: &str, known: &Known, ret: bool) -> Option<String> {
             return ret.then(|| "()".to_owned());
         }
         "c_void".to_owned()
-    } else if base_name.contains("::") || !(known.by_value(&base_name) || known.structs.contains(&base_name)) {
+    } else if base_name.contains("::")
+        || !(known.by_value(&base_name) || known.structs.contains(&base_name))
+    {
         if depth == 0 {
             return None;
         }
@@ -210,7 +222,10 @@ fn strip_param_name(p: &str, known: &Known) -> String {
         let is_type_word = base_type(name).is_some()
             || known.by_value(name)
             || known.structs.contains(name)
-            || matches!(name, "void" | "const" | "unsigned" | "signed" | "int" | "char" | "long" | "short");
+            || matches!(
+                name,
+                "void" | "const" | "unsigned" | "signed" | "int" | "char" | "long" | "short"
+            );
         if !is_type_word && !ty.is_empty() && ty != "const" && ty != "unsigned" && ty != "signed" {
             return format!("{ty}{}", m.get(3).map_or("", |a| a.as_str()));
         }
@@ -372,7 +387,9 @@ fn generate(header: &str) -> String {
     for m in enum_re.find_iter(body) {
         let open = m.end() - 1;
         let Some((inner, end)) = braced(body, open) else { continue };
-        let Some(name) = Regex::new(r"^\s*(\w+)\s*;").unwrap().captures(&body[end..]).map(|c| c[1].to_owned()) else {
+        let Some(name) =
+            Regex::new(r"^\s*(\w+)\s*;").unwrap().captures(&body[end..]).map(|c| c[1].to_owned())
+        else {
             continue;
         };
         if !known.scalars.contains(&name) {
@@ -396,7 +413,8 @@ fn generate(header: &str) -> String {
     }
 
     // --- function pointer typedefs
-    let fnptr_typedef = Regex::new(r"typedef\s+([\w\s\*]+?)\s*\(\s*\*\s*(\w+)\s*\)\s*\(([^;]*)\)\s*;").unwrap();
+    let fnptr_typedef =
+        Regex::new(r"typedef\s+([\w\s\*]+?)\s*\(\s*\*\s*(\w+)\s*\)\s*\(([^;]*)\)\s*;").unwrap();
     let mut fnptrs = Vec::new();
     for m in fnptr_typedef.captures_iter(body) {
         known.fn_ptrs.insert(m[2].to_owned());
@@ -456,7 +474,9 @@ fn generate(header: &str) -> String {
                     let p = p.trim().trim_start_matches('*');
                     let arr = Regex::new(r"^(\w+)\s*(\[([^\]]+)\])?$").unwrap();
                     match arr.captures(p) {
-                        Some(a) => names.push((a[1].to_owned(), a.get(3).map(|x| x.as_str().to_owned()))),
+                        Some(a) => {
+                            names.push((a[1].to_owned(), a.get(3).map(|x| x.as_str().to_owned())))
+                        }
                         None => ok = false,
                     }
                 }
@@ -486,8 +506,22 @@ fn generate(header: &str) -> String {
     // can derive Default/PartialEq.
     let mut plain: BTreeSet<String> = BTreeSet::new();
     let numeric = |t: &str, plain: &BTreeSet<String>| {
-        matches!(t, "bool" | "c_char" | "i8" | "u8" | "i16" | "u16" | "i32" | "u32" | "i64" | "u64" | "f32" | "f64" | "usize")
-            || scalar_types.get(t).is_some_and(|r| !r.starts_with('*') && !r.starts_with('['))
+        matches!(
+            t,
+            "bool"
+                | "c_char"
+                | "i8"
+                | "u8"
+                | "i16"
+                | "u16"
+                | "i32"
+                | "u32"
+                | "i64"
+                | "u64"
+                | "f32"
+                | "f64"
+                | "usize"
+        ) || scalar_types.get(t).is_some_and(|r| !r.starts_with('*') && !r.starts_with('['))
             || plain.contains(t)
     };
     loop {
@@ -508,8 +542,13 @@ fn generate(header: &str) -> String {
         match layouts.get(name) {
             Some(fields) => {
                 let simple = plain.contains(name);
-                let derives = if simple { "Debug, Clone, Copy, Default, PartialEq" } else { "Debug, Clone, Copy" };
-                let _ = writeln!(out_structs, "#[repr(C)]\n#[derive({derives})]\npub struct {name} {{");
+                let derives = if simple {
+                    "Debug, Clone, Copy, Default, PartialEq"
+                } else {
+                    "Debug, Clone, Copy"
+                };
+                let _ =
+                    writeln!(out_structs, "#[repr(C)]\n#[derive({derives})]\npub struct {name} {{");
                 for (n, t) in fields {
                     let _ = writeln!(out_structs, "    pub {n}: {t},");
                 }
@@ -541,7 +580,9 @@ fn generate(header: &str) -> String {
     let mut functions: BTreeMap<String, Function> = BTreeMap::new();
     for (i, line) in lines.iter().enumerate() {
         let Some(ft) = func_t.captures(line) else { continue };
-        let Some(name) = lines[i + 1..(i + 4).min(lines.len())].iter().find_map(|l| export.captures(l)) else {
+        let Some(name) =
+            lines[i + 1..(i + 4).min(lines.len())].iter().find_map(|l| export.captures(l))
+        else {
             continue;
         };
         let name = name[1].to_owned();
@@ -558,12 +599,21 @@ fn generate(header: &str) -> String {
             skipped.push(format!("fn {name}: {}", line.trim()));
             continue;
         };
-        let decl = lines[..i].iter().rev().take(4).find(|l| l.trim_end().ends_with('{') && l.contains('('));
+        let decl = lines[..i]
+            .iter()
+            .rev()
+            .take(4)
+            .find(|l| l.trim_end().ends_with('{') && l.contains('('));
         let names = decl
             .and_then(|d| param_names(d))
-            .filter(|n| n.len() == arg_types.len() && n.iter().collect::<BTreeSet<_>>().len() == n.len())
+            .filter(|n| {
+                n.len() == arg_types.len() && n.iter().collect::<BTreeSet<_>>().len() == n.len()
+            })
             .unwrap_or_else(|| (0..arg_types.len()).map(|i| format!("a{i}")).collect());
-        functions.insert(name.clone(), Function { export: name, ret, args: names.into_iter().zip(arg_types).collect() });
+        functions.insert(
+            name.clone(),
+            Function { export: name, ret, args: names.into_iter().zip(arg_types).collect() },
+        );
     }
     for f in functions.values() {
         let params: Vec<String> = f.args.iter().map(|(n, t)| format!("{n}: {t}")).collect();

@@ -17,12 +17,16 @@
 
 pub mod sys;
 
-use core::ffi::{CStr, c_char, c_void};
-use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use core::{
+    ffi::{CStr, c_char, c_void},
+    sync::atomic::{AtomicBool, AtomicUsize, Ordering},
+};
 use std::ffi::CString;
 
-use windows_sys::Win32::Foundation::HMODULE;
-use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
+use windows_sys::Win32::{
+    Foundation::HMODULE,
+    System::LibraryLoader::{GetModuleHandleW, GetProcAddress},
+};
 
 fn module() -> HMODULE {
     static MODULE: AtomicUsize = AtomicUsize::new(0);
@@ -163,7 +167,8 @@ pub fn rename_section(path: &str, new_name: &str) -> bool {
 
 /// `DeleteSection`
 pub fn delete_section(path: &str) -> bool {
-    export!(c"DeleteSection": fn(*const c_char) -> bool).is_some_and(|f| unsafe { f(cstring(path).as_ptr()) })
+    export!(c"DeleteSection": fn(*const c_char) -> bool)
+        .is_some_and(|f| unsafe { f(cstring(path).as_ptr()) })
 }
 
 /// `SetSectionFlags`
@@ -188,8 +193,13 @@ pub fn add_window(render: RenderFunction, pause_game: bool) -> Option<&'static W
 }
 
 /// `AddWindowWithView`
-pub fn add_window_with_view(render: RenderFunction, view: &str, pause_game: bool) -> Option<&'static WindowInterface> {
-    let f = export!(c"AddWindowWithView": fn(RenderFunction, *const c_char) -> *mut WindowInterface)?;
+pub fn add_window_with_view(
+    render: RenderFunction,
+    view: &str,
+    pause_game: bool,
+) -> Option<&'static WindowInterface> {
+    let f =
+        export!(c"AddWindowWithView": fn(RenderFunction, *const c_char) -> *mut WindowInterface)?;
     let w = unsafe { f(render, cstring(view).as_ptr()).as_ref() }?;
     w.block_user_input.store(pause_game, Ordering::Release);
     Some(w)

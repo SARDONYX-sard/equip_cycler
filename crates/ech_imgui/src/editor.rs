@@ -1,16 +1,19 @@
 //! The hotkey editor window (port of the C++ `ui_drawing.h`), with presets,
 //! key recording, multi-tap selection and translated text.
 
-use ech_core::combo::KeyCombo;
-use ech_core::editor::{EditorModel, EquipsetUi, SlotChoice, swap_rows};
-use ech_core::equipset::Equipset;
-use ech_core::gear::{Gear, GearCategory, GearSlot};
-use ech_core::hotkeys::Hotkeys;
-use ech_core::i18n::{Text, Texts};
-use ech_core::keys::Key;
-use ech_core::presets::{PresetStore, normalize_name};
-use ech_core::recorder::{RecordResult, Recorder};
-use ech_core::settings::{NotifyStyle, Settings};
+use ech_core::{
+    combo::KeyCombo,
+    editor::{EditorModel, EquipsetUi, SlotChoice, swap_rows},
+    equipset::Equipset,
+    gear::{Gear, GearCategory, GearSlot},
+    hotkeys::Hotkeys,
+    i18n::{Text, Texts},
+    keys::Key,
+    presets::{PresetStore, normalize_name},
+    recorder::{RecordResult, Recorder},
+    settings::{NotifyStyle, Settings},
+};
+
 use crate::gui::Gui;
 
 /// Game callbacks used by the editor.
@@ -138,7 +141,9 @@ impl Editor {
             RecordResult::Cancelled => self.recording = None,
             RecordResult::Done(combo) => {
                 let (hotkey, keyset) = (rec.hotkey, rec.keyset);
-                if let Some(slot) = self.model.hotkeys.get_mut(hotkey).and_then(|hk| hk.keysets.get_mut(keyset)) {
+                if let Some(slot) =
+                    self.model.hotkeys.get_mut(hotkey).and_then(|hk| hk.keysets.get_mut(keyset))
+                {
                     *slot = combo;
                 }
                 self.recording = None;
@@ -162,7 +167,10 @@ impl Editor {
                 true
             }
             Err(_) => {
-                self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&self.preset).display().to_string())]));
+                self.set_status(texts.fmt(
+                    Text::ErrorWrite,
+                    &[("path", &self.store.path(&self.preset).display().to_string())],
+                ));
                 false
             }
         }
@@ -171,7 +179,8 @@ impl Editor {
     /// Saves unsaved changes and returns the final state.
     pub fn finish(mut self, texts: &Texts) -> Finished {
         self.recording = None;
-        let error = if self.is_dirty() && !self.save_current(texts) { self.status.take() } else { None };
+        let error =
+            if self.is_dirty() && !self.save_current(texts) { self.status.take() } else { None };
         Finished { preset: self.preset, hotkeys: self.model.to_hotkeys(), error }
     }
 
@@ -197,7 +206,10 @@ impl Editor {
                 true
             }
             Err(_) => {
-                self.set_status(texts.fmt(Text::ErrorRead, &[("path", &self.store.path(name).display().to_string())]));
+                self.set_status(texts.fmt(
+                    Text::ErrorRead,
+                    &[("path", &self.store.path(name).display().to_string())],
+                ));
                 false
             }
         }
@@ -219,7 +231,10 @@ impl Editor {
                     self.saved = Hotkeys::default();
                     // Write the empty file so the preset shows up in the list.
                     if self.store.save(&self.preset, &self.saved).is_err() {
-                        self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&self.preset).display().to_string())]));
+                        self.set_status(texts.fmt(
+                            Text::ErrorWrite,
+                            &[("path", &self.store.path(&self.preset).display().to_string())],
+                        ));
                     }
                 }
             }
@@ -230,7 +245,10 @@ impl Editor {
                         self.preset = name;
                         self.saved = hotkeys;
                     }
-                    Err(_) => self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&name).display().to_string())])),
+                    Err(_) => self.set_status(texts.fmt(
+                        Text::ErrorWrite,
+                        &[("path", &self.store.path(&name).display().to_string())],
+                    )),
                 }
             }
             Confirm::Rename(name) => {
@@ -244,12 +262,18 @@ impl Editor {
                         self.preset = name;
                         self.save_current(texts);
                     }
-                    Err(_) => self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&name).display().to_string())])),
+                    Err(_) => self.set_status(texts.fmt(
+                        Text::ErrorWrite,
+                        &[("path", &self.store.path(&name).display().to_string())],
+                    )),
                 }
             }
             Confirm::Delete(name) => {
                 if self.store.delete(&name).is_err() {
-                    self.set_status(texts.fmt(Text::ErrorRemove, &[("path", &self.store.path(&name).display().to_string())]));
+                    self.set_status(texts.fmt(
+                        Text::ErrorRemove,
+                        &[("path", &self.store.path(&name).display().to_string())],
+                    ));
                     return;
                 }
                 if name == self.preset {
@@ -312,7 +336,9 @@ impl Editor {
                 }
                 gui.end_child();
                 gui.same_line();
-                if gui.begin_child("hotkey_in_focus", [0.0, 0.0], false) && self.model.focus < self.model.hotkeys.len() {
+                if gui.begin_child("hotkey_in_focus", [0.0, 0.0], false)
+                    && self.model.focus < self.model.hotkeys.len()
+                {
                     self.draw_keysets(gui, texts);
                     gui.dummy([0.0, gui.text_line_height() * 0.5]);
                     self.draw_equipsets(gui, texts, host);
@@ -395,16 +421,25 @@ impl Editor {
         }
         gui.end_disabled();
 
-        gui.text_disabled(&texts.fmt(Text::PresetOpenFolderHint, &[("dir", &self.store.dir().display().to_string())]));
+        gui.text_disabled(
+            &texts.fmt(
+                Text::PresetOpenFolderHint,
+                &[("dir", &self.store.dir().display().to_string())],
+            ),
+        );
     }
 
     fn confirm_prompt(&self, confirm: &Confirm, texts: &Texts) -> String {
         match confirm {
             Confirm::Switch(n) => texts.fmt(Text::ConfirmSwitch, &[("name", n)]),
             Confirm::New(n) => texts.fmt(Text::ConfirmNew, &[("name", n)]),
-            Confirm::SaveAs(n) if self.store.find(n).is_some() => texts.fmt(Text::ConfirmOverwrite, &[("name", n)]),
+            Confirm::SaveAs(n) if self.store.find(n).is_some() => {
+                texts.fmt(Text::ConfirmOverwrite, &[("name", n)])
+            }
             Confirm::SaveAs(n) => texts.fmt(Text::ConfirmSaveAs, &[("name", n)]),
-            Confirm::Rename(n) => texts.fmt(Text::ConfirmRename, &[("old", &self.preset), ("name", n)]),
+            Confirm::Rename(n) => {
+                texts.fmt(Text::ConfirmRename, &[("old", &self.preset), ("name", n)])
+            }
             Confirm::Delete(n) => texts.fmt(Text::ConfirmDelete, &[("name", n)]),
             Confirm::Reload => texts.fmt(Text::ConfirmReload, &[("name", &self.preset)]),
         }
@@ -460,7 +495,11 @@ impl Editor {
                 }
                 gui.same_line();
                 gui.set_next_item_width(gui.content_avail()[0]);
-                gui.input_text("##name", texts.get(Text::HotkeyNameHint), &mut self.model.hotkeys[row].name);
+                gui.input_text(
+                    "##name",
+                    texts.get(Text::HotkeyNameHint),
+                    &mut self.model.hotkeys[row].name,
+                );
                 gui.table_set_column(1);
                 op = row_controls(gui, row, len).or(op);
                 gui.pop_id();
@@ -501,10 +540,12 @@ impl Editor {
                 gui.table_next_row();
 
                 gui.table_set_column(0);
-                let recording_row = self.recording.as_ref().filter(|r| r.hotkey == focus && r.keyset == row);
+                let recording_row =
+                    self.recording.as_ref().filter(|r| r.hotkey == focus && r.keyset == row);
                 if let Some(rec) = recording_row {
                     let peak = rec.recorder.peak().display();
-                    let label = if peak.is_empty() { texts.get(Text::Recording).to_owned() } else { peak };
+                    let label =
+                        if peak.is_empty() { texts.get(Text::Recording).to_owned() } else { peak };
                     gui.text_colored([1.0, 0.8, 0.2, 1.0], &label);
                 } else {
                     let display = self.model.hotkeys[focus].keysets[row].display();
@@ -588,14 +629,19 @@ impl Editor {
             self.recording = None;
         }
         if let Some(row) = start_recording {
-            self.recording = Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
+            self.recording =
+                Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
         }
         if gui.button(texts.get(Text::KeysetsNew), gui.content_avail()[0]) {
             self.model.hotkeys[focus].keysets.push(KeyCombo::NONE);
             let row = self.model.hotkeys[focus].keysets.len() - 1;
-            self.recording = Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
+            self.recording =
+                Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
         }
-        gui.text_disabled(&texts.fmt(Text::HoldHint, &[("secs", &format!("{:.2}", self.settings.hold_threshold_secs))]));
+        gui.text_disabled(&texts.fmt(
+            Text::HoldHint,
+            &[("secs", &format!("{:.2}", self.settings.hold_threshold_secs))],
+        ));
     }
 
     fn draw_settings(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
@@ -613,7 +659,9 @@ impl Editor {
                 s.language.clear();
                 changed = true;
             }
-            for lang in std::iter::once("english".to_owned()).chain(languages.into_iter().filter(|l| l != "english")) {
+            for lang in std::iter::once("english".to_owned())
+                .chain(languages.into_iter().filter(|l| l != "english"))
+            {
                 if gui.selectable(&lang, s.language == lang) {
                     s.language = lang;
                     changed = true;
@@ -633,7 +681,8 @@ impl Editor {
             (NotifyStyle::Subtitle, texts.get(Text::NotifyStyleSubtitle)),
             (NotifyStyle::Notification, texts.get(Text::NotifyStyleNotification)),
         ];
-        let current = styles.iter().find(|(st, _)| *st == s.notify_style).map_or(styles[0].1, |(_, l)| l);
+        let current =
+            styles.iter().find(|(st, _)| *st == s.notify_style).map_or(styles[0].1, |(_, l)| l);
         gui.set_next_item_width(gui.text_width("M") * 12.0);
         if gui.begin_combo(texts.get(Text::SettingsNotifyStyle), current, false) {
             for (style, label) in styles {
@@ -645,7 +694,13 @@ impl Editor {
             gui.end_combo();
         }
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        changed |= gui.slider_f32(texts.get(Text::SettingsNotifyDuration), &mut s.notify_duration_secs, 0.5, 10.0, "%.1f s");
+        changed |= gui.slider_f32(
+            texts.get(Text::SettingsNotifyDuration),
+            &mut s.notify_duration_secs,
+            0.5,
+            10.0,
+            "%.1f s",
+        );
         gui.end_disabled();
 
         gui.dummy([0.0, gui.text_line_height() * 0.5]);
@@ -675,7 +730,8 @@ impl Editor {
         gui.text(texts.get(Text::Equipsets));
         gui.separator();
 
-        let headers = [Text::SlotLeft, Text::SlotRight, Text::SlotAmmo, Text::SlotShout].map(|t| texts.get(t));
+        let headers = [Text::SlotLeft, Text::SlotRight, Text::SlotAmmo, Text::SlotShout]
+            .map(|t| texts.get(t));
         let len = self.model.hotkeys[focus].equipsets.len();
         let mut op = None;
 
@@ -716,7 +772,9 @@ impl Editor {
 
                         // Owned / known gear, searchable.
                         gui.separator();
-                        gui.set_next_item_width(gui.content_avail()[0].max(gui.text_width("M") * 14.0));
+                        gui.set_next_item_width(
+                            gui.content_avail()[0].max(gui.text_width("M") * 14.0),
+                        );
                         gui.input_text("##filter", texts.get(Text::SearchHint), &mut self.filter);
                         let cands = self.candidates[col].get_or_insert_with(|| {
                             let mut list: Vec<_> = host
@@ -746,7 +804,8 @@ impl Editor {
                                 current_cat = Some(*cat);
                                 gui.text_disabled(texts.get(category_text(*cat)));
                             }
-                            let selected = choice == SlotChoice::Gear && slot_ui.gear.as_ref() == Some(gear);
+                            let selected =
+                                choice == SlotChoice::Gear && slot_ui.gear.as_ref() == Some(gear);
                             if gui.selectable(&format!("  {label}##cand{i}"), selected) {
                                 slot_ui.gear = Some(gear.clone());
                                 slot_ui.choice = SlotChoice::Gear;
@@ -762,7 +821,11 @@ impl Editor {
                     if gui.is_item_hovered()
                         && let Some(g) = &slot_ui.gear
                     {
-                        gui.tooltip(&format!("{}\n{}", gear_label.as_deref().unwrap_or_default(), g.form));
+                        gui.tooltip(&format!(
+                            "{}\n{}",
+                            gear_label.as_deref().unwrap_or_default(),
+                            g.form
+                        ));
                     }
                     gui.pop_id();
                 }
@@ -785,7 +848,9 @@ impl Editor {
 
         if gui.button(texts.get(Text::AddEquipped), gui.content_avail()[0]) {
             match host.equipped() {
-                Some(es) => self.model.hotkeys[focus].equipsets.push(EquipsetUi::from_equipset(&es)),
+                Some(es) => {
+                    self.model.hotkeys[focus].equipsets.push(EquipsetUi::from_equipset(&es))
+                }
                 None => self.set_status(texts.get(Text::ErrorPlayer).to_owned()),
             }
         }

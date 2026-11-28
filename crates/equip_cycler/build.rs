@@ -1,6 +1,6 @@
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    
+
     let mut res = winresource::WindowsResource::new();
     res.set("FileDescription", "Equipment Cycle Hotkeys SKSE plugin");
     res.set("ProductName", "EquipCycler");

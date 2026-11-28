@@ -7,10 +7,12 @@
 //! - `test`: tests the whole workspace (default-members is only the DLL).
 //! - `gen-smf`: regenerates the SKSE Menu Framework bindings from the header.
 
-use std::fs;
-use std::io::{BufRead, BufReader};
-use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode, Stdio};
+use std::{
+    fs,
+    io::{BufRead, BufReader},
+    path::{Path, PathBuf},
+    process::{Command, ExitCode, Stdio},
+};
 
 const DLL_CRATE: &str = "equip_cycler";
 const MOD_NAME: &str = "EquipCycler";
@@ -48,13 +50,18 @@ struct BuildArgs {
 fn parse_build_args(mut args: pico_args::Arguments) -> Result<BuildArgs> {
     let release = args.contains("--release");
     let no_menu_framework = args.contains("--no-menu-framework");
-    let dest_mode: Option<String> = args.opt_value_from_str("--dest-mode").map_err(|e| e.to_string())?;
-    let dest: Option<PathBuf> = args.opt_value_from_os_str("--dest", |s| Ok::<_, String>(PathBuf::from(s))).map_err(|e| e.to_string())?;
+    let dest_mode: Option<String> =
+        args.opt_value_from_str("--dest-mode").map_err(|e| e.to_string())?;
+    let dest: Option<PathBuf> = args
+        .opt_value_from_os_str("--dest", |s| Ok::<_, String>(PathBuf::from(s)))
+        .map_err(|e| e.to_string())?;
     let rest = args.finish();
     if !rest.is_empty() {
-        return Err(format!("unexpected arguments: {rest:?}
+        return Err(format!(
+            "unexpected arguments: {rest:?}
 
-{HELP}"));
+{HELP}"
+        ));
     }
     let dest = match (dest, dest_mode.as_deref()) {
         (Some(d), _) => Some(d),
@@ -85,15 +92,20 @@ fn run_cli() -> Result<()> {
         None | Some("build") => build(parse_build_args(args)?),
         Some("test") => run("cargo", &["test", "--workspace", "--locked"]),
         Some("n-test") => run("cargo", &["nextest", "run", "--workspace", "--locked"]),
-        Some("gen-smf") => run("cargo", &["run", "-p", "smf_bindgen", "--locked", "--", SMF_HEADER, SMF_OUTPUT]),
-        Some(other) => Err(format!("unknown command '{other}'
+        Some("gen-smf") => {
+            run("cargo", &["run", "-p", "smf_bindgen", "--locked", "--", SMF_HEADER, SMF_OUTPUT])
+        }
+        Some(other) => Err(format!(
+            "unknown command '{other}'
 
-{HELP}")),
+{HELP}"
+        )),
     }
 }
 
 fn build(args: BuildArgs) -> Result<()> {
-    let mut cargo_args = vec!["build", "-p", DLL_CRATE, "--locked", "--message-format=json-render-diagnostics"];
+    let mut cargo_args =
+        vec!["build", "-p", DLL_CRATE, "--locked", "--message-format=json-render-diagnostics"];
     if args.release {
         cargo_args.push("--release");
     }
@@ -184,7 +196,8 @@ fn copy_dir(from: &Path, to: &Path) -> Result<()> {
 
 fn run(cmd: &str, args: &[&str]) -> Result<()> {
     println!("Running: {cmd} {}", args.join(" "));
-    let status = Command::new(cmd).args(args).status().map_err(|e| format!("failed to run {cmd}: {e}"))?;
+    let status =
+        Command::new(cmd).args(args).status().map_err(|e| format!("failed to run {cmd}: {e}"))?;
     if !status.success() {
         return Err(format!("command failed: {cmd} {}", args.join(" ")));
     }
@@ -196,7 +209,9 @@ fn create_dir(path: &Path) -> Result<()> {
 }
 
 fn copy_file(from: &Path, to: &Path) -> Result<()> {
-    fs::copy(from, to).map(|_| ()).map_err(|e| format!("failed to copy {} to {}: {e}", from.display(), to.display()))
+    fs::copy(from, to)
+        .map(|_| ())
+        .map_err(|e| format!("failed to copy {} to {}: {e}", from.display(), to.display()))
 }
 
 type Result<T, E = String> = core::result::Result<T, E>;

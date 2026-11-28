@@ -6,8 +6,10 @@
 //! identical preset already exists. The active preset is not changed.
 
 use ech_core::hotkeys::Hotkeys;
-use libskyrim::skse::{SerializationInterface, get_serialization_interface};
-use libskyrim::{skse_debug, skse_error, skse_message};
+use libskyrim::{
+    skse::{SerializationInterface, get_serialization_interface},
+    skse_debug, skse_error, skse_message,
+};
 
 use crate::state;
 
@@ -38,7 +40,9 @@ unsafe extern "system" fn load(intfc: *mut SerializationInterface) {
         let mut buf = vec![0u8; length as usize];
         let read = intfc.read_record_data(buf.as_mut_ptr().cast(), length);
         buf.truncate(read as usize);
-        let Some(hotkeys) = core::str::from_utf8(&buf).ok().and_then(|s| Hotkeys::from_preset_json(s).ok()) else {
+        let Some(hotkeys) =
+            core::str::from_utf8(&buf).ok().and_then(|s| Hotkeys::from_preset_json(s).ok())
+        else {
             skse_error!("cannot parse the C++ Equipment Cycle Hotkeys co-save record");
             continue;
         };
@@ -58,6 +62,9 @@ fn export(hotkeys: &Hotkeys) {
     let name = st.store.unique_name(IMPORT_NAME);
     match st.store.save(&name, hotkeys) {
         Ok(()) => skse_message!("exported C++ co-save hotkeys to preset '{name}'"),
-        Err(e) => skse_error!("cannot export co-save hotkeys to '{}': {e}", st.store.path(&name).display()),
+        Err(e) => skse_error!(
+            "cannot export co-save hotkeys to '{}': {e}",
+            st.store.path(&name).display()
+        ),
     }
 }

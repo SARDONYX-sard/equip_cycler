@@ -192,12 +192,12 @@ fn is_zero(n: &u32) -> bool {
 impl Serialize for EquipItem {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         let repr = match self {
-            Self::Unequip(slot) => ItemRepr { slot: slot.index(), unequip: true, ..Default::default() },
+            Self::Unequip(slot) => {
+                ItemRepr { slot: slot.index(), unequip: true, ..Default::default() }
+            }
             Self::Gear(g) => {
-                let (extra_ench_mod, extra_ench_id) = g
-                    .extra_ench
-                    .as_ref()
-                    .map_or((String::new(), 0), |e| (e.plugin.clone(), e.id));
+                let (extra_ench_mod, extra_ench_id) =
+                    g.extra_ench.as_ref().map_or((String::new(), 0), |e| (e.plugin.clone(), e.id));
                 ItemRepr {
                     slot: g.slot().index(),
                     unequip: false,

@@ -205,14 +205,20 @@ mod tests {
 
     #[test]
     fn falls_back_and_formats() {
-        let t = Texts::from_jsonc("Japanese", r#"{"yes": "はい", "n": 1, "typo_key": "x", // c
-        }"#)
+        let t = Texts::from_jsonc(
+            "Japanese",
+            r#"{"yes": "はい", "n": 1, "typo_key": "x", // c
+        }"#,
+        )
         .unwrap();
         assert_eq!(t.language, "japanese");
         assert_eq!(t.get(Text::Yes), "はい");
         assert_eq!(t.get(Text::No), "No");
         assert_eq!(t.unknown_keys, vec!["n".to_owned(), "typo_key".to_owned()]);
-        assert_eq!(t.fmt(Text::ConfirmDelete, &[("name", "A")]), "Delete preset 'A'? This cannot be undone.");
+        assert_eq!(
+            t.fmt(Text::ConfirmDelete, &[("name", "A")]),
+            "Delete preset 'A'? This cannot be undone."
+        );
     }
 
     #[test]
