@@ -29,6 +29,43 @@ impl GearSlot {
     }
 }
 
+/// Groups of the equipset choice lists, in display order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum GearCategory {
+    Weapon,
+    Shield,
+    Torch,
+    Scroll,
+    Destruction,
+    Restoration,
+    Conjuration,
+    Alteration,
+    Illusion,
+    /// Spells of no school.
+    Spell,
+    Power,
+    Shout,
+    Ammo,
+}
+
+impl GearCategory {
+    pub const ALL: [Self; 13] = [
+        Self::Weapon,
+        Self::Shield,
+        Self::Torch,
+        Self::Scroll,
+        Self::Destruction,
+        Self::Restoration,
+        Self::Conjuration,
+        Self::Alteration,
+        Self::Illusion,
+        Self::Spell,
+        Self::Power,
+        Self::Shout,
+        Self::Ammo,
+    ];
+}
+
 /// A form identified across load orders: `(plugin file name, local form ID)`.
 /// An empty plugin means a dynamic form (`0xFF......`), where `id` is the full ID.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]

@@ -20,7 +20,9 @@ const RANGES_LATIN_EXT: &[u32] = &[0x0020, 0x024F, 0x2000, 0x206F, 0];
 pub fn glyph_ranges_for(language: &str) -> Vec<FontGlyphRanges> {
     let mut ranges = vec![FontGlyphRanges::from_slice(RANGES_LATIN_EXT)];
     match language {
-        "japanese" => ranges.push(FontGlyphRanges::japanese()),
+        // `FontGlyphRanges::japanese()` only has ~3000 common kanji (JIS level 2
+        // and item names show as "?"); the full CJK range covers kana too.
+        "japanese" => ranges.push(FontGlyphRanges::chinese_full()),
         "chinese" | "chinese_simplified" | "chinese_traditional" => ranges.push(FontGlyphRanges::chinese_full()),
         "korean" => ranges.push(FontGlyphRanges::korean()),
         "russian" | "ukrainian" | "cyrillic" => ranges.push(FontGlyphRanges::cyrillic()),

@@ -202,6 +202,7 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
+    use crate::keys::Key;
     use crate::gear::{EquipItem, FormRef, Gear, GearSlot};
 
     fn set(id: u32) -> Equipset {
@@ -213,13 +214,13 @@ mod tests {
             vec![
                 Hotkey {
                     name: "a".into(),
-                    keysets: vec![KeyCombo::new(&[2], 1)],
+                    keysets: vec![KeyCombo::new(&[Key::Digit1], 1)],
                     equipsets: Equipsets::new(vec![set(1), set(2), set(3)], 0),
                 },
                 Hotkey { name: "empty".into(), ..Default::default() },
                 Hotkey {
                     name: "b".into(),
-                    keysets: vec![KeyCombo::new(&[3], 2)],
+                    keysets: vec![KeyCombo::new(&[Key::Digit2], 2)],
                     equipsets: Equipsets::new(vec![set(4), set(5)], 0),
                 },
             ],
@@ -271,7 +272,7 @@ mod tests {
             "selected_equipset":1,"equipsets":[[{"slot":0,"unequip":true}],[{"slot":3,"mod":"Skyrim.esm","id":5}]]}]}"#;
         let hk = Hotkeys::from_preset_json(json).unwrap();
         assert_eq!(hk.selected(), Some(0));
-        assert_eq!(hk.entries()[0].keysets, vec![KeyCombo::new(&[42, 2], 1)]);
+        assert_eq!(hk.entries()[0].keysets, vec![KeyCombo::new(&[Key::LShift, Key::Digit1], 1)]);
         assert_eq!(hk.selected_equipset().unwrap().items()[0].slot(), GearSlot::Shout);
     }
 }

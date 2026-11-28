@@ -4,10 +4,10 @@
 use ech_core::combo::KeyCombo;
 use ech_core::editor::{EditorModel, EquipsetUi, SlotChoice, swap_rows};
 use ech_core::equipset::Equipset;
-use ech_core::gear::{Gear, GearSlot};
+use ech_core::gear::{Gear, GearCategory, GearSlot};
 use ech_core::hotkeys::Hotkeys;
-use ech_core::i18n::Texts;
-use ech_core::keys::{KEYCODE_NAMES, KeyCode};
+use ech_core::i18n::{Text, Texts};
+use ech_core::keys::Key;
 use ech_core::presets::{PresetStore, normalize_name};
 use ech_core::recorder::{RecordResult, Recorder};
 use ech_core::settings::{NotifyStyle, Settings};
@@ -20,8 +20,9 @@ pub trait EditorHost {
     /// Display name of `gear` in the current game, `None` when its form
     /// cannot be found (missing plugin, another save's dynamic form).
     fn gear_name(&mut self, gear: &Gear) -> Option<String>;
-    /// Gear the player owns or knows that fits `slot` (equipset choices).
-    fn candidates(&mut self, slot: GearSlot) -> Vec<Gear>;
+    /// Gear the player owns or knows that fits `slot` (equipset choices),
+    /// with its group. Two-handed gear never fits the left hand.
+    fn candidates(&mut self, slot: GearSlot) -> Vec<(Gear, GearCategory)>;
     /// Languages with a translation file (lowercase, without `.json`).
     fn languages(&mut self) -> Vec<String>;
 }
@@ -64,7 +65,7 @@ pub struct Editor {
     recording: Option<Recording>,
     presets_cache: Option<Vec<String>>,
     /// Equipset choices per slot index with labels, built when first needed.
-    candidates: [Option<Vec<(Gear, String)>>; 4],
+    candidates: [Option<Vec<(Gear, GearCategory, String)>>; 4],
     /// Search text of the equipset choice lists.
     filter: String,
     languages: Option<Vec<String>>,
@@ -122,7 +123,7 @@ impl Editor {
         self.recording.is_some()
     }
 
-    pub fn on_record_key(&mut self, key: KeyCode, down: bool) {
+    pub fn on_record_key(&mut self, key: Key, down: bool) {
         let Some(rec) = &mut self.recording else {
             return;
         };
@@ -161,7 +162,7 @@ impl Editor {
                 true
             }
             Err(_) => {
-                self.set_status(texts.fmt("error_write", &[("path", &self.store.path(&self.preset).display().to_string())]));
+                self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&self.preset).display().to_string())]));
                 false
             }
         }
@@ -196,7 +197,7 @@ impl Editor {
                 true
             }
             Err(_) => {
-                self.set_status(texts.fmt("error_read", &[("path", &self.store.path(name).display().to_string())]));
+                self.set_status(texts.fmt(Text::ErrorRead, &[("path", &self.store.path(name).display().to_string())]));
                 false
             }
         }
@@ -218,7 +219,7 @@ impl Editor {
                     self.saved = Hotkeys::default();
                     // Write the empty file so the preset shows up in the list.
                     if self.store.save(&self.preset, &self.saved).is_err() {
-                        self.set_status(texts.fmt("error_write", &[("path", &self.store.path(&self.preset).display().to_string())]));
+                        self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&self.preset).display().to_string())]));
                     }
                 }
             }
@@ -229,7 +230,7 @@ impl Editor {
                         self.preset = name;
                         self.saved = hotkeys;
                     }
-                    Err(_) => self.set_status(texts.fmt("error_write", &[("path", &self.store.path(&name).display().to_string())])),
+                    Err(_) => self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&name).display().to_string())])),
                 }
             }
             Confirm::Rename(name) => {
@@ -243,12 +244,12 @@ impl Editor {
                         self.preset = name;
                         self.save_current(texts);
                     }
-                    Err(_) => self.set_status(texts.fmt("error_write", &[("path", &self.store.path(&name).display().to_string())])),
+                    Err(_) => self.set_status(texts.fmt(Text::ErrorWrite, &[("path", &self.store.path(&name).display().to_string())])),
                 }
             }
             Confirm::Delete(name) => {
                 if self.store.delete(&name).is_err() {
-                    self.set_status(texts.fmt("error_remove", &[("path", &self.store.path(&name).display().to_string())]));
+                    self.set_status(texts.fmt(Text::ErrorRemove, &[("path", &self.store.path(&name).display().to_string())]));
                     return;
                 }
                 if name == self.preset {
@@ -280,7 +281,7 @@ impl Editor {
     /// frame while the editor is active.
     pub fn draw_window(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
         let display = gui.display_size();
-        let title = format!("{} - {}###ech_editor", texts.get("window_title"), self.preset);
+        let title = format!("{} - {}###ech_editor", texts.get(Text::WindowTitle), self.preset);
         let mut open = true;
         if gui.begin_window(
             &title,
@@ -301,7 +302,7 @@ impl Editor {
         // Tighter rows than the default style (SKSE Menu Framework's is roomy).
         gui.push_compact(COMPACT_FRAME_PADDING, COMPACT_ITEM_SPACING);
         if gui.begin_tab_bar("##tabs") {
-            if gui.begin_tab_item(texts.get("tab_hotkeys")) {
+            if gui.begin_tab_item(texts.get(Text::TabHotkeys)) {
                 self.draw_preset_bar(gui, texts);
                 gui.separator();
 
@@ -319,7 +320,7 @@ impl Editor {
                 gui.end_child();
                 gui.end_tab_item();
             }
-            if gui.begin_tab_item(texts.get("tab_settings")) {
+            if gui.begin_tab_item(texts.get(Text::TabSettings)) {
                 self.draw_settings(gui, texts, host);
                 gui.end_tab_item();
             }
@@ -333,7 +334,7 @@ impl Editor {
 
     fn draw_preset_bar(&mut self, gui: &dyn Gui, texts: &Texts) {
         // Preset selector.
-        gui.text(texts.get("menu_preset"));
+        gui.text(texts.get(Text::MenuPreset));
         gui.same_line();
         gui.set_next_item_width(gui.text_width("M") * 16.0);
         if gui.begin_combo("##preset", &self.preset, true) {
@@ -357,55 +358,55 @@ impl Editor {
         // Name + actions.
         gui.same_line();
         gui.set_next_item_width(gui.text_width("M") * 14.0);
-        gui.input_text("##preset_name", texts.get("preset_name_hint"), &mut self.name_input);
+        gui.input_text("##preset_name", texts.get(Text::PresetNameHint), &mut self.name_input);
         let name = normalize_name(&self.name_input);
         let exists = name.as_deref().and_then(|n| self.store.find(n));
         let valid_new = name.is_some() && exists.is_none();
 
         gui.same_line();
         gui.begin_disabled(!valid_new);
-        if gui.button(texts.get("preset_new"), 0.0) {
+        if gui.button(texts.get(Text::PresetNew), 0.0) {
             self.ask(Confirm::New(name.clone().unwrap_or_default()));
         }
         gui.same_line();
-        if gui.button(texts.get("preset_rename"), 0.0) {
+        if gui.button(texts.get(Text::PresetRename), 0.0) {
             self.ask(Confirm::Rename(name.clone().unwrap_or_default()));
         }
         gui.end_disabled();
 
         gui.same_line();
         gui.begin_disabled(name.is_none() || exists.as_deref() == Some(self.preset.as_str()));
-        if gui.button(texts.get("preset_save_as"), 0.0) {
+        if gui.button(texts.get(Text::PresetSaveAs), 0.0) {
             self.ask(Confirm::SaveAs(exists.clone().or(name.clone()).unwrap_or_default()));
         }
         gui.end_disabled();
 
         gui.same_line();
         gui.begin_disabled(!self.store.path(&self.preset).exists());
-        if gui.button(texts.get("preset_delete"), 0.0) {
+        if gui.button(texts.get(Text::PresetDelete), 0.0) {
             self.ask(Confirm::Delete(self.preset.clone()));
         }
         gui.end_disabled();
 
         gui.same_line();
         gui.begin_disabled(!self.is_dirty());
-        if gui.button(texts.get("preset_reload"), 0.0) {
+        if gui.button(texts.get(Text::PresetReload), 0.0) {
             self.ask(Confirm::Reload);
         }
         gui.end_disabled();
 
-        gui.text_disabled(&texts.fmt("preset_open_folder_hint", &[("dir", &self.store.dir().display().to_string())]));
+        gui.text_disabled(&texts.fmt(Text::PresetOpenFolderHint, &[("dir", &self.store.dir().display().to_string())]));
     }
 
     fn confirm_prompt(&self, confirm: &Confirm, texts: &Texts) -> String {
         match confirm {
-            Confirm::Switch(n) => texts.fmt("confirm_switch", &[("name", n)]),
-            Confirm::New(n) => texts.fmt("confirm_new", &[("name", n)]),
-            Confirm::SaveAs(n) if self.store.find(n).is_some() => texts.fmt("confirm_overwrite", &[("name", n)]),
-            Confirm::SaveAs(n) => texts.fmt("confirm_save_as", &[("name", n)]),
-            Confirm::Rename(n) => texts.fmt("confirm_rename", &[("old", &self.preset), ("name", n)]),
-            Confirm::Delete(n) => texts.fmt("confirm_delete", &[("name", n)]),
-            Confirm::Reload => texts.fmt("confirm_reload", &[("name", &self.preset)]),
+            Confirm::Switch(n) => texts.fmt(Text::ConfirmSwitch, &[("name", n)]),
+            Confirm::New(n) => texts.fmt(Text::ConfirmNew, &[("name", n)]),
+            Confirm::SaveAs(n) if self.store.find(n).is_some() => texts.fmt(Text::ConfirmOverwrite, &[("name", n)]),
+            Confirm::SaveAs(n) => texts.fmt(Text::ConfirmSaveAs, &[("name", n)]),
+            Confirm::Rename(n) => texts.fmt(Text::ConfirmRename, &[("old", &self.preset), ("name", n)]),
+            Confirm::Delete(n) => texts.fmt(Text::ConfirmDelete, &[("name", n)]),
+            Confirm::Reload => texts.fmt(Text::ConfirmReload, &[("name", &self.preset)]),
         }
     }
 
@@ -420,13 +421,13 @@ impl Editor {
             None => gui.close_current_popup(),
             Some(confirm) => {
                 gui.text(&self.confirm_prompt(&confirm, texts));
-                if gui.button(texts.get("yes"), 0.0) {
+                if gui.button(texts.get(Text::Yes), 0.0) {
                     self.confirm = None;
                     gui.close_current_popup();
                     self.apply_confirm(confirm, texts);
                 }
                 gui.same_line();
-                if gui.button(texts.get("no"), 0.0) {
+                if gui.button(texts.get(Text::No), 0.0) {
                     self.confirm = None;
                     gui.close_current_popup();
                 }
@@ -459,7 +460,7 @@ impl Editor {
                 }
                 gui.same_line();
                 gui.set_next_item_width(gui.content_avail()[0]);
-                gui.input_text("##name", texts.get("hotkey_name_hint"), &mut self.model.hotkeys[row].name);
+                gui.input_text("##name", texts.get(Text::HotkeyNameHint), &mut self.model.hotkeys[row].name);
                 gui.table_set_column(1);
                 op = row_controls(gui, row, len).or(op);
                 gui.pop_id();
@@ -475,7 +476,7 @@ impl Editor {
         if op.is_some() {
             self.recording = None;
         }
-        if gui.button(texts.get("new_hotkey"), gui.content_avail()[0]) {
+        if gui.button(texts.get(Text::NewHotkey), gui.content_avail()[0]) {
             self.model.add_hotkey();
             self.recording = None;
         }
@@ -483,11 +484,11 @@ impl Editor {
 
     fn draw_keysets(&mut self, gui: &dyn Gui, texts: &Texts) {
         let focus = self.model.focus;
-        gui.text(texts.get("keysets"));
+        gui.text(texts.get(Text::Keysets));
         gui.separator();
 
-        let unbound = texts.get("unbound");
-        let tap_labels = [texts.get("taps_1"), texts.get("taps_2"), texts.get("taps_3")];
+        let unbound = texts.get(Text::Unbound);
+        let tap_labels = [texts.get(Text::Taps1), texts.get(Text::Taps2), texts.get(Text::Taps3)];
         let taps_width = tap_labels.iter().map(|l| gui.text_width(l)).fold(0.0, f32::max) + 16.0;
         let len = self.model.hotkeys[focus].keysets.len();
         let mut op = None;
@@ -503,7 +504,7 @@ impl Editor {
                 let recording_row = self.recording.as_ref().filter(|r| r.hotkey == focus && r.keyset == row);
                 if let Some(rec) = recording_row {
                     let peak = rec.recorder.peak().display();
-                    let label = if peak.is_empty() { texts.get("recording").to_owned() } else { peak };
+                    let label = if peak.is_empty() { texts.get(Text::Recording).to_owned() } else { peak };
                     gui.text_colored([1.0, 0.8, 0.2, 1.0], &label);
                 } else {
                     let display = self.model.hotkeys[focus].keysets[row].display();
@@ -512,7 +513,7 @@ impl Editor {
                         start_recording = Some(row);
                     }
                     if gui.is_item_hovered() {
-                        gui.tooltip(texts.get("record_hint"));
+                        gui.tooltip(texts.get(Text::RecordHint));
                     }
                 }
 
@@ -536,25 +537,22 @@ impl Editor {
                     gui.open_popup("##edit_keys");
                 }
                 if gui.is_item_hovered() {
-                    gui.tooltip(texts.get("edit_keys"));
+                    gui.tooltip(texts.get(Text::EditKeys));
                 }
                 if gui.begin_popup("##edit_keys") {
                     for col in 0..4 {
                         gui.push_id(col);
                         gui.set_next_item_width(gui.text_width("M") * 12.0);
                         let current = combo.keys().get(col).copied();
-                        let preview = current.map_or(unbound, |k| KEYCODE_NAMES[k as usize]);
+                        let preview: &str = current.map_or(unbound, |k| k.name());
                         if gui.begin_combo("##key", preview, true) {
                             if gui.selectable(unbound, current.is_none()) {
                                 *combo = combo.with_key_at(col, None);
                             }
-                            for (code, name) in KEYCODE_NAMES.iter().enumerate() {
-                                if name.is_empty() {
-                                    continue;
-                                }
-                                let selected = current == Some(code as KeyCode);
-                                if gui.selectable(name, selected) {
-                                    *combo = combo.with_key_at(col, Some(code as KeyCode));
+                            for &key in Key::ALL {
+                                let selected = current == Some(key);
+                                if gui.selectable(key.name(), selected) {
+                                    *combo = combo.with_key_at(col, Some(key));
                                 }
                                 if selected {
                                     gui.set_item_default_focus();
@@ -592,12 +590,12 @@ impl Editor {
         if let Some(row) = start_recording {
             self.recording = Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
         }
-        if gui.button(texts.get("keysets_new"), gui.content_avail()[0]) {
+        if gui.button(texts.get(Text::KeysetsNew), gui.content_avail()[0]) {
             self.model.hotkeys[focus].keysets.push(KeyCombo::NONE);
             let row = self.model.hotkeys[focus].keysets.len() - 1;
             self.recording = Some(Recording { hotkey: focus, keyset: row, recorder: Recorder::new() });
         }
-        gui.text_disabled(&texts.fmt("hold_hint", &[("secs", &format!("{:.2}", self.settings.hold_threshold_secs))]));
+        gui.text_disabled(&texts.fmt(Text::HoldHint, &[("secs", &format!("{:.2}", self.settings.hold_threshold_secs))]));
     }
 
     fn draw_settings(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
@@ -605,12 +603,12 @@ impl Editor {
         let s = &mut self.settings;
         let mut changed = false;
 
-        gui.text(texts.get("settings_language_section"));
+        gui.text(texts.get(Text::SettingsLanguageSection));
         gui.separator();
-        let auto = texts.get("language_auto");
+        let auto = texts.get(Text::LanguageAuto);
         let current = if s.language.is_empty() { auto } else { s.language.as_str() };
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        if gui.begin_combo(texts.get("settings_language"), current, false) {
+        if gui.begin_combo(texts.get(Text::SettingsLanguage), current, false) {
             if gui.selectable(auto, s.language.is_empty()) {
                 s.language.clear();
                 changed = true;
@@ -623,21 +621,21 @@ impl Editor {
             }
             gui.end_combo();
         }
-        gui.text_disabled(texts.get("settings_language_hint"));
+        gui.text_disabled(texts.get(Text::SettingsLanguageHint));
 
         gui.dummy([0.0, gui.text_line_height() * 0.5]);
 
-        gui.text(texts.get("settings_notify_section"));
+        gui.text(texts.get(Text::SettingsNotifySection));
         gui.separator();
-        changed |= gui.checkbox(texts.get("settings_notify"), &mut s.notify_equipset_change);
+        changed |= gui.checkbox(texts.get(Text::SettingsNotify), &mut s.notify_equipset_change);
         gui.begin_disabled(!s.notify_equipset_change);
         let styles = [
-            (NotifyStyle::Subtitle, texts.get("notify_style_subtitle")),
-            (NotifyStyle::Notification, texts.get("notify_style_notification")),
+            (NotifyStyle::Subtitle, texts.get(Text::NotifyStyleSubtitle)),
+            (NotifyStyle::Notification, texts.get(Text::NotifyStyleNotification)),
         ];
         let current = styles.iter().find(|(st, _)| *st == s.notify_style).map_or(styles[0].1, |(_, l)| l);
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        if gui.begin_combo(texts.get("settings_notify_style"), current, false) {
+        if gui.begin_combo(texts.get(Text::SettingsNotifyStyle), current, false) {
             for (style, label) in styles {
                 if gui.selectable(label, style == s.notify_style) {
                     s.notify_style = style;
@@ -647,37 +645,37 @@ impl Editor {
             gui.end_combo();
         }
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        changed |= gui.slider_f32(texts.get("settings_notify_duration"), &mut s.notify_duration_secs, 0.5, 10.0, "%.1f s");
+        changed |= gui.slider_f32(texts.get(Text::SettingsNotifyDuration), &mut s.notify_duration_secs, 0.5, 10.0, "%.1f s");
         gui.end_disabled();
 
         gui.dummy([0.0, gui.text_line_height() * 0.5]);
-        gui.text(texts.get("settings_input_section"));
+        gui.text(texts.get(Text::SettingsInputSection));
         gui.separator();
         let mut tap = s.multi_tap_window_secs as f32;
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        if gui.slider_f32(texts.get("settings_tap_window"), &mut tap, 0.05, 1.0, "%.2f s") {
+        if gui.slider_f32(texts.get(Text::SettingsTapWindow), &mut tap, 0.05, 1.0, "%.2f s") {
             s.multi_tap_window_secs = f64::from(tap);
             changed = true;
         }
         let mut hold = s.hold_threshold_secs as f32;
         gui.set_next_item_width(gui.text_width("M") * 12.0);
-        if gui.slider_f32(texts.get("settings_hold"), &mut hold, 0.1, 3.0, "%.2f s") {
+        if gui.slider_f32(texts.get(Text::SettingsHold), &mut hold, 0.1, 3.0, "%.2f s") {
             s.hold_threshold_secs = f64::from(hold);
             changed = true;
         }
 
         gui.dummy([0.0, gui.text_line_height() * 0.5]);
-        gui.text_disabled(texts.get("settings_file_hint"));
+        gui.text_disabled(texts.get(Text::SettingsFileHint));
         self.settings_changed |= changed;
     }
 
     #[allow(clippy::needless_range_loop)] // rows are edited in place
     fn draw_equipsets(&mut self, gui: &dyn Gui, texts: &Texts, host: &mut dyn EditorHost) {
         let focus = self.model.focus;
-        gui.text(texts.get("equipsets"));
+        gui.text(texts.get(Text::Equipsets));
         gui.separator();
 
-        let headers = ["slot_left", "slot_right", "slot_ammo", "slot_shout"].map(|k| texts.get(k));
+        let headers = [Text::SlotLeft, Text::SlotRight, Text::SlotAmmo, Text::SlotShout].map(|t| texts.get(t));
         let len = self.model.hotkeys[focus].equipsets.len();
         let mut op = None;
 
@@ -697,16 +695,16 @@ impl Editor {
                     let choice = slot_ui.canonical_choice();
                     let preview = match choice {
                         SlotChoice::Gear => gear_label.clone().unwrap_or_default(),
-                        SlotChoice::Ignore => texts.get("ignore").to_owned(),
-                        SlotChoice::Unequip => texts.get("unequip").to_owned(),
+                        SlotChoice::Ignore => texts.get(Text::Ignore).to_owned(),
+                        SlotChoice::Unequip => texts.get(Text::Unequip).to_owned(),
                     };
                     if gui.begin_combo("##slot", &preview, true) {
                         let mut options = Vec::new();
                         if let Some(label) = &gear_label {
                             options.push((SlotChoice::Gear, label.clone()));
                         }
-                        options.push((SlotChoice::Ignore, texts.get("ignore").to_owned()));
-                        options.push((SlotChoice::Unequip, texts.get("unequip").to_owned()));
+                        options.push((SlotChoice::Ignore, texts.get(Text::Ignore).to_owned()));
+                        options.push((SlotChoice::Unequip, texts.get(Text::Unequip).to_owned()));
                         for (opt, label) in options {
                             if gui.selectable(&label, opt == choice) {
                                 slot_ui.choice = opt;
@@ -719,19 +717,23 @@ impl Editor {
                         // Owned / known gear, searchable.
                         gui.separator();
                         gui.set_next_item_width(gui.content_avail()[0].max(gui.text_width("M") * 14.0));
-                        gui.input_text("##filter", texts.get("search_hint"), &mut self.filter);
+                        gui.input_text("##filter", texts.get(Text::SearchHint), &mut self.filter);
                         let cands = self.candidates[col].get_or_insert_with(|| {
-                            host.candidates(GearSlot::ALL[col])
+                            let mut list: Vec<_> = host
+                                .candidates(GearSlot::ALL[col])
                                 .into_iter()
-                                .map(|g| {
+                                .map(|(g, cat)| {
                                     let label = g.display_name();
-                                    (g, label)
+                                    (g, cat, label)
                                 })
-                                .collect()
+                                .collect();
+                            list.sort_by_cached_key(|(_, cat, label)| (*cat, label.to_lowercase()));
+                            list
                         });
                         let needle = self.filter.to_lowercase();
                         let mut shown = 0;
-                        for (i, (gear, label)) in cands.iter().enumerate() {
+                        let mut current_cat = None;
+                        for (i, (gear, cat, label)) in cands.iter().enumerate() {
                             if !needle.is_empty() && !label.to_lowercase().contains(&needle) {
                                 continue;
                             }
@@ -740,15 +742,19 @@ impl Editor {
                                 gui.text_disabled("...");
                                 break;
                             }
+                            if current_cat != Some(*cat) {
+                                current_cat = Some(*cat);
+                                gui.text_disabled(texts.get(category_text(*cat)));
+                            }
                             let selected = choice == SlotChoice::Gear && slot_ui.gear.as_ref() == Some(gear);
-                            if gui.selectable(&format!("{label}##cand{i}"), selected) {
+                            if gui.selectable(&format!("  {label}##cand{i}"), selected) {
                                 slot_ui.gear = Some(gear.clone());
                                 slot_ui.choice = SlotChoice::Gear;
                                 self.filter.clear();
                             }
                         }
                         if cands.is_empty() {
-                            gui.text_disabled(texts.get("no_candidates"));
+                            gui.text_disabled(texts.get(Text::NoCandidates));
                         }
                         gui.end_combo();
                     }
@@ -777,12 +783,30 @@ impl Editor {
             _ => {}
         }
 
-        if gui.button(texts.get("add_equipped"), gui.content_avail()[0]) {
+        if gui.button(texts.get(Text::AddEquipped), gui.content_avail()[0]) {
             match host.equipped() {
                 Some(es) => self.model.hotkeys[focus].equipsets.push(EquipsetUi::from_equipset(&es)),
-                None => self.set_status(texts.get("error_player").to_owned()),
+                None => self.set_status(texts.get(Text::ErrorPlayer).to_owned()),
             }
         }
+    }
+}
+
+fn category_text(cat: GearCategory) -> Text {
+    match cat {
+        GearCategory::Weapon => Text::CatWeapon,
+        GearCategory::Shield => Text::CatShield,
+        GearCategory::Torch => Text::CatTorch,
+        GearCategory::Scroll => Text::CatScroll,
+        GearCategory::Destruction => Text::CatDestruction,
+        GearCategory::Restoration => Text::CatRestoration,
+        GearCategory::Conjuration => Text::CatConjuration,
+        GearCategory::Alteration => Text::CatAlteration,
+        GearCategory::Illusion => Text::CatIllusion,
+        GearCategory::Spell => Text::CatSpell,
+        GearCategory::Power => Text::CatPower,
+        GearCategory::Shout => Text::CatShout,
+        GearCategory::Ammo => Text::CatAmmo,
     }
 }
 
@@ -790,7 +814,7 @@ fn gear_label(gear: &Gear, texts: &Texts, host: &mut dyn EditorHost) -> String {
     match host.gear_name(gear) {
         Some(_) if !gear.extra_name.is_empty() => gear.extra_name.clone(),
         Some(name) => name,
-        None => texts.fmt("missing_gear", &[("name", &gear.display_name())]),
+        None => texts.fmt(Text::MissingGear, &[("name", &gear.display_name())]),
     }
 }
 

@@ -157,6 +157,7 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     use super::*;
+    use crate::keys::Key;
     use crate::gear::FormRef;
 
     #[test]
@@ -168,7 +169,7 @@ mod tests {
         let hk = Hotkeys::new(
             vec![Hotkey {
                 name: "n".into(),
-                keysets: vec![KeyCombo::new(&[2], 1)],
+                keysets: vec![KeyCombo::new(&[Key::Digit1], 1)],
                 equipsets: Equipsets::new(vec![es.clone()], 0),
             }],
             None,

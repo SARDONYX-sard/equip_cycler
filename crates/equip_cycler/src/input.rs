@@ -5,7 +5,7 @@
 use core::sync::atomic::{AtomicUsize, Ordering};
 
 use ech_core::detector::Fired;
-use ech_core::keys::{KeyCode, MOUSE_OFFSET, keycode_from_gamepad_mask};
+use ech_core::keys::Key;
 use libskyrim::re::{
     BSTEventSource, ButtonEvent, CharEvent, ControlMap, INPUT_DEVICE, INPUT_EVENT_TYPE, InputEvent, MouseMoveEvent, UI,
 };
@@ -29,12 +29,12 @@ pub fn accepting_input() -> bool {
     control_map.is_fighting_controls_enabled() && top_context_is_gameplay()
 }
 
-fn keycode(button: &ButtonEvent, device: INPUT_DEVICE) -> Option<KeyCode> {
+fn keycode(button: &ButtonEvent, device: INPUT_DEVICE) -> Option<Key> {
     let id = button.get_id_code();
     match device {
-        INPUT_DEVICE::kKeyboard => Some(id),
-        INPUT_DEVICE::kMouse => Some(id + MOUSE_OFFSET),
-        INPUT_DEVICE::kGamepad => keycode_from_gamepad_mask(id),
+        INPUT_DEVICE::kKeyboard => Key::from_code(id),
+        INPUT_DEVICE::kMouse => Key::from_mouse_button(id),
+        INPUT_DEVICE::kGamepad => Key::from_gamepad_mask(id),
         _ => None,
     }
 }
@@ -64,7 +64,7 @@ extern "C" fn dispatch_input_event(dispatcher: *mut BSTEventSource<*mut InputEve
 ///
 /// # Safety
 /// `first` must be null or the head of a valid engine input-event list.
-pub unsafe fn key_edges(first: *const InputEvent) -> Vec<(KeyCode, bool)> {
+pub unsafe fn key_edges(first: *const InputEvent) -> Vec<(Key, bool)> {
     let mut edges = Vec::new();
     let mut event = first;
     while let Some(e) = unsafe { event.as_ref() } {
@@ -83,7 +83,7 @@ pub unsafe fn key_edges(first: *const InputEvent) -> Vec<(KeyCode, bool)> {
 
 /// Processes one batch. Returns true when the game must not see it.
 unsafe fn process(head: *mut *mut InputEvent) -> bool {
-    let mut edges: Vec<(KeyCode, bool)> = Vec::new();
+    let mut edges: Vec<(Key, bool)> = Vec::new();
     let mut chars: Vec<char> = Vec::new();
     let mut mouse = [0.0f32; 2];
 

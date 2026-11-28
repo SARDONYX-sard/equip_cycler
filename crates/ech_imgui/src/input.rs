@@ -1,12 +1,12 @@
 //! Feeding game key codes to ImGui (port of the C++ `InputHook` capture).
 
-use ech_core::keys::{GAMEPAD_OFFSET, KeyCode, MOUSE_OFFSET};
+use ech_core::keys::{GAMEPAD_OFFSET, Key as GameKey, MOUSE_OFFSET};
 use imgui::{Io, Key, MouseButton};
 
-/// ImGui key of a keyboard or gamepad key code (mouse codes give `None`).
-pub fn imgui_key(code: KeyCode) -> Option<Key> {
+/// ImGui key of a keyboard or gamepad key (mouse keys give `None`).
+pub fn imgui_key(key: GameKey) -> Option<Key> {
     use Key as K;
-    let key = match code {
+    let key = match key.code() {
         1 => K::Escape,
         2 => K::Alpha1,
         3 => K::Alpha2,
@@ -130,7 +130,8 @@ pub fn imgui_key(code: KeyCode) -> Option<Key> {
 }
 
 /// Forwards one key edge (keyboard, mouse button/wheel or gamepad) to ImGui.
-pub fn feed_key(io: &mut Io, code: KeyCode, down: bool) {
+pub fn feed_key(io: &mut Io, game_key: GameKey, down: bool) {
+    let code = game_key.code();
     if (MOUSE_OFFSET..GAMEPAD_OFFSET).contains(&code) {
         let button = match code - MOUSE_OFFSET {
             0 => Some(MouseButton::Left),
@@ -153,7 +154,7 @@ pub fn feed_key(io: &mut Io, code: KeyCode, down: bool) {
         }
         return;
     }
-    let Some(key) = imgui_key(code) else {
+    let Some(key) = imgui_key(game_key) else {
         return;
     };
     io.add_key_event(key, down);

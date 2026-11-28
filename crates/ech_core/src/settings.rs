@@ -8,6 +8,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::combo::KeyCombo;
+use crate::keys::Key;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
@@ -76,7 +77,7 @@ impl Default for Settings {
             menu_font_size: 13.0,
             menu_font_file: String::new(),
             menu_color_style: "dark".into(),
-            menu_toggle_keysets: vec![KeyCombo::new(&[42, 43], 1), KeyCombo::new(&[54, 43], 1)],
+            menu_toggle_keysets: vec![KeyCombo::new(&[Key::LShift, Key::Backslash], 1), KeyCombo::new(&[Key::RShift, Key::Backslash], 1)],
             notify_equipset_change: true,
             notify_style: NotifyStyle::Subtitle,
             notify_duration_secs: 2.5,
@@ -215,7 +216,7 @@ mod tests {
         assert_eq!(Settings::from_jsonc(&Settings::default().to_jsonc()).unwrap(), Settings::default());
         let custom = Settings {
             menu_font_file: "C:\\Windows\\Fonts\\a \"b\".ttc".into(),
-            menu_toggle_keysets: vec![KeyCombo::new(&[279, 276], 1), KeyCombo::new(&[271], 2)],
+            menu_toggle_keysets: vec![KeyCombo::new(&[Key::GamepadY, Key::GamepadA], 1), KeyCombo::new(&[Key::GamepadBack], 2)],
             notify_style: NotifyStyle::None,
             ui_backend: UiBackend::MenuFramework,
             ..Settings::default()
@@ -244,7 +245,7 @@ mod tests {
         let s = Settings::from_jsonc(src).unwrap();
         assert_eq!(s.log_level, "critical");
         assert_eq!(s.menu_font_file, "C:/Windows/Fonts/BIZ-UDMinchoM.ttc");
-        assert_eq!(s.menu_toggle_keysets, vec![KeyCombo::new(&[279, 276], 1)]);
+        assert_eq!(s.menu_toggle_keysets, vec![KeyCombo::new(&[Key::GamepadY, Key::GamepadA], 1)]);
         assert!(!s.notify_equipset_change);
         assert_eq!(s.ui_backend, UiBackend::Auto);
     }

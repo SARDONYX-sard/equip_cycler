@@ -10,17 +10,18 @@
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::keys::{KeyCode, keycode_from_name, keycode_is_valid, keycode_name};
+use crate::keys::Key;
 
 pub const MAX_CHORD_KEYS: usize = 4;
 pub const MAX_TAPS: u8 = 3;
 
 /// A chord plus its tap count.
 ///
-/// Invariants: keys are valid, sorted and unique; `1 <= taps <= MAX_TAPS`.
+/// Invariants: keys are sorted and unique; `1 <= taps <= MAX_TAPS`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct KeyCombo {
-    keys: [KeyCode; MAX_CHORD_KEYS],
+    /// Only the first `len` are used (the rest is filler).
+    keys: [Key; MAX_CHORD_KEYS],
     len: u8,
     taps: u8,
 }
@@ -33,12 +34,12 @@ impl Default for KeyCombo {
 
 impl KeyCombo {
     /// No keys.
-    pub const NONE: Self = Self { keys: [0; MAX_CHORD_KEYS], len: 0, taps: 1 };
+    pub const NONE: Self = Self { keys: [Key::Esc; MAX_CHORD_KEYS], len: 0, taps: 1 };
 
-    /// Invalid key codes and duplicates are dropped, extra keys beyond
-    /// [`MAX_CHORD_KEYS`] are ignored and `taps` is clamped.
-    pub fn new(keys: &[KeyCode], taps: u8) -> Self {
-        let mut sorted: Vec<KeyCode> = keys.iter().copied().filter(|&k| keycode_is_valid(k)).collect();
+    /// Duplicates are dropped, keys beyond [`MAX_CHORD_KEYS`] are ignored and
+    /// `taps` is clamped.
+    pub fn new(keys: &[Key], taps: u8) -> Self {
+        let mut sorted: Vec<Key> = keys.to_vec();
         sorted.sort_unstable();
         sorted.dedup();
         sorted.truncate(MAX_CHORD_KEYS);
@@ -48,7 +49,7 @@ impl KeyCombo {
         combo
     }
 
-    pub fn keys(&self) -> &[KeyCode] {
+    pub fn keys(&self) -> &[Key] {
         &self.keys[..self.len as usize]
     }
 
@@ -66,8 +67,8 @@ impl KeyCombo {
     }
 
     /// Returns a copy with key `index` replaced (`None` removes it).
-    pub fn with_key_at(self, index: usize, key: Option<KeyCode>) -> Self {
-        let mut keys: Vec<KeyCode> = self.keys().to_vec();
+    pub fn with_key_at(self, index: usize, key: Option<Key>) -> Self {
+        let mut keys: Vec<Key> = self.keys().to_vec();
         match key {
             Some(k) if index < keys.len() => keys[index] = k,
             Some(k) => keys.push(k),
@@ -87,7 +88,7 @@ impl KeyCombo {
         self.len as usize
     }
 
-    pub fn contains(&self, key: KeyCode) -> bool {
+    pub fn contains(&self, key: Key) -> bool {
         self.keys().contains(&key)
     }
 
@@ -100,18 +101,13 @@ impl KeyCombo {
     pub fn display(&self) -> String {
         // Modifiers first: `LShift + 1` reads better than `1 + LShift`.
         let mut keys = self.keys().to_vec();
-        keys.sort_by_key(|&k| (!is_modifier(k), k));
-        let mut s = keys.iter().map(|&k| keycode_name(k)).collect::<Vec<_>>().join(" + ");
+        keys.sort_by_key(|&k| (!k.is_modifier(), k));
+        let mut s = keys.iter().map(|k| k.name()).collect::<Vec<_>>().join(" + ");
         if self.taps > 1 && !s.is_empty() {
             s.push_str(&format!(" x{}", self.taps));
         }
         s
     }
-}
-
-/// Ctrl, Shift and Alt.
-pub fn is_modifier(key: KeyCode) -> bool {
-    matches!(key, 29 | 42 | 54 | 56 | 157 | 184)
 }
 
 #[derive(Serialize, Deserialize)]
@@ -132,7 +128,7 @@ fn one() -> u8 {
 
 impl Serialize for KeyCombo {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let keys = self.keys().iter().map(|&k| keycode_name(k).to_owned()).collect();
+        let keys = self.keys().iter().map(|k| k.name().to_owned()).collect();
         let repr = if self.taps == 1 {
             ComboRepr::Keyset(keys)
         } else {
@@ -150,8 +146,7 @@ impl<'de> Deserialize<'de> for KeyCombo {
             ComboRepr::Keyset(keys) => (keys, 1),
             ComboRepr::Object { keys, taps } => (keys, taps),
         };
-        let keys: Vec<KeyCode> =
-            names.iter().take(MAX_CHORD_KEYS).filter_map(|n| keycode_from_name(n)).collect();
+        let keys: Vec<Key> = names.iter().take(MAX_CHORD_KEYS).filter_map(|n| Key::from_name(n)).collect();
         Ok(Self::new(&keys, taps))
     }
 }
@@ -164,26 +159,27 @@ mod tests {
 
     #[test]
     fn normalizes() {
-        let c = KeyCombo::new(&[43, 42, 42, 0, 9999], 9);
-        assert_eq!(c.keys(), &[42, 43]);
+        let c = KeyCombo::new(&[Key::Backslash, Key::LShift, Key::LShift], 9);
+        assert_eq!(c.keys(), &[Key::LShift, Key::Backslash]);
         assert_eq!(c.taps(), 3);
         assert_eq!(c.display(), "LShift + \\ x3");
-        assert_eq!(KeyCombo::new(&[1, 2, 3, 4, 5], 1).len(), 4);
+        let five = [Key::Esc, Key::Digit1, Key::Digit2, Key::Digit3, Key::Digit4];
+        assert_eq!(KeyCombo::new(&five, 1).len(), 4);
         assert!(KeyCombo::new(&[], 1).is_empty());
     }
 
     #[test]
     fn edits_keys() {
-        let c = KeyCombo::new(&[42], 2);
-        assert_eq!(c.with_key_at(1, Some(2)).keys(), &[2, 42]);
-        assert_eq!(c.with_key_at(0, None).keys(), &[] as &[KeyCode]);
-        assert_eq!(c.with_key_at(0, Some(3)).taps(), 2);
+        let c = KeyCombo::new(&[Key::LShift], 2);
+        assert_eq!(c.with_key_at(1, Some(Key::Digit1)).keys(), &[Key::Digit1, Key::LShift]);
+        assert_eq!(c.with_key_at(0, None).keys(), &[] as &[Key]);
+        assert_eq!(c.with_key_at(0, Some(Key::Digit2)).taps(), 2);
     }
 
     #[test]
     fn json_round_trip() {
-        let single = KeyCombo::new(&[42, 2], 1);
-        let double = KeyCombo::new(&[266], 2);
+        let single = KeyCombo::new(&[Key::LShift, Key::Digit1], 1);
+        let double = KeyCombo::new(&[Key::DpadUp], 2);
         let json = serde_json::to_string(&[single, double]).unwrap();
         assert_eq!(json, r#"[["1","LShift"],{"keys":["DpadUp"],"taps":2}]"#);
         let back: Vec<KeyCombo> = serde_json::from_str(&json).unwrap();
@@ -193,6 +189,6 @@ mod tests {
     #[test]
     fn reads_cpp_keysets() {
         let c: KeyCombo = serde_json::from_str(r#"["RShift", "\\", "", "Bogus"]"#).unwrap();
-        assert_eq!(c, KeyCombo::new(&[54, 43], 1));
+        assert_eq!(c, KeyCombo::new(&[Key::RShift, Key::Backslash], 1));
     }
 }

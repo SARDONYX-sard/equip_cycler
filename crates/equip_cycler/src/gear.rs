@@ -2,9 +2,9 @@
 //! [`FormRef`]s and equipping (port of the C++ `gear.h`).
 
 use ech_core::equipset::Equipset;
-use ech_core::gear::{EquipItem, FormRef, Gear, GearSlot};
+use ech_core::gear::{EquipItem, FormRef, Gear, GearCategory, GearSlot};
 use libskyrim::re::{
-    Actor, ActorEquipManager, BGSEquipSlot, EquipOptions, ExtraDataList, ExtraDataType, ExtraEnchantment,
+    Actor, ActorEquipManager, ActorValue, Delivery, MagicItem, BGSEquipSlot, EquipOptions, ExtraDataList, ExtraDataType, ExtraEnchantment,
     ExtraHealth, ExtraCharge, ExtraTextDisplayData, FormType, PlayerCharacter, SpellItem, SpellType, TESBoundObject,
     TESDataHandler, TESForm, TESObjectARMO, TESObjectREFR, TESObjectWEAP, TESShout,
 };
@@ -565,21 +565,53 @@ fn known_magic(actor: &Actor) -> (Vec<*mut SpellItem>, Vec<*mut TESShout>) {
     (spells, shouts)
 }
 
+/// School of a spell's costliest effect.
+fn spell_category(spell: &SpellItem) -> GearCategory {
+    if matches!(spell.data.spell_type, SpellType::Power | SpellType::LesserPower | SpellType::VoicePower) {
+        return GearCategory::Power;
+    }
+    let magic: &MagicItem = &spell.base;
+    let skill = unsafe { magic.get_costliest_effect_item(Delivery::None, false).as_ref() }
+        .and_then(|effect| unsafe { effect.base_effect.as_ref() })
+        .map(|setting| setting.get_magick_skill());
+    match skill {
+        Some(ActorValue::Destruction) => GearCategory::Destruction,
+        Some(ActorValue::Restoration) => GearCategory::Restoration,
+        Some(ActorValue::Conjuration) => GearCategory::Conjuration,
+        Some(ActorValue::Alteration) => GearCategory::Alteration,
+        Some(ActorValue::Illusion) => GearCategory::Illusion,
+        _ => GearCategory::Spell,
+    }
+}
+
+fn item_category(form: &TESForm) -> GearCategory {
+    match form.get_form_type() {
+        FormType::Armor => GearCategory::Shield,
+        FormType::Light => GearCategory::Torch,
+        FormType::Scroll => GearCategory::Scroll,
+        FormType::Ammo => GearCategory::Ammo,
+        _ => GearCategory::Weapon,
+    }
+}
+
 /// What the player could put into `slot`: owned weapons/shields/torches/
 /// scrolls/ammo (one entry per custom name/enchantment) and known spells,
-/// powers and shouts. Sorted by name.
-pub fn candidates(slot: GearSlot) -> Vec<Gear> {
+/// powers and shouts, with their group.
+///
+/// Only gear whose slot is `slot` is listed, so two-handed weapons and
+/// spells (always the right hand) never show up for the left hand.
+pub fn candidates(slot: GearSlot) -> Vec<(Gear, GearCategory)> {
     let Some(actor) = player_actor() else {
         return Vec::new();
     };
     let left = slot == GearSlot::Left;
-    let mut out: Vec<Gear> = Vec::new();
-    let mut push = |gear: Option<Gear>| {
+    let mut out: Vec<(Gear, GearCategory)> = Vec::new();
+    let mut push = |gear: Option<Gear>, cat: GearCategory| {
         if let Some(g) = gear
             && g.slot() == slot
-            && !out.contains(&g)
+            && !out.iter().any(|(o, _)| *o == g)
         {
-            out.push(g);
+            out.push((g, cat));
         }
     };
 
@@ -593,11 +625,12 @@ pub fn candidates(slot: GearSlot) -> Vec<Gear> {
         if !matches!(form.get_form_type(), FormType::Weapon | FormType::Armor | FormType::Light | FormType::Scroll | FormType::Ammo) {
             continue;
         }
+        let cat = item_category(form);
         if count - xl_count(&xls) > 0 {
-            push(new_gear(form, left, Extra::default()));
+            push(new_gear(form, left, Extra::default()), cat);
         }
         for xl in xls {
-            push(new_gear(form, left, Extra::of(unsafe { xl.as_ref() })));
+            push(new_gear(form, left, Extra::of(unsafe { xl.as_ref() })), cat);
         }
     }
 
@@ -613,16 +646,14 @@ pub fn candidates(slot: GearSlot) -> Vec<Gear> {
         if !castable {
             continue;
         }
-        if let Some(form) = unsafe { spell.cast::<TESForm>().as_ref() } {
-            push(new_gear(form, left, Extra::default()));
+        if let (Some(form), Some(s)) = (unsafe { spell.cast::<TESForm>().as_ref() }, unsafe { spell.as_ref() }) {
+            push(new_gear(form, left, Extra::default()), spell_category(s));
         }
     }
     for shout in shouts {
         if let Some(form) = unsafe { shout.cast::<TESForm>().as_ref() } {
-            push(new_gear(form, false, Extra::default()));
+            push(new_gear(form, false, Extra::default()), GearCategory::Shout);
         }
     }
-
-    out.sort_by_cached_key(|g| g.display_name().to_lowercase());
     out
 }

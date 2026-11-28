@@ -11,7 +11,7 @@
 //!   tap fires [`Gesture::Hold`] for that tap count.
 
 use crate::combo::KeyCombo;
-use crate::keys::KeyCode;
+use crate::keys::Key;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Gesture {
@@ -54,7 +54,7 @@ struct TapState {
 #[derive(Debug, Clone)]
 pub struct ComboDetector<A> {
     bindings: Vec<Binding<A>>,
-    held: Vec<KeyCode>,
+    held: Vec<Key>,
     states: Vec<TapState>,
     /// Seconds allowed between taps.
     pub tap_window: f64,
@@ -93,12 +93,12 @@ impl<A: Copy> ComboDetector<A> {
         self.states.clear();
     }
 
-    pub fn is_key_bound(&self, key: KeyCode) -> bool {
+    pub fn is_key_bound(&self, key: Key) -> bool {
         self.bindings.iter().any(|b| b.combo.contains(key))
     }
 
     /// Keys currently held, in press order.
-    pub fn held_keys(&self) -> &[KeyCode] {
+    pub fn held_keys(&self) -> &[Key] {
         &self.held
     }
 
@@ -129,7 +129,7 @@ impl<A: Copy> ComboDetector<A> {
     }
 
     /// Feeds one key edge at `now` (seconds); returns what fired.
-    pub fn on_key(&mut self, key: KeyCode, down: bool, now: f64) -> Vec<Fired<A>> {
+    pub fn on_key(&mut self, key: Key, down: bool, now: f64) -> Vec<Fired<A>> {
         let mut out = self.tick(now);
         if down {
             // Callers pass edges only, so a press of a key we think is held
@@ -145,7 +145,7 @@ impl<A: Copy> ComboDetector<A> {
         out
     }
 
-    fn on_press(&mut self, key: KeyCode, now: f64, out: &mut Vec<Fired<A>>) {
+    fn on_press(&mut self, key: Key, now: f64, out: &mut Vec<Fired<A>>) {
         let mut completed: Vec<KeyCombo> = Vec::new();
         for b in &self.bindings {
             let chord = b.combo.chord();
@@ -199,7 +199,7 @@ impl<A: Copy> ComboDetector<A> {
         }
     }
 
-    fn on_release(&mut self, key: KeyCode) {
+    fn on_release(&mut self, key: Key) {
         self.held.retain(|&k| k != key);
         for state in &mut self.states {
             if state.held && state.chord.contains(key) {
@@ -236,9 +236,9 @@ mod tests {
 
     use super::*;
 
-    const SHIFT: KeyCode = 42;
-    const ONE: KeyCode = 2;
-    const UP: KeyCode = 266;
+    const SHIFT: Key = Key::LShift;
+    const ONE: Key = Key::Digit1;
+    const UP: Key = Key::DpadUp;
 
     fn press(a: &'static str) -> Fired<&'static str> {
         Fired { action: a, gesture: Gesture::Press }

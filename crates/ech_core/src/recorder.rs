@@ -1,7 +1,7 @@
 //! "Press the keys to bind" recording for the editor.
 
 use crate::combo::{KeyCombo, MAX_CHORD_KEYS};
-use crate::keys::{ESCAPE, KeyCode, keycode_is_valid};
+use crate::keys::Key;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RecordResult {
@@ -14,8 +14,8 @@ pub enum RecordResult {
 /// key is released. Escape alone cancels.
 #[derive(Debug, Clone, Default)]
 pub struct Recorder {
-    held: Vec<KeyCode>,
-    peak: Vec<KeyCode>,
+    held: Vec<Key>,
+    peak: Vec<Key>,
 }
 
 impl Recorder {
@@ -29,10 +29,7 @@ impl Recorder {
     }
 
     /// Feeds one key edge; `taps` is applied to the result.
-    pub fn on_key(&mut self, key: KeyCode, down: bool, taps: u8) -> RecordResult {
-        if !keycode_is_valid(key) {
-            return RecordResult::Pending;
-        }
+    pub fn on_key(&mut self, key: Key, down: bool, taps: u8) -> RecordResult {
         if down {
             if !self.held.contains(&key) {
                 self.held.push(key);
@@ -49,7 +46,7 @@ impl Recorder {
         if !self.held.is_empty() {
             return RecordResult::Pending;
         }
-        if self.peak == [ESCAPE] {
+        if self.peak == [Key::Esc] {
             return RecordResult::Cancelled;
         }
         RecordResult::Done(KeyCombo::new(&self.peak, taps))
@@ -63,17 +60,17 @@ mod tests {
     #[test]
     fn records_largest_chord() {
         let mut r = Recorder::new();
-        assert_eq!(r.on_key(42, true, 1), RecordResult::Pending);
-        assert_eq!(r.on_key(2, true, 1), RecordResult::Pending);
-        assert_eq!(r.on_key(2, false, 1), RecordResult::Pending);
-        assert_eq!(r.on_key(42, false, 2), RecordResult::Done(KeyCombo::new(&[42, 2], 2)));
+        assert_eq!(r.on_key(Key::LShift, true, 1), RecordResult::Pending);
+        assert_eq!(r.on_key(Key::Digit1, true, 1), RecordResult::Pending);
+        assert_eq!(r.on_key(Key::Digit1, false, 1), RecordResult::Pending);
+        assert_eq!(r.on_key(Key::LShift, false, 2), RecordResult::Done(KeyCombo::new(&[Key::LShift, Key::Digit1], 2)));
     }
 
     #[test]
     fn escape_cancels_and_stale_release_is_ignored() {
         let mut r = Recorder::new();
-        assert_eq!(r.on_key(256, false, 1), RecordResult::Pending);
-        r.on_key(ESCAPE, true, 1);
-        assert_eq!(r.on_key(ESCAPE, false, 1), RecordResult::Cancelled);
+        assert_eq!(r.on_key(Key::LMouse, false, 1), RecordResult::Pending);
+        r.on_key(Key::Esc, true, 1);
+        assert_eq!(r.on_key(Key::Esc, false, 1), RecordResult::Cancelled);
     }
 }

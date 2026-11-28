@@ -5,7 +5,7 @@ use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
-use ech_core::gear::{Gear, GearSlot};
+use ech_core::gear::{Gear, GearCategory, GearSlot};
 use ech_core::equipset::Equipset;
 use ech_imgui::EditorHost;
 use imgui::{BackendFlags, ConfigFlags};
@@ -101,7 +101,7 @@ impl EditorHost for GameHost {
         gear::gear_name(gear)
     }
 
-    fn candidates(&mut self, slot: GearSlot) -> Vec<Gear> {
+    fn candidates(&mut self, slot: GearSlot) -> Vec<(Gear, GearCategory)> {
         gear::candidates(slot)
     }
 

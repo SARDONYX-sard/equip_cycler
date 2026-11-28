@@ -7,7 +7,7 @@ use std::time::Instant;
 use ech_core::detector::{ComboDetector, Gesture};
 use ech_core::hotkeys::Hotkeys;
 use ech_core::i18n::Texts;
-use ech_core::keys::KeyCode;
+use ech_core::keys::Key;
 use ech_core::presets::{AppState, PresetStore};
 use ech_core::settings::{NotifyStyle, Settings};
 use ech_imgui::Editor;
@@ -24,7 +24,7 @@ pub enum Action {
 /// Input collected by the input hook for ImGui, drained by the renderer.
 #[derive(Debug, Default)]
 pub struct UiInput {
-    pub keys: Vec<(KeyCode, bool)>,
+    pub keys: Vec<(Key, bool)>,
     pub chars: Vec<char>,
     pub mouse_delta: [f32; 2],
     /// The editor was just opened: reset ImGui's input state.
@@ -334,10 +334,18 @@ pub fn load_texts(language: &str) -> Texts {
     }
     let path = format!("{}\\{language}.json", paths::TRANSLATION_DIR);
     match std::fs::read_to_string(&path) {
-        Ok(src) => Texts::from_jsonc(&language, &src).unwrap_or_else(|e| {
-            skse_warning!("'{path}' cannot be parsed ({e}), using English");
-            Texts::english_for(&language)
-        }),
+        Ok(src) => match Texts::from_jsonc(&language, &src) {
+            Ok(texts) => {
+                if !texts.unknown_keys.is_empty() {
+                    skse_warning!("'{path}': unknown keys (ignored): {}", texts.unknown_keys.join(", "));
+                }
+                texts
+            }
+            Err(e) => {
+                skse_warning!("'{path}' cannot be parsed ({e}), using English");
+                Texts::english_for(&language)
+            }
+        },
         Err(_) => {
             skse_message!("'{path}' not found, using English");
             Texts::english_for(&language)

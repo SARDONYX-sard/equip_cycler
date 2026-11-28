@@ -141,6 +141,7 @@ mod tests {
 
     use super::*;
     use crate::combo::KeyCombo;
+use crate::keys::Key;
     use crate::hotkeys::Hotkey;
 
     #[test]
@@ -165,7 +166,7 @@ mod tests {
         assert!(store.load("missing").unwrap().is_empty());
 
         let hk = Hotkeys::new(
-            vec![Hotkey { name: "x".into(), keysets: vec![KeyCombo::new(&[2], 2)], ..Default::default() }],
+            vec![Hotkey { name: "x".into(), keysets: vec![KeyCombo::new(&[Key::Digit1], 2)], ..Default::default() }],
             None,
         );
         store.save("b", &hk).unwrap();

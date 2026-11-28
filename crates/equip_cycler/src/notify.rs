@@ -1,7 +1,7 @@
 //! HUD feedback after a hotkey activation.
 
 use ech_core::gear::{Gear, GearSlot};
-use ech_core::i18n::Texts;
+use ech_core::i18n::{Text, Texts};
 use ech_core::settings::NotifyStyle;
 use libskyrim::sdk::ui::notifications;
 
@@ -11,10 +11,10 @@ pub fn equipset_text(equipped: &[Gear], texts: &Texts) -> String {
         .iter()
         .map(|g| {
             let prefix = match g.slot() {
-                GearSlot::Left => texts.get("notify_left"),
-                GearSlot::Right => texts.get("notify_right"),
-                GearSlot::Ammo => texts.get("notify_ammo"),
-                GearSlot::Shout => texts.get("notify_shout"),
+                GearSlot::Left => texts.get(Text::NotifyLeft),
+                GearSlot::Right => texts.get(Text::NotifyRight),
+                GearSlot::Ammo => texts.get(Text::NotifyAmmo),
+                GearSlot::Shout => texts.get(Text::NotifyShout),
             };
             let name = crate::gear::gear_name(g).filter(|_| g.extra_name.is_empty()).unwrap_or_else(|| g.display_name());
             format!("{prefix} {name}")
