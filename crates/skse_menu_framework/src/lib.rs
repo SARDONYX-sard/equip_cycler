@@ -15,6 +15,7 @@
 //! cargo run -p smf_bindgen -- crates/skse_menu_framework/include/SKSEMenuFramework.h crates/skse_menu_framework/src/sys.rs
 //! ```
 
+#[rustfmt::skip]
 pub mod sys;
 
 use core::{

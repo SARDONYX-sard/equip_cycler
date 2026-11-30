@@ -159,15 +159,13 @@ pub type ImGuiTabBarFlagsPrivate_ = i32;
 pub type ImGuiTabItemFlagsPrivate_ = i32;
 
 // ---- function pointer typedefs
-pub type ImGuiInputTextCallback =
-    Option<unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) -> i32>;
+pub type ImGuiInputTextCallback = Option<unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) -> i32>;
 pub type ImGuiSizeCallback = Option<unsafe extern "C" fn(*mut ImGuiSizeCallbackData)>;
 pub type ImGuiMemAllocFunc = Option<unsafe extern "C" fn(usize, *mut c_void) -> *mut c_void>;
 pub type ImGuiMemFreeFunc = Option<unsafe extern "C" fn(*mut c_void, *mut c_void)>;
 pub type ImDrawCallback = Option<unsafe extern "C" fn(*const ImDrawList, *const ImDrawCmd)>;
 pub type ImGuiErrorLogCallback = Option<unsafe extern "C" fn(*mut c_void, *const c_char, ...)>;
-pub type ImGuiContextHookCallback =
-    Option<unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiContextHook)>;
+pub type ImGuiContextHookCallback = Option<unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiContextHook)>;
 
 // ---- enum values
 pub const ImGuiWindowFlags_None: i32 = 0;
@@ -192,12 +190,8 @@ pub const ImGuiWindowFlags_NoNavFocus: i32 = 1 << 17;
 pub const ImGuiWindowFlags_UnsavedDocument: i32 = 1 << 18;
 pub const ImGuiWindowFlags_NoDocking: i32 = 1 << 19;
 pub const ImGuiWindowFlags_NoNav: i32 = ImGuiWindowFlags_NoNavInputs | ImGuiWindowFlags_NoNavFocus;
-pub const ImGuiWindowFlags_NoDecoration: i32 = ImGuiWindowFlags_NoTitleBar
-    | ImGuiWindowFlags_NoResize
-    | ImGuiWindowFlags_NoScrollbar
-    | ImGuiWindowFlags_NoCollapse;
-pub const ImGuiWindowFlags_NoInputs: i32 =
-    ImGuiWindowFlags_NoMouseInputs | ImGuiWindowFlags_NoNavInputs | ImGuiWindowFlags_NoNavFocus;
+pub const ImGuiWindowFlags_NoDecoration: i32 = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse;
+pub const ImGuiWindowFlags_NoInputs: i32 = ImGuiWindowFlags_NoMouseInputs | ImGuiWindowFlags_NoNavInputs | ImGuiWindowFlags_NoNavFocus;
 pub const ImGuiWindowFlags_NavFlattened: i32 = 1 << 23;
 pub const ImGuiWindowFlags_ChildWindow: i32 = 1 << 24;
 pub const ImGuiWindowFlags_Tooltip: i32 = 1 << 25;
@@ -255,9 +249,7 @@ pub const ImGuiTreeNodeFlags_SpanFullWidth: i32 = 1 << 12;
 pub const ImGuiTreeNodeFlags_SpanTextWidth: i32 = 1 << 13;
 pub const ImGuiTreeNodeFlags_SpanAllColumns: i32 = 1 << 14;
 pub const ImGuiTreeNodeFlags_NavLeftJumpsBackHere: i32 = 1 << 15;
-pub const ImGuiTreeNodeFlags_CollapsingHeader: i32 = ImGuiTreeNodeFlags_Framed
-    | ImGuiTreeNodeFlags_NoTreePushOnOpen
-    | ImGuiTreeNodeFlags_NoAutoOpenOnLog;
+pub const ImGuiTreeNodeFlags_CollapsingHeader: i32 = ImGuiTreeNodeFlags_Framed | ImGuiTreeNodeFlags_NoTreePushOnOpen | ImGuiTreeNodeFlags_NoAutoOpenOnLog;
 pub const ImGuiPopupFlags_None: i32 = 0;
 pub const ImGuiPopupFlags_MouseButtonLeft: i32 = 0;
 pub const ImGuiPopupFlags_MouseButtonRight: i32 = 1;
@@ -269,8 +261,7 @@ pub const ImGuiPopupFlags_NoOpenOverExistingPopup: i32 = 1 << 7;
 pub const ImGuiPopupFlags_NoOpenOverItems: i32 = 1 << 8;
 pub const ImGuiPopupFlags_AnyPopupId: i32 = 1 << 10;
 pub const ImGuiPopupFlags_AnyPopupLevel: i32 = 1 << 11;
-pub const ImGuiPopupFlags_AnyPopup: i32 =
-    ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel;
+pub const ImGuiPopupFlags_AnyPopup: i32 = ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel;
 pub const ImGuiSelectableFlags_None: i32 = 0;
 pub const ImGuiSelectableFlags_DontClosePopups: i32 = 1 << 0;
 pub const ImGuiSelectableFlags_SpanAllColumns: i32 = 1 << 1;
@@ -286,10 +277,7 @@ pub const ImGuiComboFlags_HeightLargest: i32 = 1 << 4;
 pub const ImGuiComboFlags_NoArrowButton: i32 = 1 << 5;
 pub const ImGuiComboFlags_NoPreview: i32 = 1 << 6;
 pub const ImGuiComboFlags_WidthFitPreview: i32 = 1 << 7;
-pub const ImGuiComboFlags_HeightMask_: i32 = ImGuiComboFlags_HeightSmall
-    | ImGuiComboFlags_HeightRegular
-    | ImGuiComboFlags_HeightLarge
-    | ImGuiComboFlags_HeightLargest;
+pub const ImGuiComboFlags_HeightMask_: i32 = ImGuiComboFlags_HeightSmall | ImGuiComboFlags_HeightRegular | ImGuiComboFlags_HeightLarge | ImGuiComboFlags_HeightLargest;
 pub const ImGuiTabBarFlags_None: i32 = 0;
 pub const ImGuiTabBarFlags_Reorderable: i32 = 1 << 0;
 pub const ImGuiTabBarFlags_AutoSelectNewTabs: i32 = 1 << 1;
@@ -299,8 +287,7 @@ pub const ImGuiTabBarFlags_NoTabListScrollingButtons: i32 = 1 << 4;
 pub const ImGuiTabBarFlags_NoTooltip: i32 = 1 << 5;
 pub const ImGuiTabBarFlags_FittingPolicyResizeDown: i32 = 1 << 6;
 pub const ImGuiTabBarFlags_FittingPolicyScroll: i32 = 1 << 7;
-pub const ImGuiTabBarFlags_FittingPolicyMask_: i32 =
-    ImGuiTabBarFlags_FittingPolicyResizeDown | ImGuiTabBarFlags_FittingPolicyScroll;
+pub const ImGuiTabBarFlags_FittingPolicyMask_: i32 = ImGuiTabBarFlags_FittingPolicyResizeDown | ImGuiTabBarFlags_FittingPolicyScroll;
 pub const ImGuiTabBarFlags_FittingPolicyDefault_: i32 = ImGuiTabBarFlags_FittingPolicyResizeDown;
 pub const ImGuiTabItemFlags_None: i32 = 0;
 pub const ImGuiTabItemFlags_UnsavedDocument: i32 = 1 << 0;
@@ -318,8 +305,7 @@ pub const ImGuiFocusedFlags_RootWindow: i32 = 1 << 1;
 pub const ImGuiFocusedFlags_AnyWindow: i32 = 1 << 2;
 pub const ImGuiFocusedFlags_NoPopupHierarchy: i32 = 1 << 3;
 pub const ImGuiFocusedFlags_DockHierarchy: i32 = 1 << 4;
-pub const ImGuiFocusedFlags_RootAndChildWindows: i32 =
-    ImGuiFocusedFlags_RootWindow | ImGuiFocusedFlags_ChildWindows;
+pub const ImGuiFocusedFlags_RootAndChildWindows: i32 = ImGuiFocusedFlags_RootWindow | ImGuiFocusedFlags_ChildWindows;
 pub const ImGuiHoveredFlags_None: i32 = 0;
 pub const ImGuiHoveredFlags_ChildWindows: i32 = 1 << 0;
 pub const ImGuiHoveredFlags_RootWindow: i32 = 1 << 1;
@@ -332,13 +318,9 @@ pub const ImGuiHoveredFlags_AllowWhenOverlappedByItem: i32 = 1 << 8;
 pub const ImGuiHoveredFlags_AllowWhenOverlappedByWindow: i32 = 1 << 9;
 pub const ImGuiHoveredFlags_AllowWhenDisabled: i32 = 1 << 10;
 pub const ImGuiHoveredFlags_NoNavOverride: i32 = 1 << 11;
-pub const ImGuiHoveredFlags_AllowWhenOverlapped: i32 =
-    ImGuiHoveredFlags_AllowWhenOverlappedByItem | ImGuiHoveredFlags_AllowWhenOverlappedByWindow;
-pub const ImGuiHoveredFlags_RectOnly: i32 = ImGuiHoveredFlags_AllowWhenBlockedByPopup
-    | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem
-    | ImGuiHoveredFlags_AllowWhenOverlapped;
-pub const ImGuiHoveredFlags_RootAndChildWindows: i32 =
-    ImGuiHoveredFlags_RootWindow | ImGuiHoveredFlags_ChildWindows;
+pub const ImGuiHoveredFlags_AllowWhenOverlapped: i32 = ImGuiHoveredFlags_AllowWhenOverlappedByItem | ImGuiHoveredFlags_AllowWhenOverlappedByWindow;
+pub const ImGuiHoveredFlags_RectOnly: i32 = ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem | ImGuiHoveredFlags_AllowWhenOverlapped;
+pub const ImGuiHoveredFlags_RootAndChildWindows: i32 = ImGuiHoveredFlags_RootWindow | ImGuiHoveredFlags_ChildWindows;
 pub const ImGuiHoveredFlags_ForTooltip: i32 = 1 << 12;
 pub const ImGuiHoveredFlags_Stationary: i32 = 1 << 13;
 pub const ImGuiHoveredFlags_DelayNone: i32 = 1 << 14;
@@ -363,8 +345,7 @@ pub const ImGuiDragDropFlags_SourceAutoExpirePayload: i32 = 1 << 5;
 pub const ImGuiDragDropFlags_AcceptBeforeDelivery: i32 = 1 << 10;
 pub const ImGuiDragDropFlags_AcceptNoDrawDefaultRect: i32 = 1 << 11;
 pub const ImGuiDragDropFlags_AcceptNoPreviewTooltip: i32 = 1 << 12;
-pub const ImGuiDragDropFlags_AcceptPeekOnly: i32 =
-    ImGuiDragDropFlags_AcceptBeforeDelivery | ImGuiDragDropFlags_AcceptNoDrawDefaultRect;
+pub const ImGuiDragDropFlags_AcceptPeekOnly: i32 = ImGuiDragDropFlags_AcceptBeforeDelivery | ImGuiDragDropFlags_AcceptNoDrawDefaultRect;
 pub const ImGuiDataType_S8: i32 = 0;
 pub const ImGuiDataType_U8: i32 = ImGuiDataType_S8 + 1;
 pub const ImGuiDataType_S16: i32 = ImGuiDataType_U8 + 1;
@@ -666,8 +647,7 @@ pub const ImGuiStyleVar_TabRounding: i32 = ImGuiStyleVar_GrabRounding + 1;
 pub const ImGuiStyleVar_TabBorderSize: i32 = ImGuiStyleVar_TabRounding + 1;
 pub const ImGuiStyleVar_TabBarBorderSize: i32 = ImGuiStyleVar_TabBorderSize + 1;
 pub const ImGuiStyleVar_TableAngledHeadersAngle: i32 = ImGuiStyleVar_TabBarBorderSize + 1;
-pub const ImGuiStyleVar_TableAngledHeadersTextAlign: i32 =
-    ImGuiStyleVar_TableAngledHeadersAngle + 1;
+pub const ImGuiStyleVar_TableAngledHeadersTextAlign: i32 = ImGuiStyleVar_TableAngledHeadersAngle + 1;
 pub const ImGuiStyleVar_ButtonTextAlign: i32 = ImGuiStyleVar_TableAngledHeadersTextAlign + 1;
 pub const ImGuiStyleVar_SelectableTextAlign: i32 = ImGuiStyleVar_ButtonTextAlign + 1;
 pub const ImGuiStyleVar_SeparatorTextBorderSize: i32 = ImGuiStyleVar_SelectableTextAlign + 1;
@@ -679,9 +659,7 @@ pub const ImGuiButtonFlags_None: i32 = 0;
 pub const ImGuiButtonFlags_MouseButtonLeft: i32 = 1 << 0;
 pub const ImGuiButtonFlags_MouseButtonRight: i32 = 1 << 1;
 pub const ImGuiButtonFlags_MouseButtonMiddle: i32 = 1 << 2;
-pub const ImGuiButtonFlags_MouseButtonMask_: i32 = ImGuiButtonFlags_MouseButtonLeft
-    | ImGuiButtonFlags_MouseButtonRight
-    | ImGuiButtonFlags_MouseButtonMiddle;
+pub const ImGuiButtonFlags_MouseButtonMask_: i32 = ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight | ImGuiButtonFlags_MouseButtonMiddle;
 pub const ImGuiColorEditFlags_None: i32 = 0;
 pub const ImGuiColorEditFlags_NoAlpha: i32 = 1 << 1;
 pub const ImGuiColorEditFlags_NoPicker: i32 = 1 << 2;
@@ -706,19 +684,11 @@ pub const ImGuiColorEditFlags_PickerHueBar: i32 = 1 << 25;
 pub const ImGuiColorEditFlags_PickerHueWheel: i32 = 1 << 26;
 pub const ImGuiColorEditFlags_InputRGB: i32 = 1 << 27;
 pub const ImGuiColorEditFlags_InputHSV: i32 = 1 << 28;
-pub const ImGuiColorEditFlags_DefaultOptions_: i32 = ImGuiColorEditFlags_Uint8
-    | ImGuiColorEditFlags_DisplayRGB
-    | ImGuiColorEditFlags_InputRGB
-    | ImGuiColorEditFlags_PickerHueBar;
-pub const ImGuiColorEditFlags_DisplayMask_: i32 = ImGuiColorEditFlags_DisplayRGB
-    | ImGuiColorEditFlags_DisplayHSV
-    | ImGuiColorEditFlags_DisplayHex;
-pub const ImGuiColorEditFlags_DataTypeMask_: i32 =
-    ImGuiColorEditFlags_Uint8 | ImGuiColorEditFlags_Float;
-pub const ImGuiColorEditFlags_PickerMask_: i32 =
-    ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_PickerHueBar;
-pub const ImGuiColorEditFlags_InputMask_: i32 =
-    ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_InputHSV;
+pub const ImGuiColorEditFlags_DefaultOptions_: i32 = ImGuiColorEditFlags_Uint8 | ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_PickerHueBar;
+pub const ImGuiColorEditFlags_DisplayMask_: i32 = ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_DisplayHSV | ImGuiColorEditFlags_DisplayHex;
+pub const ImGuiColorEditFlags_DataTypeMask_: i32 = ImGuiColorEditFlags_Uint8 | ImGuiColorEditFlags_Float;
+pub const ImGuiColorEditFlags_PickerMask_: i32 = ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_PickerHueBar;
+pub const ImGuiColorEditFlags_InputMask_: i32 = ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_InputHSV;
 pub const ImGuiSliderFlags_None: i32 = 0;
 pub const ImGuiSliderFlags_AlwaysClamp: i32 = 1 << 4;
 pub const ImGuiSliderFlags_Logarithmic: i32 = 1 << 5;
@@ -761,16 +731,11 @@ pub const ImGuiTableFlags_BordersInnerH: i32 = 1 << 7;
 pub const ImGuiTableFlags_BordersOuterH: i32 = 1 << 8;
 pub const ImGuiTableFlags_BordersInnerV: i32 = 1 << 9;
 pub const ImGuiTableFlags_BordersOuterV: i32 = 1 << 10;
-pub const ImGuiTableFlags_BordersH: i32 =
-    ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_BordersOuterH;
-pub const ImGuiTableFlags_BordersV: i32 =
-    ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_BordersOuterV;
-pub const ImGuiTableFlags_BordersInner: i32 =
-    ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_BordersInnerH;
-pub const ImGuiTableFlags_BordersOuter: i32 =
-    ImGuiTableFlags_BordersOuterV | ImGuiTableFlags_BordersOuterH;
-pub const ImGuiTableFlags_Borders: i32 =
-    ImGuiTableFlags_BordersInner | ImGuiTableFlags_BordersOuter;
+pub const ImGuiTableFlags_BordersH: i32 = ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_BordersOuterH;
+pub const ImGuiTableFlags_BordersV: i32 = ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_BordersOuterV;
+pub const ImGuiTableFlags_BordersInner: i32 = ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_BordersInnerH;
+pub const ImGuiTableFlags_BordersOuter: i32 = ImGuiTableFlags_BordersOuterV | ImGuiTableFlags_BordersOuterH;
+pub const ImGuiTableFlags_Borders: i32 = ImGuiTableFlags_BordersInner | ImGuiTableFlags_BordersOuter;
 pub const ImGuiTableFlags_NoBordersInBody: i32 = 1 << 11;
 pub const ImGuiTableFlags_NoBordersInBodyUntilResize: i32 = 1 << 12;
 pub const ImGuiTableFlags_SizingFixedFit: i32 = 1 << 13;
@@ -790,10 +755,7 @@ pub const ImGuiTableFlags_ScrollY: i32 = 1 << 25;
 pub const ImGuiTableFlags_SortMulti: i32 = 1 << 26;
 pub const ImGuiTableFlags_SortTristate: i32 = 1 << 27;
 pub const ImGuiTableFlags_HighlightHoveredColumn: i32 = 1 << 28;
-pub const ImGuiTableFlags_SizingMask_: i32 = ImGuiTableFlags_SizingFixedFit
-    | ImGuiTableFlags_SizingFixedSame
-    | ImGuiTableFlags_SizingStretchProp
-    | ImGuiTableFlags_SizingStretchSame;
+pub const ImGuiTableFlags_SizingMask_: i32 = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_SizingFixedSame | ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_SizingStretchSame;
 pub const ImGuiTableColumnFlags_None: i32 = 0;
 pub const ImGuiTableColumnFlags_Disabled: i32 = 1 << 0;
 pub const ImGuiTableColumnFlags_DefaultHide: i32 = 1 << 1;
@@ -818,14 +780,9 @@ pub const ImGuiTableColumnFlags_IsEnabled: i32 = 1 << 24;
 pub const ImGuiTableColumnFlags_IsVisible: i32 = 1 << 25;
 pub const ImGuiTableColumnFlags_IsSorted: i32 = 1 << 26;
 pub const ImGuiTableColumnFlags_IsHovered: i32 = 1 << 27;
-pub const ImGuiTableColumnFlags_WidthMask_: i32 =
-    ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_WidthFixed;
-pub const ImGuiTableColumnFlags_IndentMask_: i32 =
-    ImGuiTableColumnFlags_IndentEnable | ImGuiTableColumnFlags_IndentDisable;
-pub const ImGuiTableColumnFlags_StatusMask_: i32 = ImGuiTableColumnFlags_IsEnabled
-    | ImGuiTableColumnFlags_IsVisible
-    | ImGuiTableColumnFlags_IsSorted
-    | ImGuiTableColumnFlags_IsHovered;
+pub const ImGuiTableColumnFlags_WidthMask_: i32 = ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_WidthFixed;
+pub const ImGuiTableColumnFlags_IndentMask_: i32 = ImGuiTableColumnFlags_IndentEnable | ImGuiTableColumnFlags_IndentDisable;
+pub const ImGuiTableColumnFlags_StatusMask_: i32 = ImGuiTableColumnFlags_IsEnabled | ImGuiTableColumnFlags_IsVisible | ImGuiTableColumnFlags_IsSorted | ImGuiTableColumnFlags_IsHovered;
 pub const ImGuiTableColumnFlags_NoDirectResize_: i32 = 1 << 30;
 pub const ImGuiTableRowFlags_None: i32 = 0;
 pub const ImGuiTableRowFlags_Headers: i32 = 1 << 0;
@@ -840,21 +797,13 @@ pub const ImDrawFlags_RoundCornersTopRight: i32 = 1 << 5;
 pub const ImDrawFlags_RoundCornersBottomLeft: i32 = 1 << 6;
 pub const ImDrawFlags_RoundCornersBottomRight: i32 = 1 << 7;
 pub const ImDrawFlags_RoundCornersNone: i32 = 1 << 8;
-pub const ImDrawFlags_RoundCornersTop: i32 =
-    ImDrawFlags_RoundCornersTopLeft | ImDrawFlags_RoundCornersTopRight;
-pub const ImDrawFlags_RoundCornersBottom: i32 =
-    ImDrawFlags_RoundCornersBottomLeft | ImDrawFlags_RoundCornersBottomRight;
-pub const ImDrawFlags_RoundCornersLeft: i32 =
-    ImDrawFlags_RoundCornersBottomLeft | ImDrawFlags_RoundCornersTopLeft;
-pub const ImDrawFlags_RoundCornersRight: i32 =
-    ImDrawFlags_RoundCornersBottomRight | ImDrawFlags_RoundCornersTopRight;
-pub const ImDrawFlags_RoundCornersAll: i32 = ImDrawFlags_RoundCornersTopLeft
-    | ImDrawFlags_RoundCornersTopRight
-    | ImDrawFlags_RoundCornersBottomLeft
-    | ImDrawFlags_RoundCornersBottomRight;
+pub const ImDrawFlags_RoundCornersTop: i32 = ImDrawFlags_RoundCornersTopLeft | ImDrawFlags_RoundCornersTopRight;
+pub const ImDrawFlags_RoundCornersBottom: i32 = ImDrawFlags_RoundCornersBottomLeft | ImDrawFlags_RoundCornersBottomRight;
+pub const ImDrawFlags_RoundCornersLeft: i32 = ImDrawFlags_RoundCornersBottomLeft | ImDrawFlags_RoundCornersTopLeft;
+pub const ImDrawFlags_RoundCornersRight: i32 = ImDrawFlags_RoundCornersBottomRight | ImDrawFlags_RoundCornersTopRight;
+pub const ImDrawFlags_RoundCornersAll: i32 = ImDrawFlags_RoundCornersTopLeft | ImDrawFlags_RoundCornersTopRight | ImDrawFlags_RoundCornersBottomLeft | ImDrawFlags_RoundCornersBottomRight;
 pub const ImDrawFlags_RoundCornersDefault_: i32 = ImDrawFlags_RoundCornersAll;
-pub const ImDrawFlags_RoundCornersMask_: i32 =
-    ImDrawFlags_RoundCornersAll | ImDrawFlags_RoundCornersNone;
+pub const ImDrawFlags_RoundCornersMask_: i32 = ImDrawFlags_RoundCornersAll | ImDrawFlags_RoundCornersNone;
 pub const ImDrawListFlags_None: i32 = 0;
 pub const ImDrawListFlags_AntiAliasedLines: i32 = 1 << 0;
 pub const ImDrawListFlags_AntiAliasedLinesUseTex: i32 = 1 << 1;
@@ -907,10 +856,7 @@ pub const ImGuiItemStatusFlags_HoveredWindow: i32 = 1 << 7;
 pub const ImGuiItemStatusFlags_Visible: i32 = 1 << 8;
 pub const ImGuiItemStatusFlags_HasClipRect: i32 = 1 << 9;
 pub const ImGuiItemStatusFlags_HasShortcut: i32 = 1 << 10;
-pub const ImGuiHoveredFlags_DelayMask_: i32 = ImGuiHoveredFlags_DelayNone
-    | ImGuiHoveredFlags_DelayShort
-    | ImGuiHoveredFlags_DelayNormal
-    | ImGuiHoveredFlags_NoSharedDelay;
+pub const ImGuiHoveredFlags_DelayMask_: i32 = ImGuiHoveredFlags_DelayNone | ImGuiHoveredFlags_DelayShort | ImGuiHoveredFlags_DelayNormal | ImGuiHoveredFlags_NoSharedDelay;
 pub const ImGuiInputTextFlags_Multiline: i32 = 1 << 26;
 pub const ImGuiInputTextFlags_NoMarkEdited: i32 = 1 << 27;
 pub const ImGuiInputTextFlags_MergedItem: i32 = 1 << 28;
@@ -1020,39 +966,19 @@ pub const ImGuiInputFlags_LockThisFrame: i32 = 1 << 20;
 pub const ImGuiInputFlags_LockUntilRelease: i32 = 1 << 21;
 pub const ImGuiInputFlags_CondHovered: i32 = 1 << 22;
 pub const ImGuiInputFlags_CondActive: i32 = 1 << 23;
-pub const ImGuiInputFlags_CondDefault_: i32 =
-    ImGuiInputFlags_CondHovered | ImGuiInputFlags_CondActive;
-pub const ImGuiInputFlags_RepeatRateMask_: i32 = ImGuiInputFlags_RepeatRateDefault
-    | ImGuiInputFlags_RepeatRateNavMove
-    | ImGuiInputFlags_RepeatRateNavTweak;
-pub const ImGuiInputFlags_RepeatUntilMask_: i32 = ImGuiInputFlags_RepeatUntilRelease
-    | ImGuiInputFlags_RepeatUntilKeyModsChange
-    | ImGuiInputFlags_RepeatUntilKeyModsChangeFromNone
-    | ImGuiInputFlags_RepeatUntilOtherKeyPress;
-pub const ImGuiInputFlags_RepeatMask_: i32 =
-    ImGuiInputFlags_Repeat | ImGuiInputFlags_RepeatRateMask_ | ImGuiInputFlags_RepeatUntilMask_;
+pub const ImGuiInputFlags_CondDefault_: i32 = ImGuiInputFlags_CondHovered | ImGuiInputFlags_CondActive;
+pub const ImGuiInputFlags_RepeatRateMask_: i32 = ImGuiInputFlags_RepeatRateDefault | ImGuiInputFlags_RepeatRateNavMove | ImGuiInputFlags_RepeatRateNavTweak;
+pub const ImGuiInputFlags_RepeatUntilMask_: i32 = ImGuiInputFlags_RepeatUntilRelease | ImGuiInputFlags_RepeatUntilKeyModsChange | ImGuiInputFlags_RepeatUntilKeyModsChangeFromNone | ImGuiInputFlags_RepeatUntilOtherKeyPress;
+pub const ImGuiInputFlags_RepeatMask_: i32 = ImGuiInputFlags_Repeat | ImGuiInputFlags_RepeatRateMask_ | ImGuiInputFlags_RepeatUntilMask_;
 pub const ImGuiInputFlags_CondMask_: i32 = ImGuiInputFlags_CondHovered | ImGuiInputFlags_CondActive;
-pub const ImGuiInputFlags_RouteTypeMask_: i32 = ImGuiInputFlags_RouteActive
-    | ImGuiInputFlags_RouteFocused
-    | ImGuiInputFlags_RouteGlobal
-    | ImGuiInputFlags_RouteAlways;
-pub const ImGuiInputFlags_RouteOptionsMask_: i32 = ImGuiInputFlags_RouteOverFocused
-    | ImGuiInputFlags_RouteOverActive
-    | ImGuiInputFlags_RouteUnlessBgFocused
-    | ImGuiInputFlags_RouteFromRootWindow;
+pub const ImGuiInputFlags_RouteTypeMask_: i32 = ImGuiInputFlags_RouteActive | ImGuiInputFlags_RouteFocused | ImGuiInputFlags_RouteGlobal | ImGuiInputFlags_RouteAlways;
+pub const ImGuiInputFlags_RouteOptionsMask_: i32 = ImGuiInputFlags_RouteOverFocused | ImGuiInputFlags_RouteOverActive | ImGuiInputFlags_RouteUnlessBgFocused | ImGuiInputFlags_RouteFromRootWindow;
 pub const ImGuiInputFlags_SupportedByIsKeyPressed: i32 = ImGuiInputFlags_RepeatMask_;
 pub const ImGuiInputFlags_SupportedByIsMouseClicked: i32 = ImGuiInputFlags_Repeat;
-pub const ImGuiInputFlags_SupportedByShortcut: i32 = ImGuiInputFlags_RepeatMask_
-    | ImGuiInputFlags_RouteTypeMask_
-    | ImGuiInputFlags_RouteOptionsMask_;
-pub const ImGuiInputFlags_SupportedBySetNextItemShortcut: i32 = ImGuiInputFlags_RepeatMask_
-    | ImGuiInputFlags_RouteTypeMask_
-    | ImGuiInputFlags_RouteOptionsMask_
-    | ImGuiInputFlags_Tooltip;
-pub const ImGuiInputFlags_SupportedBySetKeyOwner: i32 =
-    ImGuiInputFlags_LockThisFrame | ImGuiInputFlags_LockUntilRelease;
-pub const ImGuiInputFlags_SupportedBySetItemKeyOwner: i32 =
-    ImGuiInputFlags_SupportedBySetKeyOwner | ImGuiInputFlags_CondMask_;
+pub const ImGuiInputFlags_SupportedByShortcut: i32 = ImGuiInputFlags_RepeatMask_ | ImGuiInputFlags_RouteTypeMask_ | ImGuiInputFlags_RouteOptionsMask_;
+pub const ImGuiInputFlags_SupportedBySetNextItemShortcut: i32 = ImGuiInputFlags_RepeatMask_ | ImGuiInputFlags_RouteTypeMask_ | ImGuiInputFlags_RouteOptionsMask_ | ImGuiInputFlags_Tooltip;
+pub const ImGuiInputFlags_SupportedBySetKeyOwner: i32 = ImGuiInputFlags_LockThisFrame | ImGuiInputFlags_LockUntilRelease;
+pub const ImGuiInputFlags_SupportedBySetItemKeyOwner: i32 = ImGuiInputFlags_SupportedBySetKeyOwner | ImGuiInputFlags_CondMask_;
 pub const ImGuiActivateFlags_None: i32 = 0;
 pub const ImGuiActivateFlags_PreferInput: i32 = 1 << 0;
 pub const ImGuiActivateFlags_PreferTweak: i32 = 1 << 1;
@@ -1067,12 +993,8 @@ pub const ImGuiScrollFlags_KeepVisibleCenterY: i32 = 1 << 3;
 pub const ImGuiScrollFlags_AlwaysCenterX: i32 = 1 << 4;
 pub const ImGuiScrollFlags_AlwaysCenterY: i32 = 1 << 5;
 pub const ImGuiScrollFlags_NoScrollParent: i32 = 1 << 6;
-pub const ImGuiScrollFlags_MaskX_: i32 = ImGuiScrollFlags_KeepVisibleEdgeX
-    | ImGuiScrollFlags_KeepVisibleCenterX
-    | ImGuiScrollFlags_AlwaysCenterX;
-pub const ImGuiScrollFlags_MaskY_: i32 = ImGuiScrollFlags_KeepVisibleEdgeY
-    | ImGuiScrollFlags_KeepVisibleCenterY
-    | ImGuiScrollFlags_AlwaysCenterY;
+pub const ImGuiScrollFlags_MaskX_: i32 = ImGuiScrollFlags_KeepVisibleEdgeX | ImGuiScrollFlags_KeepVisibleCenterX | ImGuiScrollFlags_AlwaysCenterX;
+pub const ImGuiScrollFlags_MaskY_: i32 = ImGuiScrollFlags_KeepVisibleEdgeY | ImGuiScrollFlags_KeepVisibleCenterY | ImGuiScrollFlags_AlwaysCenterY;
 pub const ImGuiNavHighlightFlags_None: i32 = 0;
 pub const ImGuiNavHighlightFlags_Compact: i32 = 1 << 1;
 pub const ImGuiNavHighlightFlags_AlwaysDraw: i32 = 1 << 2;
@@ -1082,10 +1004,7 @@ pub const ImGuiNavMoveFlags_LoopX: i32 = 1 << 0;
 pub const ImGuiNavMoveFlags_LoopY: i32 = 1 << 1;
 pub const ImGuiNavMoveFlags_WrapX: i32 = 1 << 2;
 pub const ImGuiNavMoveFlags_WrapY: i32 = 1 << 3;
-pub const ImGuiNavMoveFlags_WrapMask_: i32 = ImGuiNavMoveFlags_LoopX
-    | ImGuiNavMoveFlags_LoopY
-    | ImGuiNavMoveFlags_WrapX
-    | ImGuiNavMoveFlags_WrapY;
+pub const ImGuiNavMoveFlags_WrapMask_: i32 = ImGuiNavMoveFlags_LoopX | ImGuiNavMoveFlags_LoopY | ImGuiNavMoveFlags_WrapX | ImGuiNavMoveFlags_WrapY;
 pub const ImGuiNavMoveFlags_AllowCurrentNavId: i32 = 1 << 4;
 pub const ImGuiNavMoveFlags_AlsoScoreVisibleSet: i32 = 1 << 5;
 pub const ImGuiNavMoveFlags_ScrollToEdgeY: i32 = 1 << 6;
@@ -1124,25 +1043,20 @@ pub const ImGuiDockNodeFlags_NoDockingOverMe: i32 = 1 << 20;
 pub const ImGuiDockNodeFlags_NoDockingOverOther: i32 = 1 << 21;
 pub const ImGuiDockNodeFlags_NoDockingOverEmpty: i32 = 1 << 22;
 pub const ImGuiDockNodeFlags_SharedFlagsInheritMask_: i32 = !0;
-pub const ImGuiDockNodeFlags_NoResizeFlagsMask_: i32 =
-    ImGuiDockNodeFlags_NoResize | ImGuiDockNodeFlags_NoResizeX | ImGuiDockNodeFlags_NoResizeY;
+pub const ImGuiDockNodeFlags_NoResizeFlagsMask_: i32 = ImGuiDockNodeFlags_NoResize | ImGuiDockNodeFlags_NoResizeX | ImGuiDockNodeFlags_NoResizeY;
 pub const ImGuiDataAuthority_Auto: i32 = 0;
 pub const ImGuiDataAuthority_DockNode: i32 = ImGuiDataAuthority_Auto + 1;
 pub const ImGuiDataAuthority_Window: i32 = ImGuiDataAuthority_DockNode + 1;
 pub const ImGuiDockNodeState_Unknown: i32 = 0;
-pub const ImGuiDockNodeState_HostWindowHiddenBecauseSingleWindow: i32 =
-    ImGuiDockNodeState_Unknown + 1;
-pub const ImGuiDockNodeState_HostWindowHiddenBecauseWindowsAreResizing: i32 =
-    ImGuiDockNodeState_HostWindowHiddenBecauseSingleWindow + 1;
-pub const ImGuiDockNodeState_HostWindowVisible: i32 =
-    ImGuiDockNodeState_HostWindowHiddenBecauseWindowsAreResizing + 1;
+pub const ImGuiDockNodeState_HostWindowHiddenBecauseSingleWindow: i32 = ImGuiDockNodeState_Unknown + 1;
+pub const ImGuiDockNodeState_HostWindowHiddenBecauseWindowsAreResizing: i32 = ImGuiDockNodeState_HostWindowHiddenBecauseSingleWindow + 1;
+pub const ImGuiDockNodeState_HostWindowVisible: i32 = ImGuiDockNodeState_HostWindowHiddenBecauseWindowsAreResizing + 1;
 pub const ImGuiWindowDockStyleCol_Text: i32 = 0;
 pub const ImGuiWindowDockStyleCol_Tab: i32 = ImGuiWindowDockStyleCol_Text + 1;
 pub const ImGuiWindowDockStyleCol_TabHovered: i32 = ImGuiWindowDockStyleCol_Tab + 1;
 pub const ImGuiWindowDockStyleCol_TabActive: i32 = ImGuiWindowDockStyleCol_TabHovered + 1;
 pub const ImGuiWindowDockStyleCol_TabUnfocused: i32 = ImGuiWindowDockStyleCol_TabActive + 1;
-pub const ImGuiWindowDockStyleCol_TabUnfocusedActive: i32 =
-    ImGuiWindowDockStyleCol_TabUnfocused + 1;
+pub const ImGuiWindowDockStyleCol_TabUnfocusedActive: i32 = ImGuiWindowDockStyleCol_TabUnfocused + 1;
 pub const ImGuiWindowDockStyleCol_COUNT: i32 = ImGuiWindowDockStyleCol_TabUnfocusedActive + 1;
 pub const ImGuiLocKey_VersionStr: i32 = 0;
 pub const ImGuiLocKey_TableSizeOne: i32 = 1;
@@ -1180,8 +1094,7 @@ pub const ImGuiContextHookType_PendingRemoval_: i32 = ImGuiContextHookType_Shutd
 pub const ImGuiTabBarFlags_DockNode: i32 = 1 << 20;
 pub const ImGuiTabBarFlags_IsFocused: i32 = 1 << 21;
 pub const ImGuiTabBarFlags_SaveSettings: i32 = 1 << 22;
-pub const ImGuiTabItemFlags_SectionMask_: i32 =
-    ImGuiTabItemFlags_Leading | ImGuiTabItemFlags_Trailing;
+pub const ImGuiTabItemFlags_SectionMask_: i32 = ImGuiTabItemFlags_Leading | ImGuiTabItemFlags_Trailing;
 pub const ImGuiTabItemFlags_NoCloseButton: i32 = 1 << 20;
 pub const ImGuiTabItemFlags_Button: i32 = 1 << 21;
 pub const ImGuiTabItemFlags_Unsorted: i32 = 1 << 22;
@@ -2985,8 +2898,7 @@ pub unsafe fn ImBitVector_Clear(self_: *mut ImBitVector) {
 #[inline]
 pub unsafe fn ImBitVector_ClearBit(self_: *mut ImBitVector, n: i32) {
     static PROC: Proc = Proc::new(c"ImBitVector_ClearBit");
-    let func: unsafe extern "C" fn(*mut ImBitVector, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImBitVector, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -2994,8 +2906,7 @@ pub unsafe fn ImBitVector_ClearBit(self_: *mut ImBitVector, n: i32) {
 #[inline]
 pub unsafe fn ImBitVector_Create(self_: *mut ImBitVector, sz: i32) {
     static PROC: Proc = Proc::new(c"ImBitVector_Create");
-    let func: unsafe extern "C" fn(*mut ImBitVector, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImBitVector, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, sz) }
 }
 
@@ -3003,8 +2914,7 @@ pub unsafe fn ImBitVector_Create(self_: *mut ImBitVector, sz: i32) {
 #[inline]
 pub unsafe fn ImBitVector_SetBit(self_: *mut ImBitVector, n: i32) {
     static PROC: Proc = Proc::new(c"ImBitVector_SetBit");
-    let func: unsafe extern "C" fn(*mut ImBitVector, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImBitVector, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -3012,8 +2922,7 @@ pub unsafe fn ImBitVector_SetBit(self_: *mut ImBitVector, n: i32) {
 #[inline]
 pub unsafe fn ImBitVector_TestBit(self_: *mut ImBitVector, n: i32) -> bool {
     static PROC: Proc = Proc::new(c"ImBitVector_TestBit");
-    let func: unsafe extern "C" fn(*mut ImBitVector, i32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImBitVector, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -3021,8 +2930,7 @@ pub unsafe fn ImBitVector_TestBit(self_: *mut ImBitVector, n: i32) -> bool {
 #[inline]
 pub unsafe fn ImColor_HSV(a0: *mut ImColor, a1: f32, a2: f32, a3: f32, a4: f32) {
     static PROC: Proc = Proc::new(c"ImColor_HSV");
-    let func: unsafe extern "C" fn(*mut ImColor, f32, f32, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImColor, f32, f32, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4) }
 }
 
@@ -3030,8 +2938,7 @@ pub unsafe fn ImColor_HSV(a0: *mut ImColor, a1: f32, a2: f32, a3: f32, a4: f32) 
 #[inline]
 pub unsafe fn ImColor_ImColor_Float(r: f32, g: f32, b: f32, a: f32) -> *mut ImColor {
     static PROC: Proc = Proc::new(c"ImColor_ImColor_Float");
-    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImColor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImColor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(r, g, b, a) }
 }
 
@@ -3039,8 +2946,7 @@ pub unsafe fn ImColor_ImColor_Float(r: f32, g: f32, b: f32, a: f32) -> *mut ImCo
 #[inline]
 pub unsafe fn ImColor_ImColor_Int(r: i32, g: i32, b: i32, a: i32) -> *mut ImColor {
     static PROC: Proc = Proc::new(c"ImColor_ImColor_Int");
-    let func: unsafe extern "C" fn(i32, i32, i32, i32) -> *mut ImColor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, i32, i32, i32) -> *mut ImColor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(r, g, b, a) }
 }
 
@@ -3056,8 +2962,7 @@ pub unsafe fn ImColor_ImColor_Nil() -> *mut ImColor {
 #[inline]
 pub unsafe fn ImColor_ImColor_U32(rgba: ImU32) -> *mut ImColor {
     static PROC: Proc = Proc::new(c"ImColor_ImColor_U32");
-    let func: unsafe extern "C" fn(ImU32) -> *mut ImColor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImU32) -> *mut ImColor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(rgba) }
 }
 
@@ -3065,8 +2970,7 @@ pub unsafe fn ImColor_ImColor_U32(rgba: ImU32) -> *mut ImColor {
 #[inline]
 pub unsafe fn ImColor_ImColor_Vec4(col: ImVec4) -> *mut ImColor {
     static PROC: Proc = Proc::new(c"ImColor_ImColor_Vec4");
-    let func: unsafe extern "C" fn(ImVec4) -> *mut ImColor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec4) -> *mut ImColor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(col) }
 }
 
@@ -3074,8 +2978,7 @@ pub unsafe fn ImColor_ImColor_Vec4(col: ImVec4) -> *mut ImColor {
 #[inline]
 pub unsafe fn ImColor_SetHSV(self_: *mut ImColor, h: f32, s: f32, v: f32, a: f32) {
     static PROC: Proc = Proc::new(c"ImColor_SetHSV");
-    let func: unsafe extern "C" fn(*mut ImColor, f32, f32, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImColor, f32, f32, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, h, s, v, a) }
 }
 
@@ -3091,8 +2994,7 @@ pub unsafe fn ImColor_destroy(self_: *mut ImColor) {
 #[inline]
 pub unsafe fn ImDrawCmd_GetTexID(self_: *mut ImDrawCmd) -> ImTextureID {
     static PROC: Proc = Proc::new(c"ImDrawCmd_GetTexID");
-    let func: unsafe extern "C" fn(*mut ImDrawCmd) -> ImTextureID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawCmd) -> ImTextureID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3100,8 +3002,7 @@ pub unsafe fn ImDrawCmd_GetTexID(self_: *mut ImDrawCmd) -> ImTextureID {
 #[inline]
 pub unsafe fn ImDrawCmd_ImDrawCmd() -> *mut ImDrawCmd {
     static PROC: Proc = Proc::new(c"ImDrawCmd_ImDrawCmd");
-    let func: unsafe extern "C" fn() -> *mut ImDrawCmd =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawCmd = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -3117,8 +3018,7 @@ pub unsafe fn ImDrawCmd_destroy(self_: *mut ImDrawCmd) {
 #[inline]
 pub unsafe fn ImDrawDataBuilder_ImDrawDataBuilder() -> *mut ImDrawDataBuilder {
     static PROC: Proc = Proc::new(c"ImDrawDataBuilder_ImDrawDataBuilder");
-    let func: unsafe extern "C" fn() -> *mut ImDrawDataBuilder =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawDataBuilder = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -3126,8 +3026,7 @@ pub unsafe fn ImDrawDataBuilder_ImDrawDataBuilder() -> *mut ImDrawDataBuilder {
 #[inline]
 pub unsafe fn ImDrawDataBuilder_destroy(self_: *mut ImDrawDataBuilder) {
     static PROC: Proc = Proc::new(c"ImDrawDataBuilder_destroy");
-    let func: unsafe extern "C" fn(*mut ImDrawDataBuilder) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawDataBuilder) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3135,8 +3034,7 @@ pub unsafe fn ImDrawDataBuilder_destroy(self_: *mut ImDrawDataBuilder) {
 #[inline]
 pub unsafe fn ImDrawData_AddDrawList(self_: *mut ImDrawData, draw_list: *mut ImDrawList) {
     static PROC: Proc = Proc::new(c"ImDrawData_AddDrawList");
-    let func: unsafe extern "C" fn(*mut ImDrawData, *mut ImDrawList) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawData, *mut ImDrawList) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, draw_list) }
 }
 
@@ -3160,8 +3058,7 @@ pub unsafe fn ImDrawData_DeIndexAllBuffers(self_: *mut ImDrawData) {
 #[inline]
 pub unsafe fn ImDrawData_ImDrawData() -> *mut ImDrawData {
     static PROC: Proc = Proc::new(c"ImDrawData_ImDrawData");
-    let func: unsafe extern "C" fn() -> *mut ImDrawData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -3169,8 +3066,7 @@ pub unsafe fn ImDrawData_ImDrawData() -> *mut ImDrawData {
 #[inline]
 pub unsafe fn ImDrawData_ScaleClipRects(self_: *mut ImDrawData, fb_scale: ImVec2) {
     static PROC: Proc = Proc::new(c"ImDrawData_ScaleClipRects");
-    let func: unsafe extern "C" fn(*mut ImDrawData, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawData, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, fb_scale) }
 }
 
@@ -3186,20 +3082,15 @@ pub unsafe fn ImDrawData_destroy(self_: *mut ImDrawData) {
 #[inline]
 pub unsafe fn ImDrawListSharedData_ImDrawListSharedData() -> *mut ImDrawListSharedData {
     static PROC: Proc = Proc::new(c"ImDrawListSharedData_ImDrawListSharedData");
-    let func: unsafe extern "C" fn() -> *mut ImDrawListSharedData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawListSharedData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImDrawListSharedData_SetCircleTessellationMaxError`
 #[inline]
-pub unsafe fn ImDrawListSharedData_SetCircleTessellationMaxError(
-    self_: *mut ImDrawListSharedData,
-    max_error: f32,
-) {
+pub unsafe fn ImDrawListSharedData_SetCircleTessellationMaxError(self_: *mut ImDrawListSharedData, max_error: f32) {
     static PROC: Proc = Proc::new(c"ImDrawListSharedData_SetCircleTessellationMaxError");
-    let func: unsafe extern "C" fn(*mut ImDrawListSharedData, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSharedData, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, max_error) }
 }
 
@@ -3207,8 +3098,7 @@ pub unsafe fn ImDrawListSharedData_SetCircleTessellationMaxError(
 #[inline]
 pub unsafe fn ImDrawListSharedData_destroy(self_: *mut ImDrawListSharedData) {
     static PROC: Proc = Proc::new(c"ImDrawListSharedData_destroy");
-    let func: unsafe extern "C" fn(*mut ImDrawListSharedData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSharedData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3216,8 +3106,7 @@ pub unsafe fn ImDrawListSharedData_destroy(self_: *mut ImDrawListSharedData) {
 #[inline]
 pub unsafe fn ImDrawListSplitter_Clear(self_: *mut ImDrawListSplitter) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_Clear");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3225,8 +3114,7 @@ pub unsafe fn ImDrawListSplitter_Clear(self_: *mut ImDrawListSplitter) {
 #[inline]
 pub unsafe fn ImDrawListSplitter_ClearFreeMemory(self_: *mut ImDrawListSplitter) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_ClearFreeMemory");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3234,8 +3122,7 @@ pub unsafe fn ImDrawListSplitter_ClearFreeMemory(self_: *mut ImDrawListSplitter)
 #[inline]
 pub unsafe fn ImDrawListSplitter_ImDrawListSplitter() -> *mut ImDrawListSplitter {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_ImDrawListSplitter");
-    let func: unsafe extern "C" fn() -> *mut ImDrawListSplitter =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawListSplitter = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -3243,34 +3130,23 @@ pub unsafe fn ImDrawListSplitter_ImDrawListSplitter() -> *mut ImDrawListSplitter
 #[inline]
 pub unsafe fn ImDrawListSplitter_Merge(self_: *mut ImDrawListSplitter, draw_list: *mut ImDrawList) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_Merge");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, draw_list) }
 }
 
 /// `ImDrawListSplitter_SetCurrentChannel`
 #[inline]
-pub unsafe fn ImDrawListSplitter_SetCurrentChannel(
-    self_: *mut ImDrawListSplitter,
-    draw_list: *mut ImDrawList,
-    channel_idx: i32,
-) {
+pub unsafe fn ImDrawListSplitter_SetCurrentChannel(self_: *mut ImDrawListSplitter, draw_list: *mut ImDrawList, channel_idx: i32) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_SetCurrentChannel");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, draw_list, channel_idx) }
 }
 
 /// `ImDrawListSplitter_Split`
 #[inline]
-pub unsafe fn ImDrawListSplitter_Split(
-    self_: *mut ImDrawListSplitter,
-    draw_list: *mut ImDrawList,
-    count: i32,
-) {
+pub unsafe fn ImDrawListSplitter_Split(self_: *mut ImDrawListSplitter, draw_list: *mut ImDrawList, count: i32) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_Split");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter, *mut ImDrawList, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, draw_list, count) }
 }
 
@@ -3278,123 +3154,63 @@ pub unsafe fn ImDrawListSplitter_Split(
 #[inline]
 pub unsafe fn ImDrawListSplitter_destroy(self_: *mut ImDrawListSplitter) {
     static PROC: Proc = Proc::new(c"ImDrawListSplitter_destroy");
-    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSplitter) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImDrawList_AddBezierCubic`
 #[inline]
-pub unsafe fn ImDrawList_AddBezierCubic(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    p4: ImVec2,
-    col: ImU32,
-    thickness: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_AddBezierCubic(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, p4: ImVec2, col: ImU32, thickness: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddBezierCubic");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImU32,
-        f32,
-        i32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, p4, col, thickness, num_segments) }
 }
 
 /// `ImDrawList_AddBezierQuadratic`
 #[inline]
-pub unsafe fn ImDrawList_AddBezierQuadratic(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    col: ImU32,
-    thickness: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_AddBezierQuadratic(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, col: ImU32, thickness: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddBezierQuadratic");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32, f32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, col, thickness, num_segments) }
 }
 
 /// `ImDrawList_AddCallback`
 #[inline]
-pub unsafe fn ImDrawList_AddCallback(
-    self_: *mut ImDrawList,
-    callback: ImDrawCallback,
-    callback_data: *mut c_void,
-) {
+pub unsafe fn ImDrawList_AddCallback(self_: *mut ImDrawList, callback: ImDrawCallback, callback_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddCallback");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImDrawCallback, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImDrawCallback, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, callback, callback_data) }
 }
 
 /// `ImDrawList_AddCircle`
 #[inline]
-pub unsafe fn ImDrawList_AddCircle(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    col: ImU32,
-    num_segments: i32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddCircle(self_: *mut ImDrawList, center: ImVec2, radius: f32, col: ImU32, num_segments: i32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddCircle");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, num_segments, thickness) }
 }
 
 /// `ImDrawList_AddCircleFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddCircleFilled(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    col: ImU32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_AddCircleFilled(self_: *mut ImDrawList, center: ImVec2, radius: f32, col: ImU32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddCircleFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, num_segments) }
 }
 
 /// `ImDrawList_AddConcavePolyFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddConcavePolyFilled(
-    self_: *mut ImDrawList,
-    points: *const ImVec2,
-    num_points: i32,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_AddConcavePolyFilled(self_: *mut ImDrawList, points: *const ImVec2, num_points: i32, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddConcavePolyFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, points, num_points, col) }
 }
 
 /// `ImDrawList_AddConvexPolyFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddConvexPolyFilled(
-    self_: *mut ImDrawList,
-    points: *const ImVec2,
-    num_points: i32,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_AddConvexPolyFilled(self_: *mut ImDrawList, points: *const ImVec2, num_points: i32, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddConvexPolyFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, points, num_points, col) }
 }
 
@@ -3408,337 +3224,145 @@ pub unsafe fn ImDrawList_AddDrawCmd(self_: *mut ImDrawList) {
 
 /// `ImDrawList_AddEllipse`
 #[inline]
-pub unsafe fn ImDrawList_AddEllipse(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: ImVec2,
-    col: ImU32,
-    rot: f32,
-    num_segments: i32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddEllipse(self_: *mut ImDrawList, center: ImVec2, radius: ImVec2, col: ImU32, rot: f32, num_segments: i32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddEllipse");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, i32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, i32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, rot, num_segments, thickness) }
 }
 
 /// `ImDrawList_AddEllipseFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddEllipseFilled(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: ImVec2,
-    col: ImU32,
-    rot: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_AddEllipseFilled(self_: *mut ImDrawList, center: ImVec2, radius: ImVec2, col: ImU32, rot: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddEllipseFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, rot, num_segments) }
 }
 
 /// `ImDrawList_AddImage`
 #[inline]
-pub unsafe fn ImDrawList_AddImage(
-    self_: *mut ImDrawList,
-    user_texture_id: ImTextureID,
-    p_min: ImVec2,
-    p_max: ImVec2,
-    uv_min: ImVec2,
-    uv_max: ImVec2,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_AddImage(self_: *mut ImDrawList, user_texture_id: ImTextureID, p_min: ImVec2, p_max: ImVec2, uv_min: ImVec2, uv_max: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddImage");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImTextureID,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImU32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImTextureID, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, user_texture_id, p_min, p_max, uv_min, uv_max, col) }
 }
 
 /// `ImDrawList_AddImageQuad`
 #[inline]
-pub unsafe fn ImDrawList_AddImageQuad(
-    a0: *mut ImDrawList,
-    a1: ImTextureID,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec2,
-    a6: ImVec2,
-    a7: ImVec2,
-    a8: ImVec2,
-    a9: ImVec2,
-    a10: ImU32,
-) {
+pub unsafe fn ImDrawList_AddImageQuad(a0: *mut ImDrawList, a1: ImTextureID, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec2, a6: ImVec2, a7: ImVec2, a8: ImVec2, a9: ImVec2, a10: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddImageQuad");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImTextureID,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImU32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImTextureID, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) }
 }
 
 /// `ImDrawList_AddImageRounded`
 #[inline]
-pub unsafe fn ImDrawList_AddImageRounded(
-    a0: *mut ImDrawList,
-    a1: ImTextureID,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec2,
-    a6: ImU32,
-    a7: f32,
-    a8: ImDrawFlags,
-) {
+pub unsafe fn ImDrawList_AddImageRounded(a0: *mut ImDrawList, a1: ImTextureID, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec2, a6: ImU32, a7: f32, a8: ImDrawFlags) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddImageRounded");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImTextureID,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImU32,
-        f32,
-        ImDrawFlags,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImTextureID, ImVec2, ImVec2, ImVec2, ImVec2, ImU32, f32, ImDrawFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `ImDrawList_AddLine`
 #[inline]
-pub unsafe fn ImDrawList_AddLine(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    col: ImU32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddLine(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, col: ImU32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddLine");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, col, thickness) }
 }
 
 /// `ImDrawList_AddNgon`
 #[inline]
-pub unsafe fn ImDrawList_AddNgon(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    col: ImU32,
-    num_segments: i32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddNgon(self_: *mut ImDrawList, center: ImVec2, radius: f32, col: ImU32, num_segments: i32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddNgon");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, num_segments, thickness) }
 }
 
 /// `ImDrawList_AddNgonFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddNgonFilled(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    col: ImU32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_AddNgonFilled(self_: *mut ImDrawList, center: ImVec2, radius: f32, col: ImU32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddNgonFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, col, num_segments) }
 }
 
 /// `ImDrawList_AddPolyline`
 #[inline]
-pub unsafe fn ImDrawList_AddPolyline(
-    self_: *mut ImDrawList,
-    points: *const ImVec2,
-    num_points: i32,
-    col: ImU32,
-    flags: ImDrawFlags,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddPolyline(self_: *mut ImDrawList, points: *const ImVec2, num_points: i32, col: ImU32, flags: ImDrawFlags, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddPolyline");
-    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32, ImDrawFlags, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImVec2, i32, ImU32, ImDrawFlags, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, points, num_points, col, flags, thickness) }
 }
 
 /// `ImDrawList_AddQuad`
 #[inline]
-pub unsafe fn ImDrawList_AddQuad(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    p4: ImVec2,
-    col: ImU32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddQuad(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, p4: ImVec2, col: ImU32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddQuad");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, p4, col, thickness) }
 }
 
 /// `ImDrawList_AddQuadFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddQuadFilled(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    p4: ImVec2,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_AddQuadFilled(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, p4: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddQuadFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, p4, col) }
 }
 
 /// `ImDrawList_AddRect`
 #[inline]
-pub unsafe fn ImDrawList_AddRect(
-    self_: *mut ImDrawList,
-    p_min: ImVec2,
-    p_max: ImVec2,
-    col: ImU32,
-    rounding: f32,
-    flags: ImDrawFlags,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddRect(self_: *mut ImDrawList, p_min: ImVec2, p_max: ImVec2, col: ImU32, rounding: f32, flags: ImDrawFlags, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddRect");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, ImDrawFlags, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, ImDrawFlags, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p_min, p_max, col, rounding, flags, thickness) }
 }
 
 /// `ImDrawList_AddRectFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddRectFilled(
-    self_: *mut ImDrawList,
-    p_min: ImVec2,
-    p_max: ImVec2,
-    col: ImU32,
-    rounding: f32,
-    flags: ImDrawFlags,
-) {
+pub unsafe fn ImDrawList_AddRectFilled(self_: *mut ImDrawList, p_min: ImVec2, p_max: ImVec2, col: ImU32, rounding: f32, flags: ImDrawFlags) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddRectFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, ImDrawFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, ImDrawFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p_min, p_max, col, rounding, flags) }
 }
 
 /// `ImDrawList_AddRectFilledMultiColor`
 #[inline]
-pub unsafe fn ImDrawList_AddRectFilledMultiColor(
-    self_: *mut ImDrawList,
-    p_min: ImVec2,
-    p_max: ImVec2,
-    col_upr_left: ImU32,
-    col_upr_right: ImU32,
-    col_bot_right: ImU32,
-    col_bot_left: ImU32,
-) {
+pub unsafe fn ImDrawList_AddRectFilledMultiColor(self_: *mut ImDrawList, p_min: ImVec2, p_max: ImVec2, col_upr_left: ImU32, col_upr_right: ImU32, col_bot_right: ImU32, col_bot_left: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddRectFilledMultiColor");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, ImU32, ImU32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, ImU32, ImU32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p_min, p_max, col_upr_left, col_upr_right, col_bot_right, col_bot_left) }
 }
 
 /// `ImDrawList_AddText_FontPtr`
 #[inline]
-pub unsafe fn ImDrawList_AddText_FontPtr(
-    a0: *mut ImDrawList,
-    a1: *const ImFont,
-    a2: f32,
-    a3: ImVec2,
-    a4: ImU32,
-    a5: *const c_char,
-    a6: *const c_char,
-    a7: f32,
-    a8: *const ImVec4,
-) {
+pub unsafe fn ImDrawList_AddText_FontPtr(a0: *mut ImDrawList, a1: *const ImFont, a2: f32, a3: ImVec2, a4: ImU32, a5: *const c_char, a6: *const c_char, a7: f32, a8: *const ImVec4) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddText_FontPtr");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        *const ImFont,
-        f32,
-        ImVec2,
-        ImU32,
-        *const c_char,
-        *const c_char,
-        f32,
-        *const ImVec4,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImFont, f32, ImVec2, ImU32, *const c_char, *const c_char, f32, *const ImVec4) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `ImDrawList_AddText_Vec2`
 #[inline]
-pub unsafe fn ImDrawList_AddText_Vec2(
-    self_: *mut ImDrawList,
-    pos: ImVec2,
-    col: ImU32,
-    text_begin: *const c_char,
-    text_end: *const c_char,
-) {
+pub unsafe fn ImDrawList_AddText_Vec2(self_: *mut ImDrawList, pos: ImVec2, col: ImU32, text_begin: *const c_char, text_end: *const c_char) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddText_Vec2");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, *const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, *const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos, col, text_begin, text_end) }
 }
 
 /// `ImDrawList_AddTriangle`
 #[inline]
-pub unsafe fn ImDrawList_AddTriangle(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    col: ImU32,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_AddTriangle(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, col: ImU32, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddTriangle");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, col, thickness) }
 }
 
 /// `ImDrawList_AddTriangleFilled`
 #[inline]
-pub unsafe fn ImDrawList_AddTriangleFilled(
-    self_: *mut ImDrawList,
-    p1: ImVec2,
-    p2: ImVec2,
-    p3: ImVec2,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_AddTriangleFilled(self_: *mut ImDrawList, p1: ImVec2, p2: ImVec2, p3: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_AddTriangleFilled");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p1, p2, p3, col) }
 }
 
@@ -3754,8 +3378,7 @@ pub unsafe fn ImDrawList_ChannelsMerge(self_: *mut ImDrawList) {
 #[inline]
 pub unsafe fn ImDrawList_ChannelsSetCurrent(self_: *mut ImDrawList, n: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_ChannelsSetCurrent");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -3763,8 +3386,7 @@ pub unsafe fn ImDrawList_ChannelsSetCurrent(self_: *mut ImDrawList, n: i32) {
 #[inline]
 pub unsafe fn ImDrawList_ChannelsSplit(self_: *mut ImDrawList, count: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_ChannelsSplit");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, count) }
 }
 
@@ -3772,8 +3394,7 @@ pub unsafe fn ImDrawList_ChannelsSplit(self_: *mut ImDrawList, count: i32) {
 #[inline]
 pub unsafe fn ImDrawList_CloneOutput(self_: *mut ImDrawList) -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"ImDrawList_CloneOutput");
-    let func: unsafe extern "C" fn(*mut ImDrawList) -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList) -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -3781,8 +3402,7 @@ pub unsafe fn ImDrawList_CloneOutput(self_: *mut ImDrawList) -> *mut ImDrawList 
 #[inline]
 pub unsafe fn ImDrawList_GetClipRectMax(a0: *mut ImVec2, a1: *mut ImDrawList) {
     static PROC: Proc = Proc::new(c"ImDrawList_GetClipRectMax");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImDrawList) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImDrawList) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -3790,8 +3410,7 @@ pub unsafe fn ImDrawList_GetClipRectMax(a0: *mut ImVec2, a1: *mut ImDrawList) {
 #[inline]
 pub unsafe fn ImDrawList_GetClipRectMin(a0: *mut ImVec2, a1: *mut ImDrawList) {
     static PROC: Proc = Proc::new(c"ImDrawList_GetClipRectMin");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImDrawList) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImDrawList) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -3799,68 +3418,39 @@ pub unsafe fn ImDrawList_GetClipRectMin(a0: *mut ImVec2, a1: *mut ImDrawList) {
 #[inline]
 pub unsafe fn ImDrawList_ImDrawList(shared_data: *mut ImDrawListSharedData) -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"ImDrawList_ImDrawList");
-    let func: unsafe extern "C" fn(*mut ImDrawListSharedData) -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawListSharedData) -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(shared_data) }
 }
 
 /// `ImDrawList_PathArcTo`
 #[inline]
-pub unsafe fn ImDrawList_PathArcTo(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    a_min: f32,
-    a_max: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_PathArcTo(self_: *mut ImDrawList, center: ImVec2, radius: f32, a_min: f32, a_max: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathArcTo");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, f32, f32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, f32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, a_min, a_max, num_segments) }
 }
 
 /// `ImDrawList_PathArcToFast`
 #[inline]
-pub unsafe fn ImDrawList_PathArcToFast(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    a_min_of_12: i32,
-    a_max_of_12: i32,
-) {
+pub unsafe fn ImDrawList_PathArcToFast(self_: *mut ImDrawList, center: ImVec2, radius: f32, a_min_of_12: i32, a_max_of_12: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathArcToFast");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, a_min_of_12, a_max_of_12) }
 }
 
 /// `ImDrawList_PathBezierCubicCurveTo`
 #[inline]
-pub unsafe fn ImDrawList_PathBezierCubicCurveTo(
-    self_: *mut ImDrawList,
-    p2: ImVec2,
-    p3: ImVec2,
-    p4: ImVec2,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_PathBezierCubicCurveTo(self_: *mut ImDrawList, p2: ImVec2, p3: ImVec2, p4: ImVec2, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathBezierCubicCurveTo");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p2, p3, p4, num_segments) }
 }
 
 /// `ImDrawList_PathBezierQuadraticCurveTo`
 #[inline]
-pub unsafe fn ImDrawList_PathBezierQuadraticCurveTo(
-    self_: *mut ImDrawList,
-    p2: ImVec2,
-    p3: ImVec2,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_PathBezierQuadraticCurveTo(self_: *mut ImDrawList, p2: ImVec2, p3: ImVec2, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathBezierQuadraticCurveTo");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p2, p3, num_segments) }
 }
 
@@ -3874,18 +3464,9 @@ pub unsafe fn ImDrawList_PathClear(self_: *mut ImDrawList) {
 
 /// `ImDrawList_PathEllipticalArcTo`
 #[inline]
-pub unsafe fn ImDrawList_PathEllipticalArcTo(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: ImVec2,
-    rot: f32,
-    a_min: f32,
-    a_max: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList_PathEllipticalArcTo(self_: *mut ImDrawList, center: ImVec2, radius: ImVec2, rot: f32, a_min: f32, a_max: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathEllipticalArcTo");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, f32, f32, f32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, f32, f32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, rot, a_min, a_max, num_segments) }
 }
 
@@ -3893,8 +3474,7 @@ pub unsafe fn ImDrawList_PathEllipticalArcTo(
 #[inline]
 pub unsafe fn ImDrawList_PathFillConcave(self_: *mut ImDrawList, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathFillConcave");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, col) }
 }
 
@@ -3902,8 +3482,7 @@ pub unsafe fn ImDrawList_PathFillConcave(self_: *mut ImDrawList, col: ImU32) {
 #[inline]
 pub unsafe fn ImDrawList_PathFillConvex(self_: *mut ImDrawList, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathFillConvex");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, col) }
 }
 
@@ -3911,8 +3490,7 @@ pub unsafe fn ImDrawList_PathFillConvex(self_: *mut ImDrawList, col: ImU32) {
 #[inline]
 pub unsafe fn ImDrawList_PathLineTo(self_: *mut ImDrawList, pos: ImVec2) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathLineTo");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos) }
 }
 
@@ -3920,37 +3498,23 @@ pub unsafe fn ImDrawList_PathLineTo(self_: *mut ImDrawList, pos: ImVec2) {
 #[inline]
 pub unsafe fn ImDrawList_PathLineToMergeDuplicate(self_: *mut ImDrawList, pos: ImVec2) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathLineToMergeDuplicate");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos) }
 }
 
 /// `ImDrawList_PathRect`
 #[inline]
-pub unsafe fn ImDrawList_PathRect(
-    self_: *mut ImDrawList,
-    rect_min: ImVec2,
-    rect_max: ImVec2,
-    rounding: f32,
-    flags: ImDrawFlags,
-) {
+pub unsafe fn ImDrawList_PathRect(self_: *mut ImDrawList, rect_min: ImVec2, rect_max: ImVec2, rounding: f32, flags: ImDrawFlags) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathRect");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, f32, ImDrawFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, f32, ImDrawFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, rect_min, rect_max, rounding, flags) }
 }
 
 /// `ImDrawList_PathStroke`
 #[inline]
-pub unsafe fn ImDrawList_PathStroke(
-    self_: *mut ImDrawList,
-    col: ImU32,
-    flags: ImDrawFlags,
-    thickness: f32,
-) {
+pub unsafe fn ImDrawList_PathStroke(self_: *mut ImDrawList, col: ImU32, flags: ImDrawFlags, thickness: f32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PathStroke");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32, ImDrawFlags, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImU32, ImDrawFlags, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, col, flags, thickness) }
 }
 
@@ -3972,31 +3536,9 @@ pub unsafe fn ImDrawList_PopTextureID(self_: *mut ImDrawList) {
 
 /// `ImDrawList_PrimQuadUV`
 #[inline]
-pub unsafe fn ImDrawList_PrimQuadUV(
-    a0: *mut ImDrawList,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec2,
-    a6: ImVec2,
-    a7: ImVec2,
-    a8: ImVec2,
-    a9: ImU32,
-) {
+pub unsafe fn ImDrawList_PrimQuadUV(a0: *mut ImDrawList, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec2, a6: ImVec2, a7: ImVec2, a8: ImVec2, a9: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimQuadUV");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImU32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) }
 }
 
@@ -4004,24 +3546,15 @@ pub unsafe fn ImDrawList_PrimQuadUV(
 #[inline]
 pub unsafe fn ImDrawList_PrimRect(self_: *mut ImDrawList, a: ImVec2, b: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimRect");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, a, b, col) }
 }
 
 /// `ImDrawList_PrimRectUV`
 #[inline]
-pub unsafe fn ImDrawList_PrimRectUV(
-    self_: *mut ImDrawList,
-    a: ImVec2,
-    b: ImVec2,
-    uv_a: ImVec2,
-    uv_b: ImVec2,
-    col: ImU32,
-) {
+pub unsafe fn ImDrawList_PrimRectUV(self_: *mut ImDrawList, a: ImVec2, b: ImVec2, uv_a: ImVec2, uv_b: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimRectUV");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, a, b, uv_a, uv_b, col) }
 }
 
@@ -4029,8 +3562,7 @@ pub unsafe fn ImDrawList_PrimRectUV(
 #[inline]
 pub unsafe fn ImDrawList_PrimReserve(self_: *mut ImDrawList, idx_count: i32, vtx_count: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimReserve");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, idx_count, vtx_count) }
 }
 
@@ -4038,8 +3570,7 @@ pub unsafe fn ImDrawList_PrimReserve(self_: *mut ImDrawList, idx_count: i32, vtx
 #[inline]
 pub unsafe fn ImDrawList_PrimUnreserve(self_: *mut ImDrawList, idx_count: i32, vtx_count: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimUnreserve");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, idx_count, vtx_count) }
 }
 
@@ -4047,8 +3578,7 @@ pub unsafe fn ImDrawList_PrimUnreserve(self_: *mut ImDrawList, idx_count: i32, v
 #[inline]
 pub unsafe fn ImDrawList_PrimVtx(self_: *mut ImDrawList, pos: ImVec2, uv: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimVtx");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos, uv, col) }
 }
 
@@ -4056,8 +3586,7 @@ pub unsafe fn ImDrawList_PrimVtx(self_: *mut ImDrawList, pos: ImVec2, uv: ImVec2
 #[inline]
 pub unsafe fn ImDrawList_PrimWriteIdx(self_: *mut ImDrawList, idx: ImDrawIdx) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimWriteIdx");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImDrawIdx) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImDrawIdx) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, idx) }
 }
 
@@ -4065,22 +3594,15 @@ pub unsafe fn ImDrawList_PrimWriteIdx(self_: *mut ImDrawList, idx: ImDrawIdx) {
 #[inline]
 pub unsafe fn ImDrawList_PrimWriteVtx(self_: *mut ImDrawList, pos: ImVec2, uv: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"ImDrawList_PrimWriteVtx");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos, uv, col) }
 }
 
 /// `ImDrawList_PushClipRect`
 #[inline]
-pub unsafe fn ImDrawList_PushClipRect(
-    self_: *mut ImDrawList,
-    clip_rect_min: ImVec2,
-    clip_rect_max: ImVec2,
-    intersect_with_current_clip_rect: bool,
-) {
+pub unsafe fn ImDrawList_PushClipRect(self_: *mut ImDrawList, clip_rect_min: ImVec2, clip_rect_max: ImVec2, intersect_with_current_clip_rect: bool) {
     static PROC: Proc = Proc::new(c"ImDrawList_PushClipRect");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, clip_rect_min, clip_rect_max, intersect_with_current_clip_rect) }
 }
 
@@ -4096,8 +3618,7 @@ pub unsafe fn ImDrawList_PushClipRectFullScreen(self_: *mut ImDrawList) {
 #[inline]
 pub unsafe fn ImDrawList_PushTextureID(self_: *mut ImDrawList, texture_id: ImTextureID) {
     static PROC: Proc = Proc::new(c"ImDrawList_PushTextureID");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImTextureID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImTextureID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, texture_id) }
 }
 
@@ -4105,8 +3626,7 @@ pub unsafe fn ImDrawList_PushTextureID(self_: *mut ImDrawList, texture_id: ImTex
 #[inline]
 pub unsafe fn ImDrawList__CalcCircleAutoSegmentCount(self_: *mut ImDrawList, radius: f32) -> i32 {
     static PROC: Proc = Proc::new(c"ImDrawList__CalcCircleAutoSegmentCount");
-    let func: unsafe extern "C" fn(*mut ImDrawList, f32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, f32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, radius) }
 }
 
@@ -4144,33 +3664,17 @@ pub unsafe fn ImDrawList__OnChangedVtxOffset(self_: *mut ImDrawList) {
 
 /// `ImDrawList__PathArcToFastEx`
 #[inline]
-pub unsafe fn ImDrawList__PathArcToFastEx(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    a_min_sample: i32,
-    a_max_sample: i32,
-    a_step: i32,
-) {
+pub unsafe fn ImDrawList__PathArcToFastEx(self_: *mut ImDrawList, center: ImVec2, radius: f32, a_min_sample: i32, a_max_sample: i32, a_step: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList__PathArcToFastEx");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, i32, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, i32, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, a_min_sample, a_max_sample, a_step) }
 }
 
 /// `ImDrawList__PathArcToN`
 #[inline]
-pub unsafe fn ImDrawList__PathArcToN(
-    self_: *mut ImDrawList,
-    center: ImVec2,
-    radius: f32,
-    a_min: f32,
-    a_max: f32,
-    num_segments: i32,
-) {
+pub unsafe fn ImDrawList__PathArcToN(self_: *mut ImDrawList, center: ImVec2, radius: f32, a_min: f32, a_max: f32, num_segments: i32) {
     static PROC: Proc = Proc::new(c"ImDrawList__PathArcToN");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, f32, f32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, f32, f32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, center, radius, a_min, a_max, num_segments) }
 }
 
@@ -4210,8 +3714,7 @@ pub unsafe fn ImDrawList_destroy(self_: *mut ImDrawList) {
 #[inline]
 pub unsafe fn ImFontAtlasCustomRect_ImFontAtlasCustomRect() -> *mut ImFontAtlasCustomRect {
     static PROC: Proc = Proc::new(c"ImFontAtlasCustomRect_ImFontAtlasCustomRect");
-    let func: unsafe extern "C" fn() -> *mut ImFontAtlasCustomRect =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImFontAtlasCustomRect = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -4219,8 +3722,7 @@ pub unsafe fn ImFontAtlasCustomRect_ImFontAtlasCustomRect() -> *mut ImFontAtlasC
 #[inline]
 pub unsafe fn ImFontAtlasCustomRect_IsPacked(self_: *mut ImFontAtlasCustomRect) -> bool {
     static PROC: Proc = Proc::new(c"ImFontAtlasCustomRect_IsPacked");
-    let func: unsafe extern "C" fn(*mut ImFontAtlasCustomRect) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlasCustomRect) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4228,153 +3730,71 @@ pub unsafe fn ImFontAtlasCustomRect_IsPacked(self_: *mut ImFontAtlasCustomRect) 
 #[inline]
 pub unsafe fn ImFontAtlasCustomRect_destroy(self_: *mut ImFontAtlasCustomRect) {
     static PROC: Proc = Proc::new(c"ImFontAtlasCustomRect_destroy");
-    let func: unsafe extern "C" fn(*mut ImFontAtlasCustomRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlasCustomRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFontAtlas_AddCustomRectFontGlyph`
 #[inline]
-pub unsafe fn ImFontAtlas_AddCustomRectFontGlyph(
-    self_: *mut ImFontAtlas,
-    font: *mut ImFont,
-    id: ImWchar,
-    width: i32,
-    height: i32,
-    advance_x: f32,
-    offset: ImVec2,
-) -> i32 {
+pub unsafe fn ImFontAtlas_AddCustomRectFontGlyph(self_: *mut ImFontAtlas, font: *mut ImFont, id: ImWchar, width: i32, height: i32, advance_x: f32, offset: ImVec2) -> i32 {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddCustomRectFontGlyph");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *mut ImFont,
-        ImWchar,
-        i32,
-        i32,
-        f32,
-        ImVec2,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut ImFont, ImWchar, i32, i32, f32, ImVec2) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, font, id, width, height, advance_x, offset) }
 }
 
 /// `ImFontAtlas_AddCustomRectRegular`
 #[inline]
-pub unsafe fn ImFontAtlas_AddCustomRectRegular(
-    self_: *mut ImFontAtlas,
-    width: i32,
-    height: i32,
-) -> i32 {
+pub unsafe fn ImFontAtlas_AddCustomRectRegular(self_: *mut ImFontAtlas, width: i32, height: i32) -> i32 {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddCustomRectRegular");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32, i32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32, i32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, width, height) }
 }
 
 /// `ImFontAtlas_AddFont`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFont(
-    self_: *mut ImFontAtlas,
-    font_cfg: *const ImFontConfig,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFont(self_: *mut ImFontAtlas, font_cfg: *const ImFontConfig) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFont");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const ImFontConfig) -> *mut ImFont =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const ImFontConfig) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, font_cfg) }
 }
 
 /// `ImFontAtlas_AddFontDefault`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFontDefault(
-    self_: *mut ImFontAtlas,
-    font_cfg: *const ImFontConfig,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFontDefault(self_: *mut ImFontAtlas, font_cfg: *const ImFontConfig) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFontDefault");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const ImFontConfig) -> *mut ImFont =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const ImFontConfig) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, font_cfg) }
 }
 
 /// `ImFontAtlas_AddFontFromFileTTF`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFontFromFileTTF(
-    self_: *mut ImFontAtlas,
-    filename: *const c_char,
-    size_pixels: f32,
-    font_cfg: *const ImFontConfig,
-    glyph_ranges: *const ImWchar,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFontFromFileTTF(self_: *mut ImFontAtlas, filename: *const c_char, size_pixels: f32, font_cfg: *const ImFontConfig, glyph_ranges: *const ImWchar) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFontFromFileTTF");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *const c_char,
-        f32,
-        *const ImFontConfig,
-        *const ImWchar,
-    ) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const c_char, f32, *const ImFontConfig, *const ImWchar) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, filename, size_pixels, font_cfg, glyph_ranges) }
 }
 
 /// `ImFontAtlas_AddFontFromMemoryCompressedBase85TTF`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFontFromMemoryCompressedBase85TTF(
-    self_: *mut ImFontAtlas,
-    compressed_font_data_base85: *const c_char,
-    size_pixels: f32,
-    font_cfg: *const ImFontConfig,
-    glyph_ranges: *const ImWchar,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFontFromMemoryCompressedBase85TTF(self_: *mut ImFontAtlas, compressed_font_data_base85: *const c_char, size_pixels: f32, font_cfg: *const ImFontConfig, glyph_ranges: *const ImWchar) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFontFromMemoryCompressedBase85TTF");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *const c_char,
-        f32,
-        *const ImFontConfig,
-        *const ImWchar,
-    ) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const c_char, f32, *const ImFontConfig, *const ImWchar) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, compressed_font_data_base85, size_pixels, font_cfg, glyph_ranges) }
 }
 
 /// `ImFontAtlas_AddFontFromMemoryCompressedTTF`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFontFromMemoryCompressedTTF(
-    a0: *mut ImFontAtlas,
-    a1: *const c_void,
-    a2: i32,
-    a3: f32,
-    a4: *const ImFontConfig,
-    a5: *const ImWchar,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFontFromMemoryCompressedTTF(a0: *mut ImFontAtlas, a1: *const c_void, a2: i32, a3: f32, a4: *const ImFontConfig, a5: *const ImWchar) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFontFromMemoryCompressedTTF");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *const c_void,
-        i32,
-        f32,
-        *const ImFontConfig,
-        *const ImWchar,
-    ) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const c_void, i32, f32, *const ImFontConfig, *const ImWchar) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5) }
 }
 
 /// `ImFontAtlas_AddFontFromMemoryTTF`
 #[inline]
-pub unsafe fn ImFontAtlas_AddFontFromMemoryTTF(
-    self_: *mut ImFontAtlas,
-    font_data: *mut c_void,
-    font_data_size: i32,
-    size_pixels: f32,
-    font_cfg: *const ImFontConfig,
-    glyph_ranges: *const ImWchar,
-) -> *mut ImFont {
+pub unsafe fn ImFontAtlas_AddFontFromMemoryTTF(self_: *mut ImFontAtlas, font_data: *mut c_void, font_data_size: i32, size_pixels: f32, font_cfg: *const ImFontConfig, glyph_ranges: *const ImWchar) -> *mut ImFont {
     static PROC: Proc = Proc::new(c"ImFontAtlas_AddFontFromMemoryTTF");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *mut c_void,
-        i32,
-        f32,
-        *const ImFontConfig,
-        *const ImWchar,
-    ) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut c_void, i32, f32, *const ImFontConfig, *const ImWchar) -> *mut ImFont = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, font_data, font_data_size, size_pixels, font_cfg, glyph_ranges) }
 }
 
@@ -4382,26 +3802,15 @@ pub unsafe fn ImFontAtlas_AddFontFromMemoryTTF(
 #[inline]
 pub unsafe fn ImFontAtlas_Build(self_: *mut ImFontAtlas) -> bool {
     static PROC: Proc = Proc::new(c"ImFontAtlas_Build");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFontAtlas_CalcCustomRectUV`
 #[inline]
-pub unsafe fn ImFontAtlas_CalcCustomRectUV(
-    self_: *mut ImFontAtlas,
-    rect: *const ImFontAtlasCustomRect,
-    out_uv_min: *mut ImVec2,
-    out_uv_max: *mut ImVec2,
-) {
+pub unsafe fn ImFontAtlas_CalcCustomRectUV(self_: *mut ImFontAtlas, rect: *const ImFontAtlasCustomRect, out_uv_min: *mut ImVec2, out_uv_max: *mut ImVec2) {
     static PROC: Proc = Proc::new(c"ImFontAtlas_CalcCustomRectUV");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        *const ImFontAtlasCustomRect,
-        *mut ImVec2,
-        *mut ImVec2,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *const ImFontAtlasCustomRect, *mut ImVec2, *mut ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, rect, out_uv_min, out_uv_max) }
 }
 
@@ -4439,13 +3848,9 @@ pub unsafe fn ImFontAtlas_ClearTexData(self_: *mut ImFontAtlas) {
 
 /// `ImFontAtlas_GetCustomRectByIndex`
 #[inline]
-pub unsafe fn ImFontAtlas_GetCustomRectByIndex(
-    self_: *mut ImFontAtlas,
-    index: i32,
-) -> *mut ImFontAtlasCustomRect {
+pub unsafe fn ImFontAtlas_GetCustomRectByIndex(self_: *mut ImFontAtlas, index: i32) -> *mut ImFontAtlasCustomRect {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetCustomRectByIndex");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32) -> *mut ImFontAtlasCustomRect =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32) -> *mut ImFontAtlasCustomRect = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, index) }
 }
 
@@ -4453,19 +3858,15 @@ pub unsafe fn ImFontAtlas_GetCustomRectByIndex(
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesChineseFull(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesChineseFull");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon`
 #[inline]
-pub unsafe fn ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon(
-    self_: *mut ImFontAtlas,
-) -> *const ImWchar {
+pub unsafe fn ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4473,8 +3874,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon(
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesCyrillic(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesCyrillic");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4482,8 +3882,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesCyrillic(self_: *mut ImFontAtlas) -> *co
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesDefault(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesDefault");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4491,8 +3890,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesDefault(self_: *mut ImFontAtlas) -> *con
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesGreek(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesGreek");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4500,8 +3898,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesGreek(self_: *mut ImFontAtlas) -> *const
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesJapanese(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesJapanese");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4509,8 +3906,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesJapanese(self_: *mut ImFontAtlas) -> *co
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesKorean(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesKorean");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4518,8 +3914,7 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesKorean(self_: *mut ImFontAtlas) -> *cons
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesThai(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesThai");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4527,60 +3922,31 @@ pub unsafe fn ImFontAtlas_GetGlyphRangesThai(self_: *mut ImFontAtlas) -> *const 
 #[inline]
 pub unsafe fn ImFontAtlas_GetGlyphRangesVietnamese(self_: *mut ImFontAtlas) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetGlyphRangesVietnamese");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFontAtlas_GetMouseCursorTexData`
 #[inline]
-pub unsafe fn ImFontAtlas_GetMouseCursorTexData(
-    self_: *mut ImFontAtlas,
-    cursor: ImGuiMouseCursor,
-    out_offset: *mut ImVec2,
-    out_size: *mut ImVec2,
-    out_uv_border: *mut ImVec2,
-    out_uv_fill: *mut ImVec2,
-) -> bool {
+pub unsafe fn ImFontAtlas_GetMouseCursorTexData(self_: *mut ImFontAtlas, cursor: ImGuiMouseCursor, out_offset: *mut ImVec2, out_size: *mut ImVec2, out_uv_border: *mut ImVec2, out_uv_fill: *mut ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetMouseCursorTexData");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        ImGuiMouseCursor,
-        *mut ImVec2,
-        *mut ImVec2,
-        *mut ImVec2,
-        *mut ImVec2,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, ImGuiMouseCursor, *mut ImVec2, *mut ImVec2, *mut ImVec2, *mut ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, cursor, out_offset, out_size, out_uv_border, out_uv_fill) }
 }
 
 /// `ImFontAtlas_GetTexDataAsAlpha8`
 #[inline]
-pub unsafe fn ImFontAtlas_GetTexDataAsAlpha8(
-    self_: *mut ImFontAtlas,
-    out_pixels: *mut *mut u8,
-    out_width: *mut i32,
-    out_height: *mut i32,
-    out_bytes_per_pixel: *mut i32,
-) {
+pub unsafe fn ImFontAtlas_GetTexDataAsAlpha8(self_: *mut ImFontAtlas, out_pixels: *mut *mut u8, out_width: *mut i32, out_height: *mut i32, out_bytes_per_pixel: *mut i32) {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetTexDataAsAlpha8");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut *mut u8, *mut i32, *mut i32, *mut i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut *mut u8, *mut i32, *mut i32, *mut i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, out_pixels, out_width, out_height, out_bytes_per_pixel) }
 }
 
 /// `ImFontAtlas_GetTexDataAsRGBA32`
 #[inline]
-pub unsafe fn ImFontAtlas_GetTexDataAsRGBA32(
-    self_: *mut ImFontAtlas,
-    out_pixels: *mut *mut u8,
-    out_width: *mut i32,
-    out_height: *mut i32,
-    out_bytes_per_pixel: *mut i32,
-) {
+pub unsafe fn ImFontAtlas_GetTexDataAsRGBA32(self_: *mut ImFontAtlas, out_pixels: *mut *mut u8, out_width: *mut i32, out_height: *mut i32, out_bytes_per_pixel: *mut i32) {
     static PROC: Proc = Proc::new(c"ImFontAtlas_GetTexDataAsRGBA32");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut *mut u8, *mut i32, *mut i32, *mut i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut *mut u8, *mut i32, *mut i32, *mut i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, out_pixels, out_width, out_height, out_bytes_per_pixel) }
 }
 
@@ -4588,8 +3954,7 @@ pub unsafe fn ImFontAtlas_GetTexDataAsRGBA32(
 #[inline]
 pub unsafe fn ImFontAtlas_ImFontAtlas() -> *mut ImFontAtlas {
     static PROC: Proc = Proc::new(c"ImFontAtlas_ImFontAtlas");
-    let func: unsafe extern "C" fn() -> *mut ImFontAtlas =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImFontAtlas = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -4597,8 +3962,7 @@ pub unsafe fn ImFontAtlas_ImFontAtlas() -> *mut ImFontAtlas {
 #[inline]
 pub unsafe fn ImFontAtlas_IsBuilt(self_: *mut ImFontAtlas) -> bool {
     static PROC: Proc = Proc::new(c"ImFontAtlas_IsBuilt");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4606,8 +3970,7 @@ pub unsafe fn ImFontAtlas_IsBuilt(self_: *mut ImFontAtlas) -> bool {
 #[inline]
 pub unsafe fn ImFontAtlas_SetTexID(self_: *mut ImFontAtlas, id: ImTextureID) {
     static PROC: Proc = Proc::new(c"ImFontAtlas_SetTexID");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, ImTextureID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, ImTextureID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, id) }
 }
 
@@ -4623,8 +3986,7 @@ pub unsafe fn ImFontAtlas_destroy(self_: *mut ImFontAtlas) {
 #[inline]
 pub unsafe fn ImFontConfig_ImFontConfig() -> *mut ImFontConfig {
     static PROC: Proc = Proc::new(c"ImFontConfig_ImFontConfig");
-    let func: unsafe extern "C" fn() -> *mut ImFontConfig =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImFontConfig = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -4640,45 +4002,31 @@ pub unsafe fn ImFontConfig_destroy(self_: *mut ImFontConfig) {
 #[inline]
 pub unsafe fn ImFontGlyphRangesBuilder_AddChar(self_: *mut ImFontGlyphRangesBuilder, c: ImWchar) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_AddChar");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c) }
 }
 
 /// `ImFontGlyphRangesBuilder_AddRanges`
 #[inline]
-pub unsafe fn ImFontGlyphRangesBuilder_AddRanges(
-    self_: *mut ImFontGlyphRangesBuilder,
-    ranges: *const ImWchar,
-) {
+pub unsafe fn ImFontGlyphRangesBuilder_AddRanges(self_: *mut ImFontGlyphRangesBuilder, ranges: *const ImWchar) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_AddRanges");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *const ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *const ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, ranges) }
 }
 
 /// `ImFontGlyphRangesBuilder_AddText`
 #[inline]
-pub unsafe fn ImFontGlyphRangesBuilder_AddText(
-    self_: *mut ImFontGlyphRangesBuilder,
-    text: *const c_char,
-    text_end: *const c_char,
-) {
+pub unsafe fn ImFontGlyphRangesBuilder_AddText(self_: *mut ImFontGlyphRangesBuilder, text: *const c_char, text_end: *const c_char) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_AddText");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, text, text_end) }
 }
 
 /// `ImFontGlyphRangesBuilder_BuildRanges`
 #[inline]
-pub unsafe fn ImFontGlyphRangesBuilder_BuildRanges(
-    self_: *mut ImFontGlyphRangesBuilder,
-    out_ranges: *mut ImVector_ImWchar,
-) {
+pub unsafe fn ImFontGlyphRangesBuilder_BuildRanges(self_: *mut ImFontGlyphRangesBuilder, out_ranges: *mut ImVector_ImWchar) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_BuildRanges");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *mut ImVector_ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, *mut ImVector_ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, out_ranges) }
 }
 
@@ -4686,20 +4034,15 @@ pub unsafe fn ImFontGlyphRangesBuilder_BuildRanges(
 #[inline]
 pub unsafe fn ImFontGlyphRangesBuilder_Clear(self_: *mut ImFontGlyphRangesBuilder) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_Clear");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFontGlyphRangesBuilder_GetBit`
 #[inline]
-pub unsafe fn ImFontGlyphRangesBuilder_GetBit(
-    self_: *mut ImFontGlyphRangesBuilder,
-    n: usize,
-) -> bool {
+pub unsafe fn ImFontGlyphRangesBuilder_GetBit(self_: *mut ImFontGlyphRangesBuilder, n: usize) -> bool {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_GetBit");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, usize) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, usize) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -4707,8 +4050,7 @@ pub unsafe fn ImFontGlyphRangesBuilder_GetBit(
 #[inline]
 pub unsafe fn ImFontGlyphRangesBuilder_ImFontGlyphRangesBuilder() -> *mut ImFontGlyphRangesBuilder {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_ImFontGlyphRangesBuilder");
-    let func: unsafe extern "C" fn() -> *mut ImFontGlyphRangesBuilder =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImFontGlyphRangesBuilder = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -4716,8 +4058,7 @@ pub unsafe fn ImFontGlyphRangesBuilder_ImFontGlyphRangesBuilder() -> *mut ImFont
 #[inline]
 pub unsafe fn ImFontGlyphRangesBuilder_SetBit(self_: *mut ImFontGlyphRangesBuilder, n: usize) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_SetBit");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, usize) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder, usize) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -4725,56 +4066,23 @@ pub unsafe fn ImFontGlyphRangesBuilder_SetBit(self_: *mut ImFontGlyphRangesBuild
 #[inline]
 pub unsafe fn ImFontGlyphRangesBuilder_destroy(self_: *mut ImFontGlyphRangesBuilder) {
     static PROC: Proc = Proc::new(c"ImFontGlyphRangesBuilder_destroy");
-    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontGlyphRangesBuilder) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFont_AddGlyph`
 #[inline]
-pub unsafe fn ImFont_AddGlyph(
-    self_: *mut ImFont,
-    src_cfg: *const ImFontConfig,
-    c: ImWchar,
-    x0: f32,
-    y0: f32,
-    x1: f32,
-    y1: f32,
-    u0: f32,
-    v0: f32,
-    u1: f32,
-    v1: f32,
-    advance_x: f32,
-) {
+pub unsafe fn ImFont_AddGlyph(self_: *mut ImFont, src_cfg: *const ImFontConfig, c: ImWchar, x0: f32, y0: f32, x1: f32, y1: f32, u0: f32, v0: f32, u1: f32, v1: f32, advance_x: f32) {
     static PROC: Proc = Proc::new(c"ImFont_AddGlyph");
-    let func: unsafe extern "C" fn(
-        *mut ImFont,
-        *const ImFontConfig,
-        ImWchar,
-        f32,
-        f32,
-        f32,
-        f32,
-        f32,
-        f32,
-        f32,
-        f32,
-        f32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, *const ImFontConfig, ImWchar, f32, f32, f32, f32, f32, f32, f32, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, src_cfg, c, x0, y0, x1, y1, u0, v0, u1, v1, advance_x) }
 }
 
 /// `ImFont_AddRemapChar`
 #[inline]
-pub unsafe fn ImFont_AddRemapChar(
-    self_: *mut ImFont,
-    dst: ImWchar,
-    src: ImWchar,
-    overwrite_dst: bool,
-) {
+pub unsafe fn ImFont_AddRemapChar(self_: *mut ImFont, dst: ImWchar, src: ImWchar, overwrite_dst: bool) {
     static PROC: Proc = Proc::new(c"ImFont_AddRemapChar");
-    let func: unsafe extern "C" fn(*mut ImFont, ImWchar, ImWchar, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, ImWchar, ImWchar, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, dst, src, overwrite_dst) }
 }
 
@@ -4788,47 +4096,17 @@ pub unsafe fn ImFont_BuildLookupTable(self_: *mut ImFont) {
 
 /// `ImFont_CalcTextSizeA`
 #[inline]
-pub unsafe fn ImFont_CalcTextSizeA(
-    a0: *mut ImVec2,
-    a1: *mut ImFont,
-    a2: f32,
-    a3: f32,
-    a4: f32,
-    a5: *const c_char,
-    a6: *const c_char,
-    a7: *mut *const c_char,
-) {
+pub unsafe fn ImFont_CalcTextSizeA(a0: *mut ImVec2, a1: *mut ImFont, a2: f32, a3: f32, a4: f32, a5: *const c_char, a6: *const c_char, a7: *mut *const c_char) {
     static PROC: Proc = Proc::new(c"ImFont_CalcTextSizeA");
-    let func: unsafe extern "C" fn(
-        *mut ImVec2,
-        *mut ImFont,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        *const c_char,
-        *mut *const c_char,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImFont, f32, f32, f32, *const c_char, *const c_char, *mut *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
 /// `ImFont_CalcWordWrapPositionA`
 #[inline]
-pub unsafe fn ImFont_CalcWordWrapPositionA(
-    self_: *mut ImFont,
-    scale: f32,
-    text: *const c_char,
-    text_end: *const c_char,
-    wrap_width: f32,
-) -> *const c_char {
+pub unsafe fn ImFont_CalcWordWrapPositionA(self_: *mut ImFont, scale: f32, text: *const c_char, text_end: *const c_char, wrap_width: f32) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImFont_CalcWordWrapPositionA");
-    let func: unsafe extern "C" fn(
-        *mut ImFont,
-        f32,
-        *const c_char,
-        *const c_char,
-        f32,
-    ) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, f32, *const c_char, *const c_char, f32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, scale, text, text_end, wrap_width) }
 }
 
@@ -4844,8 +4122,7 @@ pub unsafe fn ImFont_ClearOutputData(self_: *mut ImFont) {
 #[inline]
 pub unsafe fn ImFont_FindGlyph(self_: *mut ImFont, c: ImWchar) -> *const ImFontGlyph {
     static PROC: Proc = Proc::new(c"ImFont_FindGlyph");
-    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> *const ImFontGlyph =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> *const ImFontGlyph = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c) }
 }
 
@@ -4853,8 +4130,7 @@ pub unsafe fn ImFont_FindGlyph(self_: *mut ImFont, c: ImWchar) -> *const ImFontG
 #[inline]
 pub unsafe fn ImFont_FindGlyphNoFallback(self_: *mut ImFont, c: ImWchar) -> *const ImFontGlyph {
     static PROC: Proc = Proc::new(c"ImFont_FindGlyphNoFallback");
-    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> *const ImFontGlyph =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> *const ImFontGlyph = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c) }
 }
 
@@ -4862,8 +4138,7 @@ pub unsafe fn ImFont_FindGlyphNoFallback(self_: *mut ImFont, c: ImWchar) -> *con
 #[inline]
 pub unsafe fn ImFont_GetCharAdvance(self_: *mut ImFont, c: ImWchar) -> f32 {
     static PROC: Proc = Proc::new(c"ImFont_GetCharAdvance");
-    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, ImWchar) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c) }
 }
 
@@ -4871,8 +4146,7 @@ pub unsafe fn ImFont_GetCharAdvance(self_: *mut ImFont, c: ImWchar) -> f32 {
 #[inline]
 pub unsafe fn ImFont_GetDebugName(self_: *mut ImFont) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImFont_GetDebugName");
-    let func: unsafe extern "C" fn(*mut ImFont) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4896,8 +4170,7 @@ pub unsafe fn ImFont_ImFont() -> *mut ImFont {
 #[inline]
 pub unsafe fn ImFont_IsGlyphRangeUnused(self_: *mut ImFont, c_begin: u32, c_last: u32) -> bool {
     static PROC: Proc = Proc::new(c"ImFont_IsGlyphRangeUnused");
-    let func: unsafe extern "C" fn(*mut ImFont, u32, u32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, u32, u32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c_begin, c_last) }
 }
 
@@ -4905,54 +4178,23 @@ pub unsafe fn ImFont_IsGlyphRangeUnused(self_: *mut ImFont, c_begin: u32, c_last
 #[inline]
 pub unsafe fn ImFont_IsLoaded(self_: *mut ImFont) -> bool {
     static PROC: Proc = Proc::new(c"ImFont_IsLoaded");
-    let func: unsafe extern "C" fn(*mut ImFont) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImFont_RenderChar`
 #[inline]
-pub unsafe fn ImFont_RenderChar(
-    self_: *mut ImFont,
-    draw_list: *mut ImDrawList,
-    size: f32,
-    pos: ImVec2,
-    col: ImU32,
-    c: ImWchar,
-) {
+pub unsafe fn ImFont_RenderChar(self_: *mut ImFont, draw_list: *mut ImDrawList, size: f32, pos: ImVec2, col: ImU32, c: ImWchar) {
     static PROC: Proc = Proc::new(c"ImFont_RenderChar");
-    let func: unsafe extern "C" fn(*mut ImFont, *mut ImDrawList, f32, ImVec2, ImU32, ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, *mut ImDrawList, f32, ImVec2, ImU32, ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, draw_list, size, pos, col, c) }
 }
 
 /// `ImFont_RenderText`
 #[inline]
-pub unsafe fn ImFont_RenderText(
-    a0: *mut ImFont,
-    a1: *mut ImDrawList,
-    a2: f32,
-    a3: ImVec2,
-    a4: ImU32,
-    a5: ImVec4,
-    a6: *const c_char,
-    a7: *const c_char,
-    a8: f32,
-    a9: bool,
-) {
+pub unsafe fn ImFont_RenderText(a0: *mut ImFont, a1: *mut ImDrawList, a2: f32, a3: ImVec2, a4: ImU32, a5: ImVec4, a6: *const c_char, a7: *const c_char, a8: f32, a9: bool) {
     static PROC: Proc = Proc::new(c"ImFont_RenderText");
-    let func: unsafe extern "C" fn(
-        *mut ImFont,
-        *mut ImDrawList,
-        f32,
-        ImVec2,
-        ImU32,
-        ImVec4,
-        *const c_char,
-        *const c_char,
-        f32,
-        bool,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, *mut ImDrawList, f32, ImVec2, ImU32, ImVec4, *const c_char, *const c_char, f32, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) }
 }
 
@@ -4960,8 +4202,7 @@ pub unsafe fn ImFont_RenderText(
 #[inline]
 pub unsafe fn ImFont_SetGlyphVisible(self_: *mut ImFont, c: ImWchar, visible: bool) {
     static PROC: Proc = Proc::new(c"ImFont_SetGlyphVisible");
-    let func: unsafe extern "C" fn(*mut ImFont, ImWchar, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, ImWchar, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c, visible) }
 }
 
@@ -4977,8 +4218,7 @@ pub unsafe fn ImFont_destroy(self_: *mut ImFont) {
 #[inline]
 pub unsafe fn ImGuiComboPreviewData_ImGuiComboPreviewData() -> *mut ImGuiComboPreviewData {
     static PROC: Proc = Proc::new(c"ImGuiComboPreviewData_ImGuiComboPreviewData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiComboPreviewData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiComboPreviewData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -4986,8 +4226,7 @@ pub unsafe fn ImGuiComboPreviewData_ImGuiComboPreviewData() -> *mut ImGuiComboPr
 #[inline]
 pub unsafe fn ImGuiComboPreviewData_destroy(self_: *mut ImGuiComboPreviewData) {
     static PROC: Proc = Proc::new(c"ImGuiComboPreviewData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiComboPreviewData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiComboPreviewData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -4995,8 +4234,7 @@ pub unsafe fn ImGuiComboPreviewData_destroy(self_: *mut ImGuiComboPreviewData) {
 #[inline]
 pub unsafe fn ImGuiContextHook_ImGuiContextHook() -> *mut ImGuiContextHook {
     static PROC: Proc = Proc::new(c"ImGuiContextHook_ImGuiContextHook");
-    let func: unsafe extern "C" fn() -> *mut ImGuiContextHook =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiContextHook = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5004,8 +4242,7 @@ pub unsafe fn ImGuiContextHook_ImGuiContextHook() -> *mut ImGuiContextHook {
 #[inline]
 pub unsafe fn ImGuiContextHook_destroy(self_: *mut ImGuiContextHook) {
     static PROC: Proc = Proc::new(c"ImGuiContextHook_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiContextHook) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContextHook) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5013,8 +4250,7 @@ pub unsafe fn ImGuiContextHook_destroy(self_: *mut ImGuiContextHook) {
 #[inline]
 pub unsafe fn ImGuiContext_ImGuiContext(shared_font_atlas: *mut ImFontAtlas) -> *mut ImGuiContext {
     static PROC: Proc = Proc::new(c"ImGuiContext_ImGuiContext");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *mut ImGuiContext =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *mut ImGuiContext = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(shared_font_atlas) }
 }
 
@@ -5028,13 +4264,9 @@ pub unsafe fn ImGuiContext_destroy(self_: *mut ImGuiContext) {
 
 /// `ImGuiDataVarInfo_GetVarPtr`
 #[inline]
-pub unsafe fn ImGuiDataVarInfo_GetVarPtr(
-    self_: *mut ImGuiDataVarInfo,
-    parent: *mut c_void,
-) -> *mut c_void {
+pub unsafe fn ImGuiDataVarInfo_GetVarPtr(self_: *mut ImGuiDataVarInfo, parent: *mut c_void) -> *mut c_void {
     static PROC: Proc = Proc::new(c"ImGuiDataVarInfo_GetVarPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiDataVarInfo, *mut c_void) -> *mut c_void =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDataVarInfo, *mut c_void) -> *mut c_void = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, parent) }
 }
 
@@ -5042,8 +4274,7 @@ pub unsafe fn ImGuiDataVarInfo_GetVarPtr(
 #[inline]
 pub unsafe fn ImGuiDebugAllocInfo_ImGuiDebugAllocInfo() -> *mut ImGuiDebugAllocInfo {
     static PROC: Proc = Proc::new(c"ImGuiDebugAllocInfo_ImGuiDebugAllocInfo");
-    let func: unsafe extern "C" fn() -> *mut ImGuiDebugAllocInfo =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiDebugAllocInfo = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5051,8 +4282,7 @@ pub unsafe fn ImGuiDebugAllocInfo_ImGuiDebugAllocInfo() -> *mut ImGuiDebugAllocI
 #[inline]
 pub unsafe fn ImGuiDebugAllocInfo_destroy(self_: *mut ImGuiDebugAllocInfo) {
     static PROC: Proc = Proc::new(c"ImGuiDebugAllocInfo_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiDebugAllocInfo) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDebugAllocInfo) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5060,8 +4290,7 @@ pub unsafe fn ImGuiDebugAllocInfo_destroy(self_: *mut ImGuiDebugAllocInfo) {
 #[inline]
 pub unsafe fn ImGuiDockContext_ImGuiDockContext() -> *mut ImGuiDockContext {
     static PROC: Proc = Proc::new(c"ImGuiDockContext_ImGuiDockContext");
-    let func: unsafe extern "C" fn() -> *mut ImGuiDockContext =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiDockContext = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5069,8 +4298,7 @@ pub unsafe fn ImGuiDockContext_ImGuiDockContext() -> *mut ImGuiDockContext {
 #[inline]
 pub unsafe fn ImGuiDockContext_destroy(self_: *mut ImGuiDockContext) {
     static PROC: Proc = Proc::new(c"ImGuiDockContext_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiDockContext) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockContext) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5078,8 +4306,7 @@ pub unsafe fn ImGuiDockContext_destroy(self_: *mut ImGuiDockContext) {
 #[inline]
 pub unsafe fn ImGuiDockNode_ImGuiDockNode(id: ImGuiID) -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_ImGuiDockNode");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -5087,8 +4314,7 @@ pub unsafe fn ImGuiDockNode_ImGuiDockNode(id: ImGuiID) -> *mut ImGuiDockNode {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsCentralNode(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsCentralNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5096,8 +4322,7 @@ pub unsafe fn ImGuiDockNode_IsCentralNode(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsDockSpace(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsDockSpace");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5105,8 +4330,7 @@ pub unsafe fn ImGuiDockNode_IsDockSpace(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsEmpty(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsEmpty");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5114,8 +4338,7 @@ pub unsafe fn ImGuiDockNode_IsEmpty(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsFloatingNode(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsFloatingNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5123,8 +4346,7 @@ pub unsafe fn ImGuiDockNode_IsFloatingNode(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsHiddenTabBar(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsHiddenTabBar");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5132,8 +4354,7 @@ pub unsafe fn ImGuiDockNode_IsHiddenTabBar(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsLeafNode(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsLeafNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5141,8 +4362,7 @@ pub unsafe fn ImGuiDockNode_IsLeafNode(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsNoTabBar(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsNoTabBar");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5150,8 +4370,7 @@ pub unsafe fn ImGuiDockNode_IsNoTabBar(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsRootNode(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsRootNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5159,8 +4378,7 @@ pub unsafe fn ImGuiDockNode_IsRootNode(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_IsSplitNode(self_: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_IsSplitNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5168,8 +4386,7 @@ pub unsafe fn ImGuiDockNode_IsSplitNode(self_: *mut ImGuiDockNode) -> bool {
 #[inline]
 pub unsafe fn ImGuiDockNode_Rect(a0: *mut ImRect, a1: *mut ImGuiDockNode) {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_Rect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiDockNode) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiDockNode) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -5177,8 +4394,7 @@ pub unsafe fn ImGuiDockNode_Rect(a0: *mut ImRect, a1: *mut ImGuiDockNode) {
 #[inline]
 pub unsafe fn ImGuiDockNode_SetLocalFlags(self_: *mut ImGuiDockNode, flags: ImGuiDockNodeFlags) {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_SetLocalFlags");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode, ImGuiDockNodeFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode, ImGuiDockNodeFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, flags) }
 }
 
@@ -5186,8 +4402,7 @@ pub unsafe fn ImGuiDockNode_SetLocalFlags(self_: *mut ImGuiDockNode, flags: ImGu
 #[inline]
 pub unsafe fn ImGuiDockNode_UpdateMergedFlags(self_: *mut ImGuiDockNode) {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_UpdateMergedFlags");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5195,8 +4410,7 @@ pub unsafe fn ImGuiDockNode_UpdateMergedFlags(self_: *mut ImGuiDockNode) {
 #[inline]
 pub unsafe fn ImGuiDockNode_destroy(self_: *mut ImGuiDockNode) {
     static PROC: Proc = Proc::new(c"ImGuiDockNode_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5204,8 +4418,7 @@ pub unsafe fn ImGuiDockNode_destroy(self_: *mut ImGuiDockNode) {
 #[inline]
 pub unsafe fn ImGuiIDStackTool_ImGuiIDStackTool() -> *mut ImGuiIDStackTool {
     static PROC: Proc = Proc::new(c"ImGuiIDStackTool_ImGuiIDStackTool");
-    let func: unsafe extern "C" fn() -> *mut ImGuiIDStackTool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiIDStackTool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5213,8 +4426,7 @@ pub unsafe fn ImGuiIDStackTool_ImGuiIDStackTool() -> *mut ImGuiIDStackTool {
 #[inline]
 pub unsafe fn ImGuiIDStackTool_destroy(self_: *mut ImGuiIDStackTool) {
     static PROC: Proc = Proc::new(c"ImGuiIDStackTool_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiIDStackTool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIDStackTool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5222,8 +4434,7 @@ pub unsafe fn ImGuiIDStackTool_destroy(self_: *mut ImGuiIDStackTool) {
 #[inline]
 pub unsafe fn ImGuiIO_AddFocusEvent(self_: *mut ImGuiIO, focused: bool) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddFocusEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, focused) }
 }
 
@@ -5239,8 +4450,7 @@ pub unsafe fn ImGuiIO_AddInputCharacter(self_: *mut ImGuiIO, c: u32) {
 #[inline]
 pub unsafe fn ImGuiIO_AddInputCharacterUTF16(self_: *mut ImGuiIO, c: ImWchar16) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddInputCharacterUTF16");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImWchar16) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImWchar16) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, c) }
 }
 
@@ -5248,8 +4458,7 @@ pub unsafe fn ImGuiIO_AddInputCharacterUTF16(self_: *mut ImGuiIO, c: ImWchar16) 
 #[inline]
 pub unsafe fn ImGuiIO_AddInputCharactersUTF8(self_: *mut ImGuiIO, str: *const c_char) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddInputCharactersUTF8");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, str) }
 }
 
@@ -5257,8 +4466,7 @@ pub unsafe fn ImGuiIO_AddInputCharactersUTF8(self_: *mut ImGuiIO, str: *const c_
 #[inline]
 pub unsafe fn ImGuiIO_AddKeyAnalogEvent(self_: *mut ImGuiIO, key: ImGuiKey, down: bool, v: f32) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddKeyAnalogEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, bool, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, bool, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, down, v) }
 }
 
@@ -5266,8 +4474,7 @@ pub unsafe fn ImGuiIO_AddKeyAnalogEvent(self_: *mut ImGuiIO, key: ImGuiKey, down
 #[inline]
 pub unsafe fn ImGuiIO_AddKeyEvent(self_: *mut ImGuiIO, key: ImGuiKey, down: bool) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddKeyEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, down) }
 }
 
@@ -5275,8 +4482,7 @@ pub unsafe fn ImGuiIO_AddKeyEvent(self_: *mut ImGuiIO, key: ImGuiKey, down: bool
 #[inline]
 pub unsafe fn ImGuiIO_AddMouseButtonEvent(self_: *mut ImGuiIO, button: i32, down: bool) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddMouseButtonEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, i32, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, i32, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, button, down) }
 }
 
@@ -5284,8 +4490,7 @@ pub unsafe fn ImGuiIO_AddMouseButtonEvent(self_: *mut ImGuiIO, button: i32, down
 #[inline]
 pub unsafe fn ImGuiIO_AddMousePosEvent(self_: *mut ImGuiIO, x: f32, y: f32) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddMousePosEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, x, y) }
 }
 
@@ -5293,8 +4498,7 @@ pub unsafe fn ImGuiIO_AddMousePosEvent(self_: *mut ImGuiIO, x: f32, y: f32) {
 #[inline]
 pub unsafe fn ImGuiIO_AddMouseSourceEvent(self_: *mut ImGuiIO, source: ImGuiMouseSource) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddMouseSourceEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiMouseSource) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiMouseSource) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, source) }
 }
 
@@ -5302,8 +4506,7 @@ pub unsafe fn ImGuiIO_AddMouseSourceEvent(self_: *mut ImGuiIO, source: ImGuiMous
 #[inline]
 pub unsafe fn ImGuiIO_AddMouseViewportEvent(self_: *mut ImGuiIO, id: ImGuiID) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddMouseViewportEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, id) }
 }
 
@@ -5311,8 +4514,7 @@ pub unsafe fn ImGuiIO_AddMouseViewportEvent(self_: *mut ImGuiIO, id: ImGuiID) {
 #[inline]
 pub unsafe fn ImGuiIO_AddMouseWheelEvent(self_: *mut ImGuiIO, wheel_x: f32, wheel_y: f32) {
     static PROC: Proc = Proc::new(c"ImGuiIO_AddMouseWheelEvent");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, wheel_x, wheel_y) }
 }
 
@@ -5344,23 +4546,15 @@ pub unsafe fn ImGuiIO_ImGuiIO() -> *mut ImGuiIO {
 #[inline]
 pub unsafe fn ImGuiIO_SetAppAcceptingEvents(self_: *mut ImGuiIO, accepting_events: bool) {
     static PROC: Proc = Proc::new(c"ImGuiIO_SetAppAcceptingEvents");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, accepting_events) }
 }
 
 /// `ImGuiIO_SetKeyEventNativeData`
 #[inline]
-pub unsafe fn ImGuiIO_SetKeyEventNativeData(
-    self_: *mut ImGuiIO,
-    key: ImGuiKey,
-    native_keycode: i32,
-    native_scancode: i32,
-    native_legacy_index: i32,
-) {
+pub unsafe fn ImGuiIO_SetKeyEventNativeData(self_: *mut ImGuiIO, key: ImGuiKey, native_keycode: i32, native_scancode: i32, native_legacy_index: i32) {
     static PROC: Proc = Proc::new(c"ImGuiIO_SetKeyEventNativeData");
-    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, i32, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiIO, ImGuiKey, i32, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, native_keycode, native_scancode, native_legacy_index) }
 }
 
@@ -5376,8 +4570,7 @@ pub unsafe fn ImGuiIO_destroy(self_: *mut ImGuiIO) {
 #[inline]
 pub unsafe fn ImGuiInputEvent_ImGuiInputEvent() -> *mut ImGuiInputEvent {
     static PROC: Proc = Proc::new(c"ImGuiInputEvent_ImGuiInputEvent");
-    let func: unsafe extern "C" fn() -> *mut ImGuiInputEvent =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiInputEvent = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5385,8 +4578,7 @@ pub unsafe fn ImGuiInputEvent_ImGuiInputEvent() -> *mut ImGuiInputEvent {
 #[inline]
 pub unsafe fn ImGuiInputEvent_destroy(self_: *mut ImGuiInputEvent) {
     static PROC: Proc = Proc::new(c"ImGuiInputEvent_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiInputEvent) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputEvent) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5394,60 +4586,39 @@ pub unsafe fn ImGuiInputEvent_destroy(self_: *mut ImGuiInputEvent) {
 #[inline]
 pub unsafe fn ImGuiInputTextCallbackData_ClearSelection(self_: *mut ImGuiInputTextCallbackData) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_ClearSelection");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiInputTextCallbackData_DeleteChars`
 #[inline]
-pub unsafe fn ImGuiInputTextCallbackData_DeleteChars(
-    self_: *mut ImGuiInputTextCallbackData,
-    pos: i32,
-    bytes_count: i32,
-) {
+pub unsafe fn ImGuiInputTextCallbackData_DeleteChars(self_: *mut ImGuiInputTextCallbackData, pos: i32, bytes_count: i32) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_DeleteChars");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos, bytes_count) }
 }
 
 /// `ImGuiInputTextCallbackData_HasSelection`
 #[inline]
-pub unsafe fn ImGuiInputTextCallbackData_HasSelection(
-    self_: *mut ImGuiInputTextCallbackData,
-) -> bool {
+pub unsafe fn ImGuiInputTextCallbackData_HasSelection(self_: *mut ImGuiInputTextCallbackData) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_HasSelection");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiInputTextCallbackData_ImGuiInputTextCallbackData`
 #[inline]
-pub unsafe fn ImGuiInputTextCallbackData_ImGuiInputTextCallbackData()
--> *mut ImGuiInputTextCallbackData {
+pub unsafe fn ImGuiInputTextCallbackData_ImGuiInputTextCallbackData() -> *mut ImGuiInputTextCallbackData {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_ImGuiInputTextCallbackData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextCallbackData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextCallbackData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiInputTextCallbackData_InsertChars`
 #[inline]
-pub unsafe fn ImGuiInputTextCallbackData_InsertChars(
-    self_: *mut ImGuiInputTextCallbackData,
-    pos: i32,
-    text: *const c_char,
-    text_end: *const c_char,
-) {
+pub unsafe fn ImGuiInputTextCallbackData_InsertChars(self_: *mut ImGuiInputTextCallbackData, pos: i32, text: *const c_char, text_end: *const c_char) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_InsertChars");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiInputTextCallbackData,
-        i32,
-        *const c_char,
-        *const c_char,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData, i32, *const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, pos, text, text_end) }
 }
 
@@ -5455,8 +4626,7 @@ pub unsafe fn ImGuiInputTextCallbackData_InsertChars(
 #[inline]
 pub unsafe fn ImGuiInputTextCallbackData_SelectAll(self_: *mut ImGuiInputTextCallbackData) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_SelectAll");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5464,29 +4634,23 @@ pub unsafe fn ImGuiInputTextCallbackData_SelectAll(self_: *mut ImGuiInputTextCal
 #[inline]
 pub unsafe fn ImGuiInputTextCallbackData_destroy(self_: *mut ImGuiInputTextCallbackData) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextCallbackData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextCallbackData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiInputTextDeactivatedState_ClearFreeMemory`
 #[inline]
-pub unsafe fn ImGuiInputTextDeactivatedState_ClearFreeMemory(
-    self_: *mut ImGuiInputTextDeactivatedState,
-) {
+pub unsafe fn ImGuiInputTextDeactivatedState_ClearFreeMemory(self_: *mut ImGuiInputTextDeactivatedState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextDeactivatedState_ClearFreeMemory");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextDeactivatedState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextDeactivatedState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState`
 #[inline]
-pub unsafe fn ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState()
--> *mut ImGuiInputTextDeactivatedState {
+pub unsafe fn ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState() -> *mut ImGuiInputTextDeactivatedState {
     static PROC: Proc = Proc::new(c"ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState");
-    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextDeactivatedState =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextDeactivatedState = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5494,8 +4658,7 @@ pub unsafe fn ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState()
 #[inline]
 pub unsafe fn ImGuiInputTextDeactivatedState_destroy(self_: *mut ImGuiInputTextDeactivatedState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextDeactivatedState_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextDeactivatedState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextDeactivatedState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5503,8 +4666,7 @@ pub unsafe fn ImGuiInputTextDeactivatedState_destroy(self_: *mut ImGuiInputTextD
 #[inline]
 pub unsafe fn ImGuiInputTextState_ClearFreeMemory(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ClearFreeMemory");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5512,8 +4674,7 @@ pub unsafe fn ImGuiInputTextState_ClearFreeMemory(self_: *mut ImGuiInputTextStat
 #[inline]
 pub unsafe fn ImGuiInputTextState_ClearSelection(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ClearSelection");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5521,8 +4682,7 @@ pub unsafe fn ImGuiInputTextState_ClearSelection(self_: *mut ImGuiInputTextState
 #[inline]
 pub unsafe fn ImGuiInputTextState_ClearText(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ClearText");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5530,8 +4690,7 @@ pub unsafe fn ImGuiInputTextState_ClearText(self_: *mut ImGuiInputTextState) {
 #[inline]
 pub unsafe fn ImGuiInputTextState_CursorAnimReset(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_CursorAnimReset");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5539,8 +4698,7 @@ pub unsafe fn ImGuiInputTextState_CursorAnimReset(self_: *mut ImGuiInputTextStat
 #[inline]
 pub unsafe fn ImGuiInputTextState_CursorClamp(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_CursorClamp");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5548,8 +4706,7 @@ pub unsafe fn ImGuiInputTextState_CursorClamp(self_: *mut ImGuiInputTextState) {
 #[inline]
 pub unsafe fn ImGuiInputTextState_GetCursorPos(self_: *mut ImGuiInputTextState) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_GetCursorPos");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5557,8 +4714,7 @@ pub unsafe fn ImGuiInputTextState_GetCursorPos(self_: *mut ImGuiInputTextState) 
 #[inline]
 pub unsafe fn ImGuiInputTextState_GetRedoAvailCount(self_: *mut ImGuiInputTextState) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_GetRedoAvailCount");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5566,8 +4722,7 @@ pub unsafe fn ImGuiInputTextState_GetRedoAvailCount(self_: *mut ImGuiInputTextSt
 #[inline]
 pub unsafe fn ImGuiInputTextState_GetSelectionEnd(self_: *mut ImGuiInputTextState) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_GetSelectionEnd");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5575,8 +4730,7 @@ pub unsafe fn ImGuiInputTextState_GetSelectionEnd(self_: *mut ImGuiInputTextStat
 #[inline]
 pub unsafe fn ImGuiInputTextState_GetSelectionStart(self_: *mut ImGuiInputTextState) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_GetSelectionStart");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5584,8 +4738,7 @@ pub unsafe fn ImGuiInputTextState_GetSelectionStart(self_: *mut ImGuiInputTextSt
 #[inline]
 pub unsafe fn ImGuiInputTextState_GetUndoAvailCount(self_: *mut ImGuiInputTextState) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_GetUndoAvailCount");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5593,8 +4746,7 @@ pub unsafe fn ImGuiInputTextState_GetUndoAvailCount(self_: *mut ImGuiInputTextSt
 #[inline]
 pub unsafe fn ImGuiInputTextState_HasSelection(self_: *mut ImGuiInputTextState) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_HasSelection");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5602,8 +4754,7 @@ pub unsafe fn ImGuiInputTextState_HasSelection(self_: *mut ImGuiInputTextState) 
 #[inline]
 pub unsafe fn ImGuiInputTextState_ImGuiInputTextState() -> *mut ImGuiInputTextState {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ImGuiInputTextState");
-    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextState =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiInputTextState = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5611,8 +4762,7 @@ pub unsafe fn ImGuiInputTextState_ImGuiInputTextState() -> *mut ImGuiInputTextSt
 #[inline]
 pub unsafe fn ImGuiInputTextState_OnKeyPressed(self_: *mut ImGuiInputTextState, key: i32) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_OnKeyPressed");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key) }
 }
 
@@ -5620,8 +4770,7 @@ pub unsafe fn ImGuiInputTextState_OnKeyPressed(self_: *mut ImGuiInputTextState, 
 #[inline]
 pub unsafe fn ImGuiInputTextState_ReloadUserBufAndKeepSelection(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ReloadUserBufAndKeepSelection");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5629,8 +4778,7 @@ pub unsafe fn ImGuiInputTextState_ReloadUserBufAndKeepSelection(self_: *mut ImGu
 #[inline]
 pub unsafe fn ImGuiInputTextState_ReloadUserBufAndMoveToEnd(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ReloadUserBufAndMoveToEnd");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5638,8 +4786,7 @@ pub unsafe fn ImGuiInputTextState_ReloadUserBufAndMoveToEnd(self_: *mut ImGuiInp
 #[inline]
 pub unsafe fn ImGuiInputTextState_ReloadUserBufAndSelectAll(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_ReloadUserBufAndSelectAll");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5647,8 +4794,7 @@ pub unsafe fn ImGuiInputTextState_ReloadUserBufAndSelectAll(self_: *mut ImGuiInp
 #[inline]
 pub unsafe fn ImGuiInputTextState_SelectAll(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_SelectAll");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5656,8 +4802,7 @@ pub unsafe fn ImGuiInputTextState_SelectAll(self_: *mut ImGuiInputTextState) {
 #[inline]
 pub unsafe fn ImGuiInputTextState_destroy(self_: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"ImGuiInputTextState_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5665,8 +4810,7 @@ pub unsafe fn ImGuiInputTextState_destroy(self_: *mut ImGuiInputTextState) {
 #[inline]
 pub unsafe fn ImGuiKeyOwnerData_ImGuiKeyOwnerData() -> *mut ImGuiKeyOwnerData {
     static PROC: Proc = Proc::new(c"ImGuiKeyOwnerData_ImGuiKeyOwnerData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiKeyOwnerData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiKeyOwnerData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5674,8 +4818,7 @@ pub unsafe fn ImGuiKeyOwnerData_ImGuiKeyOwnerData() -> *mut ImGuiKeyOwnerData {
 #[inline]
 pub unsafe fn ImGuiKeyOwnerData_destroy(self_: *mut ImGuiKeyOwnerData) {
     static PROC: Proc = Proc::new(c"ImGuiKeyOwnerData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiKeyOwnerData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiKeyOwnerData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5683,8 +4826,7 @@ pub unsafe fn ImGuiKeyOwnerData_destroy(self_: *mut ImGuiKeyOwnerData) {
 #[inline]
 pub unsafe fn ImGuiKeyRoutingData_ImGuiKeyRoutingData() -> *mut ImGuiKeyRoutingData {
     static PROC: Proc = Proc::new(c"ImGuiKeyRoutingData_ImGuiKeyRoutingData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiKeyRoutingData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiKeyRoutingData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5692,8 +4834,7 @@ pub unsafe fn ImGuiKeyRoutingData_ImGuiKeyRoutingData() -> *mut ImGuiKeyRoutingD
 #[inline]
 pub unsafe fn ImGuiKeyRoutingData_destroy(self_: *mut ImGuiKeyRoutingData) {
     static PROC: Proc = Proc::new(c"ImGuiKeyRoutingData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5701,8 +4842,7 @@ pub unsafe fn ImGuiKeyRoutingData_destroy(self_: *mut ImGuiKeyRoutingData) {
 #[inline]
 pub unsafe fn ImGuiKeyRoutingTable_Clear(self_: *mut ImGuiKeyRoutingTable) {
     static PROC: Proc = Proc::new(c"ImGuiKeyRoutingTable_Clear");
-    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingTable) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingTable) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5710,8 +4850,7 @@ pub unsafe fn ImGuiKeyRoutingTable_Clear(self_: *mut ImGuiKeyRoutingTable) {
 #[inline]
 pub unsafe fn ImGuiKeyRoutingTable_ImGuiKeyRoutingTable() -> *mut ImGuiKeyRoutingTable {
     static PROC: Proc = Proc::new(c"ImGuiKeyRoutingTable_ImGuiKeyRoutingTable");
-    let func: unsafe extern "C" fn() -> *mut ImGuiKeyRoutingTable =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiKeyRoutingTable = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5719,8 +4858,7 @@ pub unsafe fn ImGuiKeyRoutingTable_ImGuiKeyRoutingTable() -> *mut ImGuiKeyRoutin
 #[inline]
 pub unsafe fn ImGuiKeyRoutingTable_destroy(self_: *mut ImGuiKeyRoutingTable) {
     static PROC: Proc = Proc::new(c"ImGuiKeyRoutingTable_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingTable) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiKeyRoutingTable) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5728,8 +4866,7 @@ pub unsafe fn ImGuiKeyRoutingTable_destroy(self_: *mut ImGuiKeyRoutingTable) {
 #[inline]
 pub unsafe fn ImGuiLastItemData_ImGuiLastItemData() -> *mut ImGuiLastItemData {
     static PROC: Proc = Proc::new(c"ImGuiLastItemData_ImGuiLastItemData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiLastItemData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiLastItemData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5737,8 +4874,7 @@ pub unsafe fn ImGuiLastItemData_ImGuiLastItemData() -> *mut ImGuiLastItemData {
 #[inline]
 pub unsafe fn ImGuiLastItemData_destroy(self_: *mut ImGuiLastItemData) {
     static PROC: Proc = Proc::new(c"ImGuiLastItemData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiLastItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiLastItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5746,20 +4882,15 @@ pub unsafe fn ImGuiLastItemData_destroy(self_: *mut ImGuiLastItemData) {
 #[inline]
 pub unsafe fn ImGuiListClipperData_ImGuiListClipperData() -> *mut ImGuiListClipperData {
     static PROC: Proc = Proc::new(c"ImGuiListClipperData_ImGuiListClipperData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiListClipperData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiListClipperData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiListClipperData_Reset`
 #[inline]
-pub unsafe fn ImGuiListClipperData_Reset(
-    self_: *mut ImGuiListClipperData,
-    clipper: *mut ImGuiListClipper,
-) {
+pub unsafe fn ImGuiListClipperData_Reset(self_: *mut ImGuiListClipperData, clipper: *mut ImGuiListClipper) {
     static PROC: Proc = Proc::new(c"ImGuiListClipperData_Reset");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipperData, *mut ImGuiListClipper) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipperData, *mut ImGuiListClipper) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, clipper) }
 }
 
@@ -5767,8 +4898,7 @@ pub unsafe fn ImGuiListClipperData_Reset(
 #[inline]
 pub unsafe fn ImGuiListClipperData_destroy(self_: *mut ImGuiListClipperData) {
     static PROC: Proc = Proc::new(c"ImGuiListClipperData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipperData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipperData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5776,35 +4906,23 @@ pub unsafe fn ImGuiListClipperData_destroy(self_: *mut ImGuiListClipperData) {
 #[inline]
 pub unsafe fn ImGuiListClipperRange_FromIndices(min: i32, max: i32) -> ImGuiListClipperRange {
     static PROC: Proc = Proc::new(c"ImGuiListClipperRange_FromIndices");
-    let func: unsafe extern "C" fn(i32, i32) -> ImGuiListClipperRange =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, i32) -> ImGuiListClipperRange = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(min, max) }
 }
 
 /// `ImGuiListClipperRange_FromPositions`
 #[inline]
-pub unsafe fn ImGuiListClipperRange_FromPositions(
-    y1: f32,
-    y2: f32,
-    off_min: i32,
-    off_max: i32,
-) -> ImGuiListClipperRange {
+pub unsafe fn ImGuiListClipperRange_FromPositions(y1: f32, y2: f32, off_min: i32, off_max: i32) -> ImGuiListClipperRange {
     static PROC: Proc = Proc::new(c"ImGuiListClipperRange_FromPositions");
-    let func: unsafe extern "C" fn(f32, f32, i32, i32) -> ImGuiListClipperRange =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, i32, i32) -> ImGuiListClipperRange = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(y1, y2, off_min, off_max) }
 }
 
 /// `ImGuiListClipper_Begin`
 #[inline]
-pub unsafe fn ImGuiListClipper_Begin(
-    self_: *mut ImGuiListClipper,
-    items_count: i32,
-    items_height: f32,
-) {
+pub unsafe fn ImGuiListClipper_Begin(self_: *mut ImGuiListClipper, items_count: i32, items_height: f32) {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_Begin");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, items_count, items_height) }
 }
 
@@ -5812,8 +4930,7 @@ pub unsafe fn ImGuiListClipper_Begin(
 #[inline]
 pub unsafe fn ImGuiListClipper_End(self_: *mut ImGuiListClipper) {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_End");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5821,8 +4938,7 @@ pub unsafe fn ImGuiListClipper_End(self_: *mut ImGuiListClipper) {
 #[inline]
 pub unsafe fn ImGuiListClipper_ImGuiListClipper() -> *mut ImGuiListClipper {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_ImGuiListClipper");
-    let func: unsafe extern "C" fn() -> *mut ImGuiListClipper =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiListClipper = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5830,21 +4946,15 @@ pub unsafe fn ImGuiListClipper_ImGuiListClipper() -> *mut ImGuiListClipper {
 #[inline]
 pub unsafe fn ImGuiListClipper_IncludeItemByIndex(self_: *mut ImGuiListClipper, item_index: i32) {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_IncludeItemByIndex");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, item_index) }
 }
 
 /// `ImGuiListClipper_IncludeItemsByIndex`
 #[inline]
-pub unsafe fn ImGuiListClipper_IncludeItemsByIndex(
-    self_: *mut ImGuiListClipper,
-    item_begin: i32,
-    item_end: i32,
-) {
+pub unsafe fn ImGuiListClipper_IncludeItemsByIndex(self_: *mut ImGuiListClipper, item_begin: i32, item_end: i32) {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_IncludeItemsByIndex");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, item_begin, item_end) }
 }
 
@@ -5852,8 +4962,7 @@ pub unsafe fn ImGuiListClipper_IncludeItemsByIndex(
 #[inline]
 pub unsafe fn ImGuiListClipper_Step(self_: *mut ImGuiListClipper) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_Step");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5861,35 +4970,23 @@ pub unsafe fn ImGuiListClipper_Step(self_: *mut ImGuiListClipper) -> bool {
 #[inline]
 pub unsafe fn ImGuiListClipper_destroy(self_: *mut ImGuiListClipper) {
     static PROC: Proc = Proc::new(c"ImGuiListClipper_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiListClipper) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiListClipper) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiMenuColumns_CalcNextTotalWidth`
 #[inline]
-pub unsafe fn ImGuiMenuColumns_CalcNextTotalWidth(
-    self_: *mut ImGuiMenuColumns,
-    update_offsets: bool,
-) {
+pub unsafe fn ImGuiMenuColumns_CalcNextTotalWidth(self_: *mut ImGuiMenuColumns, update_offsets: bool) {
     static PROC: Proc = Proc::new(c"ImGuiMenuColumns_CalcNextTotalWidth");
-    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, update_offsets) }
 }
 
 /// `ImGuiMenuColumns_DeclColumns`
 #[inline]
-pub unsafe fn ImGuiMenuColumns_DeclColumns(
-    self_: *mut ImGuiMenuColumns,
-    w_icon: f32,
-    w_label: f32,
-    w_shortcut: f32,
-    w_mark: f32,
-) -> f32 {
+pub unsafe fn ImGuiMenuColumns_DeclColumns(self_: *mut ImGuiMenuColumns, w_icon: f32, w_label: f32, w_shortcut: f32, w_mark: f32) -> f32 {
     static PROC: Proc = Proc::new(c"ImGuiMenuColumns_DeclColumns");
-    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, f32, f32, f32, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, f32, f32, f32, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, w_icon, w_label, w_shortcut, w_mark) }
 }
 
@@ -5897,21 +4994,15 @@ pub unsafe fn ImGuiMenuColumns_DeclColumns(
 #[inline]
 pub unsafe fn ImGuiMenuColumns_ImGuiMenuColumns() -> *mut ImGuiMenuColumns {
     static PROC: Proc = Proc::new(c"ImGuiMenuColumns_ImGuiMenuColumns");
-    let func: unsafe extern "C" fn() -> *mut ImGuiMenuColumns =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiMenuColumns = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiMenuColumns_Update`
 #[inline]
-pub unsafe fn ImGuiMenuColumns_Update(
-    self_: *mut ImGuiMenuColumns,
-    spacing: f32,
-    window_reappearing: bool,
-) {
+pub unsafe fn ImGuiMenuColumns_Update(self_: *mut ImGuiMenuColumns, spacing: f32, window_reappearing: bool) {
     static PROC: Proc = Proc::new(c"ImGuiMenuColumns_Update");
-    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, f32, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns, f32, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, spacing, window_reappearing) }
 }
 
@@ -5919,8 +5010,7 @@ pub unsafe fn ImGuiMenuColumns_Update(
 #[inline]
 pub unsafe fn ImGuiMenuColumns_destroy(self_: *mut ImGuiMenuColumns) {
     static PROC: Proc = Proc::new(c"ImGuiMenuColumns_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiMenuColumns) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5928,8 +5018,7 @@ pub unsafe fn ImGuiMenuColumns_destroy(self_: *mut ImGuiMenuColumns) {
 #[inline]
 pub unsafe fn ImGuiNavItemData_Clear(self_: *mut ImGuiNavItemData) {
     static PROC: Proc = Proc::new(c"ImGuiNavItemData_Clear");
-    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5937,8 +5026,7 @@ pub unsafe fn ImGuiNavItemData_Clear(self_: *mut ImGuiNavItemData) {
 #[inline]
 pub unsafe fn ImGuiNavItemData_ImGuiNavItemData() -> *mut ImGuiNavItemData {
     static PROC: Proc = Proc::new(c"ImGuiNavItemData_ImGuiNavItemData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiNavItemData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiNavItemData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5946,8 +5034,7 @@ pub unsafe fn ImGuiNavItemData_ImGuiNavItemData() -> *mut ImGuiNavItemData {
 #[inline]
 pub unsafe fn ImGuiNavItemData_destroy(self_: *mut ImGuiNavItemData) {
     static PROC: Proc = Proc::new(c"ImGuiNavItemData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5955,8 +5042,7 @@ pub unsafe fn ImGuiNavItemData_destroy(self_: *mut ImGuiNavItemData) {
 #[inline]
 pub unsafe fn ImGuiNextItemData_ClearFlags(self_: *mut ImGuiNextItemData) {
     static PROC: Proc = Proc::new(c"ImGuiNextItemData_ClearFlags");
-    let func: unsafe extern "C" fn(*mut ImGuiNextItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNextItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5964,8 +5050,7 @@ pub unsafe fn ImGuiNextItemData_ClearFlags(self_: *mut ImGuiNextItemData) {
 #[inline]
 pub unsafe fn ImGuiNextItemData_ImGuiNextItemData() -> *mut ImGuiNextItemData {
     static PROC: Proc = Proc::new(c"ImGuiNextItemData_ImGuiNextItemData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiNextItemData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiNextItemData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -5973,8 +5058,7 @@ pub unsafe fn ImGuiNextItemData_ImGuiNextItemData() -> *mut ImGuiNextItemData {
 #[inline]
 pub unsafe fn ImGuiNextItemData_destroy(self_: *mut ImGuiNextItemData) {
     static PROC: Proc = Proc::new(c"ImGuiNextItemData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiNextItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNextItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5982,8 +5066,7 @@ pub unsafe fn ImGuiNextItemData_destroy(self_: *mut ImGuiNextItemData) {
 #[inline]
 pub unsafe fn ImGuiNextWindowData_ClearFlags(self_: *mut ImGuiNextWindowData) {
     static PROC: Proc = Proc::new(c"ImGuiNextWindowData_ClearFlags");
-    let func: unsafe extern "C" fn(*mut ImGuiNextWindowData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNextWindowData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -5991,8 +5074,7 @@ pub unsafe fn ImGuiNextWindowData_ClearFlags(self_: *mut ImGuiNextWindowData) {
 #[inline]
 pub unsafe fn ImGuiNextWindowData_ImGuiNextWindowData() -> *mut ImGuiNextWindowData {
     static PROC: Proc = Proc::new(c"ImGuiNextWindowData_ImGuiNextWindowData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiNextWindowData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiNextWindowData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6000,8 +5082,7 @@ pub unsafe fn ImGuiNextWindowData_ImGuiNextWindowData() -> *mut ImGuiNextWindowD
 #[inline]
 pub unsafe fn ImGuiNextWindowData_destroy(self_: *mut ImGuiNextWindowData) {
     static PROC: Proc = Proc::new(c"ImGuiNextWindowData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiNextWindowData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNextWindowData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6009,8 +5090,7 @@ pub unsafe fn ImGuiNextWindowData_destroy(self_: *mut ImGuiNextWindowData) {
 #[inline]
 pub unsafe fn ImGuiOldColumnData_ImGuiOldColumnData() -> *mut ImGuiOldColumnData {
     static PROC: Proc = Proc::new(c"ImGuiOldColumnData_ImGuiOldColumnData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiOldColumnData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiOldColumnData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6018,8 +5098,7 @@ pub unsafe fn ImGuiOldColumnData_ImGuiOldColumnData() -> *mut ImGuiOldColumnData
 #[inline]
 pub unsafe fn ImGuiOldColumnData_destroy(self_: *mut ImGuiOldColumnData) {
     static PROC: Proc = Proc::new(c"ImGuiOldColumnData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiOldColumnData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiOldColumnData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6027,8 +5106,7 @@ pub unsafe fn ImGuiOldColumnData_destroy(self_: *mut ImGuiOldColumnData) {
 #[inline]
 pub unsafe fn ImGuiOldColumns_ImGuiOldColumns() -> *mut ImGuiOldColumns {
     static PROC: Proc = Proc::new(c"ImGuiOldColumns_ImGuiOldColumns");
-    let func: unsafe extern "C" fn() -> *mut ImGuiOldColumns =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiOldColumns = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6036,8 +5114,7 @@ pub unsafe fn ImGuiOldColumns_ImGuiOldColumns() -> *mut ImGuiOldColumns {
 #[inline]
 pub unsafe fn ImGuiOldColumns_destroy(self_: *mut ImGuiOldColumns) {
     static PROC: Proc = Proc::new(c"ImGuiOldColumns_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiOldColumns) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiOldColumns) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6045,8 +5122,7 @@ pub unsafe fn ImGuiOldColumns_destroy(self_: *mut ImGuiOldColumns) {
 #[inline]
 pub unsafe fn ImGuiOnceUponAFrame_ImGuiOnceUponAFrame() -> *mut ImGuiOnceUponAFrame {
     static PROC: Proc = Proc::new(c"ImGuiOnceUponAFrame_ImGuiOnceUponAFrame");
-    let func: unsafe extern "C" fn() -> *mut ImGuiOnceUponAFrame =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiOnceUponAFrame = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6054,8 +5130,7 @@ pub unsafe fn ImGuiOnceUponAFrame_ImGuiOnceUponAFrame() -> *mut ImGuiOnceUponAFr
 #[inline]
 pub unsafe fn ImGuiOnceUponAFrame_destroy(self_: *mut ImGuiOnceUponAFrame) {
     static PROC: Proc = Proc::new(c"ImGuiOnceUponAFrame_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiOnceUponAFrame) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiOnceUponAFrame) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6071,8 +5146,7 @@ pub unsafe fn ImGuiPayload_Clear(self_: *mut ImGuiPayload) {
 #[inline]
 pub unsafe fn ImGuiPayload_ImGuiPayload() -> *mut ImGuiPayload {
     static PROC: Proc = Proc::new(c"ImGuiPayload_ImGuiPayload");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPayload =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPayload = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6080,8 +5154,7 @@ pub unsafe fn ImGuiPayload_ImGuiPayload() -> *mut ImGuiPayload {
 #[inline]
 pub unsafe fn ImGuiPayload_IsDataType(self_: *mut ImGuiPayload, type_: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiPayload_IsDataType");
-    let func: unsafe extern "C" fn(*mut ImGuiPayload, *const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPayload, *const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, type_) }
 }
 
@@ -6089,8 +5162,7 @@ pub unsafe fn ImGuiPayload_IsDataType(self_: *mut ImGuiPayload, type_: *const c_
 #[inline]
 pub unsafe fn ImGuiPayload_IsDelivery(self_: *mut ImGuiPayload) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiPayload_IsDelivery");
-    let func: unsafe extern "C" fn(*mut ImGuiPayload) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPayload) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6098,8 +5170,7 @@ pub unsafe fn ImGuiPayload_IsDelivery(self_: *mut ImGuiPayload) -> bool {
 #[inline]
 pub unsafe fn ImGuiPayload_IsPreview(self_: *mut ImGuiPayload) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiPayload_IsPreview");
-    let func: unsafe extern "C" fn(*mut ImGuiPayload) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPayload) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6115,8 +5186,7 @@ pub unsafe fn ImGuiPayload_destroy(self_: *mut ImGuiPayload) {
 #[inline]
 pub unsafe fn ImGuiPlatformIO_ImGuiPlatformIO() -> *mut ImGuiPlatformIO {
     static PROC: Proc = Proc::new(c"ImGuiPlatformIO_ImGuiPlatformIO");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformIO =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformIO = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6124,8 +5194,7 @@ pub unsafe fn ImGuiPlatformIO_ImGuiPlatformIO() -> *mut ImGuiPlatformIO {
 #[inline]
 pub unsafe fn ImGuiPlatformIO_destroy(self_: *mut ImGuiPlatformIO) {
     static PROC: Proc = Proc::new(c"ImGuiPlatformIO_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiPlatformIO) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPlatformIO) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6133,8 +5202,7 @@ pub unsafe fn ImGuiPlatformIO_destroy(self_: *mut ImGuiPlatformIO) {
 #[inline]
 pub unsafe fn ImGuiPlatformImeData_ImGuiPlatformImeData() -> *mut ImGuiPlatformImeData {
     static PROC: Proc = Proc::new(c"ImGuiPlatformImeData_ImGuiPlatformImeData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformImeData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformImeData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6142,8 +5210,7 @@ pub unsafe fn ImGuiPlatformImeData_ImGuiPlatformImeData() -> *mut ImGuiPlatformI
 #[inline]
 pub unsafe fn ImGuiPlatformImeData_destroy(self_: *mut ImGuiPlatformImeData) {
     static PROC: Proc = Proc::new(c"ImGuiPlatformImeData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiPlatformImeData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPlatformImeData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6151,8 +5218,7 @@ pub unsafe fn ImGuiPlatformImeData_destroy(self_: *mut ImGuiPlatformImeData) {
 #[inline]
 pub unsafe fn ImGuiPlatformMonitor_ImGuiPlatformMonitor() -> *mut ImGuiPlatformMonitor {
     static PROC: Proc = Proc::new(c"ImGuiPlatformMonitor_ImGuiPlatformMonitor");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformMonitor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformMonitor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6160,8 +5226,7 @@ pub unsafe fn ImGuiPlatformMonitor_ImGuiPlatformMonitor() -> *mut ImGuiPlatformM
 #[inline]
 pub unsafe fn ImGuiPlatformMonitor_destroy(self_: *mut ImGuiPlatformMonitor) {
     static PROC: Proc = Proc::new(c"ImGuiPlatformMonitor_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiPlatformMonitor) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPlatformMonitor) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6169,8 +5234,7 @@ pub unsafe fn ImGuiPlatformMonitor_destroy(self_: *mut ImGuiPlatformMonitor) {
 #[inline]
 pub unsafe fn ImGuiPopupData_ImGuiPopupData() -> *mut ImGuiPopupData {
     static PROC: Proc = Proc::new(c"ImGuiPopupData_ImGuiPopupData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPopupData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPopupData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6178,8 +5242,7 @@ pub unsafe fn ImGuiPopupData_ImGuiPopupData() -> *mut ImGuiPopupData {
 #[inline]
 pub unsafe fn ImGuiPopupData_destroy(self_: *mut ImGuiPopupData) {
     static PROC: Proc = Proc::new(c"ImGuiPopupData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiPopupData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPopupData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6187,8 +5250,7 @@ pub unsafe fn ImGuiPopupData_destroy(self_: *mut ImGuiPopupData) {
 #[inline]
 pub unsafe fn ImGuiPtrOrIndex_ImGuiPtrOrIndex_Int(index: i32) -> *mut ImGuiPtrOrIndex {
     static PROC: Proc = Proc::new(c"ImGuiPtrOrIndex_ImGuiPtrOrIndex_Int");
-    let func: unsafe extern "C" fn(i32) -> *mut ImGuiPtrOrIndex =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32) -> *mut ImGuiPtrOrIndex = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(index) }
 }
 
@@ -6196,8 +5258,7 @@ pub unsafe fn ImGuiPtrOrIndex_ImGuiPtrOrIndex_Int(index: i32) -> *mut ImGuiPtrOr
 #[inline]
 pub unsafe fn ImGuiPtrOrIndex_ImGuiPtrOrIndex_Ptr(ptr: *mut c_void) -> *mut ImGuiPtrOrIndex {
     static PROC: Proc = Proc::new(c"ImGuiPtrOrIndex_ImGuiPtrOrIndex_Ptr");
-    let func: unsafe extern "C" fn(*mut c_void) -> *mut ImGuiPtrOrIndex =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_void) -> *mut ImGuiPtrOrIndex = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ptr) }
 }
 
@@ -6205,8 +5266,7 @@ pub unsafe fn ImGuiPtrOrIndex_ImGuiPtrOrIndex_Ptr(ptr: *mut c_void) -> *mut ImGu
 #[inline]
 pub unsafe fn ImGuiPtrOrIndex_destroy(self_: *mut ImGuiPtrOrIndex) {
     static PROC: Proc = Proc::new(c"ImGuiPtrOrIndex_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiPtrOrIndex) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiPtrOrIndex) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6214,8 +5274,7 @@ pub unsafe fn ImGuiPtrOrIndex_destroy(self_: *mut ImGuiPtrOrIndex) {
 #[inline]
 pub unsafe fn ImGuiSettingsHandler_ImGuiSettingsHandler() -> *mut ImGuiSettingsHandler {
     static PROC: Proc = Proc::new(c"ImGuiSettingsHandler_ImGuiSettingsHandler");
-    let func: unsafe extern "C" fn() -> *mut ImGuiSettingsHandler =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiSettingsHandler = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6223,8 +5282,7 @@ pub unsafe fn ImGuiSettingsHandler_ImGuiSettingsHandler() -> *mut ImGuiSettingsH
 #[inline]
 pub unsafe fn ImGuiSettingsHandler_destroy(self_: *mut ImGuiSettingsHandler) {
     static PROC: Proc = Proc::new(c"ImGuiSettingsHandler_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiSettingsHandler) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiSettingsHandler) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6232,8 +5290,7 @@ pub unsafe fn ImGuiSettingsHandler_destroy(self_: *mut ImGuiSettingsHandler) {
 #[inline]
 pub unsafe fn ImGuiStackLevelInfo_ImGuiStackLevelInfo() -> *mut ImGuiStackLevelInfo {
     static PROC: Proc = Proc::new(c"ImGuiStackLevelInfo_ImGuiStackLevelInfo");
-    let func: unsafe extern "C" fn() -> *mut ImGuiStackLevelInfo =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiStackLevelInfo = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6241,20 +5298,15 @@ pub unsafe fn ImGuiStackLevelInfo_ImGuiStackLevelInfo() -> *mut ImGuiStackLevelI
 #[inline]
 pub unsafe fn ImGuiStackLevelInfo_destroy(self_: *mut ImGuiStackLevelInfo) {
     static PROC: Proc = Proc::new(c"ImGuiStackLevelInfo_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiStackLevelInfo) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStackLevelInfo) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiStackSizes_CompareWithContextState`
 #[inline]
-pub unsafe fn ImGuiStackSizes_CompareWithContextState(
-    self_: *mut ImGuiStackSizes,
-    ctx: *mut ImGuiContext,
-) {
+pub unsafe fn ImGuiStackSizes_CompareWithContextState(self_: *mut ImGuiStackSizes, ctx: *mut ImGuiContext) {
     static PROC: Proc = Proc::new(c"ImGuiStackSizes_CompareWithContextState");
-    let func: unsafe extern "C" fn(*mut ImGuiStackSizes, *mut ImGuiContext) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStackSizes, *mut ImGuiContext) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, ctx) }
 }
 
@@ -6262,20 +5314,15 @@ pub unsafe fn ImGuiStackSizes_CompareWithContextState(
 #[inline]
 pub unsafe fn ImGuiStackSizes_ImGuiStackSizes() -> *mut ImGuiStackSizes {
     static PROC: Proc = Proc::new(c"ImGuiStackSizes_ImGuiStackSizes");
-    let func: unsafe extern "C" fn() -> *mut ImGuiStackSizes =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiStackSizes = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiStackSizes_SetToContextState`
 #[inline]
-pub unsafe fn ImGuiStackSizes_SetToContextState(
-    self_: *mut ImGuiStackSizes,
-    ctx: *mut ImGuiContext,
-) {
+pub unsafe fn ImGuiStackSizes_SetToContextState(self_: *mut ImGuiStackSizes, ctx: *mut ImGuiContext) {
     static PROC: Proc = Proc::new(c"ImGuiStackSizes_SetToContextState");
-    let func: unsafe extern "C" fn(*mut ImGuiStackSizes, *mut ImGuiContext) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStackSizes, *mut ImGuiContext) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, ctx) }
 }
 
@@ -6283,44 +5330,31 @@ pub unsafe fn ImGuiStackSizes_SetToContextState(
 #[inline]
 pub unsafe fn ImGuiStackSizes_destroy(self_: *mut ImGuiStackSizes) {
     static PROC: Proc = Proc::new(c"ImGuiStackSizes_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiStackSizes) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStackSizes) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiStoragePair_ImGuiStoragePair_Float`
 #[inline]
-pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Float(
-    _key: ImGuiID,
-    _val: f32,
-) -> *mut ImGuiStoragePair {
+pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Float(_key: ImGuiID, _val: f32) -> *mut ImGuiStoragePair {
     static PROC: Proc = Proc::new(c"ImGuiStoragePair_ImGuiStoragePair_Float");
-    let func: unsafe extern "C" fn(ImGuiID, f32) -> *mut ImGuiStoragePair =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, f32) -> *mut ImGuiStoragePair = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_key, _val) }
 }
 
 /// `ImGuiStoragePair_ImGuiStoragePair_Int`
 #[inline]
-pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Int(
-    _key: ImGuiID,
-    _val: i32,
-) -> *mut ImGuiStoragePair {
+pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Int(_key: ImGuiID, _val: i32) -> *mut ImGuiStoragePair {
     static PROC: Proc = Proc::new(c"ImGuiStoragePair_ImGuiStoragePair_Int");
-    let func: unsafe extern "C" fn(ImGuiID, i32) -> *mut ImGuiStoragePair =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, i32) -> *mut ImGuiStoragePair = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_key, _val) }
 }
 
 /// `ImGuiStoragePair_ImGuiStoragePair_Ptr`
 #[inline]
-pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Ptr(
-    _key: ImGuiID,
-    _val: *mut c_void,
-) -> *mut ImGuiStoragePair {
+pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Ptr(_key: ImGuiID, _val: *mut c_void) -> *mut ImGuiStoragePair {
     static PROC: Proc = Proc::new(c"ImGuiStoragePair_ImGuiStoragePair_Ptr");
-    let func: unsafe extern "C" fn(ImGuiID, *mut c_void) -> *mut ImGuiStoragePair =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, *mut c_void) -> *mut ImGuiStoragePair = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_key, _val) }
 }
 
@@ -6328,8 +5362,7 @@ pub unsafe fn ImGuiStoragePair_ImGuiStoragePair_Ptr(
 #[inline]
 pub unsafe fn ImGuiStoragePair_destroy(self_: *mut ImGuiStoragePair) {
     static PROC: Proc = Proc::new(c"ImGuiStoragePair_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiStoragePair) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStoragePair) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6351,53 +5384,33 @@ pub unsafe fn ImGuiStorage_Clear(self_: *mut ImGuiStorage) {
 
 /// `ImGuiStorage_GetBool`
 #[inline]
-pub unsafe fn ImGuiStorage_GetBool(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: bool,
-) -> bool {
+pub unsafe fn ImGuiStorage_GetBool(self_: *mut ImGuiStorage, key: ImGuiID, default_val: bool) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetBool");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
 /// `ImGuiStorage_GetBoolRef`
 #[inline]
-pub unsafe fn ImGuiStorage_GetBoolRef(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: bool,
-) -> *mut bool {
+pub unsafe fn ImGuiStorage_GetBoolRef(self_: *mut ImGuiStorage, key: ImGuiID, default_val: bool) -> *mut bool {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetBoolRef");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) -> *mut bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) -> *mut bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
 /// `ImGuiStorage_GetFloat`
 #[inline]
-pub unsafe fn ImGuiStorage_GetFloat(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: f32,
-) -> f32 {
+pub unsafe fn ImGuiStorage_GetFloat(self_: *mut ImGuiStorage, key: ImGuiID, default_val: f32) -> f32 {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetFloat");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
 /// `ImGuiStorage_GetFloatRef`
 #[inline]
-pub unsafe fn ImGuiStorage_GetFloatRef(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: f32,
-) -> *mut f32 {
+pub unsafe fn ImGuiStorage_GetFloatRef(self_: *mut ImGuiStorage, key: ImGuiID, default_val: f32) -> *mut f32 {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetFloatRef");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) -> *mut f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) -> *mut f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
@@ -6405,21 +5418,15 @@ pub unsafe fn ImGuiStorage_GetFloatRef(
 #[inline]
 pub unsafe fn ImGuiStorage_GetInt(self_: *mut ImGuiStorage, key: ImGuiID, default_val: i32) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetInt");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
 /// `ImGuiStorage_GetIntRef`
 #[inline]
-pub unsafe fn ImGuiStorage_GetIntRef(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: i32,
-) -> *mut i32 {
+pub unsafe fn ImGuiStorage_GetIntRef(self_: *mut ImGuiStorage, key: ImGuiID, default_val: i32) -> *mut i32 {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetIntRef");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) -> *mut i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) -> *mut i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
@@ -6427,21 +5434,15 @@ pub unsafe fn ImGuiStorage_GetIntRef(
 #[inline]
 pub unsafe fn ImGuiStorage_GetVoidPtr(self_: *mut ImGuiStorage, key: ImGuiID) -> *mut c_void {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetVoidPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID) -> *mut c_void =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID) -> *mut c_void = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key) }
 }
 
 /// `ImGuiStorage_GetVoidPtrRef`
 #[inline]
-pub unsafe fn ImGuiStorage_GetVoidPtrRef(
-    self_: *mut ImGuiStorage,
-    key: ImGuiID,
-    default_val: *mut c_void,
-) -> *mut *mut c_void {
+pub unsafe fn ImGuiStorage_GetVoidPtrRef(self_: *mut ImGuiStorage, key: ImGuiID, default_val: *mut c_void) -> *mut *mut c_void {
     static PROC: Proc = Proc::new(c"ImGuiStorage_GetVoidPtrRef");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, *mut c_void) -> *mut *mut c_void =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, *mut c_void) -> *mut *mut c_void = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, default_val) }
 }
 
@@ -6449,8 +5450,7 @@ pub unsafe fn ImGuiStorage_GetVoidPtrRef(
 #[inline]
 pub unsafe fn ImGuiStorage_SetAllInt(self_: *mut ImGuiStorage, val: i32) {
     static PROC: Proc = Proc::new(c"ImGuiStorage_SetAllInt");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, val) }
 }
 
@@ -6458,8 +5458,7 @@ pub unsafe fn ImGuiStorage_SetAllInt(self_: *mut ImGuiStorage, val: i32) {
 #[inline]
 pub unsafe fn ImGuiStorage_SetBool(self_: *mut ImGuiStorage, key: ImGuiID, val: bool) {
     static PROC: Proc = Proc::new(c"ImGuiStorage_SetBool");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, val) }
 }
 
@@ -6467,8 +5466,7 @@ pub unsafe fn ImGuiStorage_SetBool(self_: *mut ImGuiStorage, key: ImGuiID, val: 
 #[inline]
 pub unsafe fn ImGuiStorage_SetFloat(self_: *mut ImGuiStorage, key: ImGuiID, val: f32) {
     static PROC: Proc = Proc::new(c"ImGuiStorage_SetFloat");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, val) }
 }
 
@@ -6476,8 +5474,7 @@ pub unsafe fn ImGuiStorage_SetFloat(self_: *mut ImGuiStorage, key: ImGuiID, val:
 #[inline]
 pub unsafe fn ImGuiStorage_SetInt(self_: *mut ImGuiStorage, key: ImGuiID, val: i32) {
     static PROC: Proc = Proc::new(c"ImGuiStorage_SetInt");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, val) }
 }
 
@@ -6485,8 +5482,7 @@ pub unsafe fn ImGuiStorage_SetInt(self_: *mut ImGuiStorage, key: ImGuiID, val: i
 #[inline]
 pub unsafe fn ImGuiStorage_SetVoidPtr(self_: *mut ImGuiStorage, key: ImGuiID, val: *mut c_void) {
     static PROC: Proc = Proc::new(c"ImGuiStorage_SetVoidPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, ImGuiID, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, key, val) }
 }
 
@@ -6494,8 +5490,7 @@ pub unsafe fn ImGuiStorage_SetVoidPtr(self_: *mut ImGuiStorage, key: ImGuiID, va
 #[inline]
 pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Float(idx: ImGuiStyleVar, v: f32) -> *mut ImGuiStyleMod {
     static PROC: Proc = Proc::new(c"ImGuiStyleMod_ImGuiStyleMod_Float");
-    let func: unsafe extern "C" fn(ImGuiStyleVar, f32) -> *mut ImGuiStyleMod =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar, f32) -> *mut ImGuiStyleMod = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, v) }
 }
 
@@ -6503,20 +5498,15 @@ pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Float(idx: ImGuiStyleVar, v: f32) -> *
 #[inline]
 pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Int(idx: ImGuiStyleVar, v: i32) -> *mut ImGuiStyleMod {
     static PROC: Proc = Proc::new(c"ImGuiStyleMod_ImGuiStyleMod_Int");
-    let func: unsafe extern "C" fn(ImGuiStyleVar, i32) -> *mut ImGuiStyleMod =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar, i32) -> *mut ImGuiStyleMod = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, v) }
 }
 
 /// `ImGuiStyleMod_ImGuiStyleMod_Vec2`
 #[inline]
-pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Vec2(
-    idx: ImGuiStyleVar,
-    v: ImVec2,
-) -> *mut ImGuiStyleMod {
+pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Vec2(idx: ImGuiStyleVar, v: ImVec2) -> *mut ImGuiStyleMod {
     static PROC: Proc = Proc::new(c"ImGuiStyleMod_ImGuiStyleMod_Vec2");
-    let func: unsafe extern "C" fn(ImGuiStyleVar, ImVec2) -> *mut ImGuiStyleMod =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar, ImVec2) -> *mut ImGuiStyleMod = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, v) }
 }
 
@@ -6524,8 +5514,7 @@ pub unsafe fn ImGuiStyleMod_ImGuiStyleMod_Vec2(
 #[inline]
 pub unsafe fn ImGuiStyleMod_destroy(self_: *mut ImGuiStyleMod) {
     static PROC: Proc = Proc::new(c"ImGuiStyleMod_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiStyleMod) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStyleMod) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6533,8 +5522,7 @@ pub unsafe fn ImGuiStyleMod_destroy(self_: *mut ImGuiStyleMod) {
 #[inline]
 pub unsafe fn ImGuiStyle_ImGuiStyle() -> *mut ImGuiStyle {
     static PROC: Proc = Proc::new(c"ImGuiStyle_ImGuiStyle");
-    let func: unsafe extern "C" fn() -> *mut ImGuiStyle =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiStyle = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6542,8 +5530,7 @@ pub unsafe fn ImGuiStyle_ImGuiStyle() -> *mut ImGuiStyle {
 #[inline]
 pub unsafe fn ImGuiStyle_ScaleAllSizes(self_: *mut ImGuiStyle, scale_factor: f32) {
     static PROC: Proc = Proc::new(c"ImGuiStyle_ScaleAllSizes");
-    let func: unsafe extern "C" fn(*mut ImGuiStyle, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStyle, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, scale_factor) }
 }
 
@@ -6559,8 +5546,7 @@ pub unsafe fn ImGuiStyle_destroy(self_: *mut ImGuiStyle) {
 #[inline]
 pub unsafe fn ImGuiTabBar_ImGuiTabBar() -> *mut ImGuiTabBar {
     static PROC: Proc = Proc::new(c"ImGuiTabBar_ImGuiTabBar");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTabBar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTabBar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6576,8 +5562,7 @@ pub unsafe fn ImGuiTabBar_destroy(self_: *mut ImGuiTabBar) {
 #[inline]
 pub unsafe fn ImGuiTabItem_ImGuiTabItem() -> *mut ImGuiTabItem {
     static PROC: Proc = Proc::new(c"ImGuiTabItem_ImGuiTabItem");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTabItem =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTabItem = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6593,8 +5578,7 @@ pub unsafe fn ImGuiTabItem_destroy(self_: *mut ImGuiTabItem) {
 #[inline]
 pub unsafe fn ImGuiTableColumnSettings_ImGuiTableColumnSettings() -> *mut ImGuiTableColumnSettings {
     static PROC: Proc = Proc::new(c"ImGuiTableColumnSettings_ImGuiTableColumnSettings");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumnSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumnSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6602,18 +5586,15 @@ pub unsafe fn ImGuiTableColumnSettings_ImGuiTableColumnSettings() -> *mut ImGuiT
 #[inline]
 pub unsafe fn ImGuiTableColumnSettings_destroy(self_: *mut ImGuiTableColumnSettings) {
     static PROC: Proc = Proc::new(c"ImGuiTableColumnSettings_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableColumnSettings) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableColumnSettings) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiTableColumnSortSpecs_ImGuiTableColumnSortSpecs`
 #[inline]
-pub unsafe fn ImGuiTableColumnSortSpecs_ImGuiTableColumnSortSpecs() -> *mut ImGuiTableColumnSortSpecs
-{
+pub unsafe fn ImGuiTableColumnSortSpecs_ImGuiTableColumnSortSpecs() -> *mut ImGuiTableColumnSortSpecs {
     static PROC: Proc = Proc::new(c"ImGuiTableColumnSortSpecs_ImGuiTableColumnSortSpecs");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumnSortSpecs =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumnSortSpecs = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6621,8 +5602,7 @@ pub unsafe fn ImGuiTableColumnSortSpecs_ImGuiTableColumnSortSpecs() -> *mut ImGu
 #[inline]
 pub unsafe fn ImGuiTableColumnSortSpecs_destroy(self_: *mut ImGuiTableColumnSortSpecs) {
     static PROC: Proc = Proc::new(c"ImGuiTableColumnSortSpecs_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableColumnSortSpecs) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableColumnSortSpecs) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6630,8 +5610,7 @@ pub unsafe fn ImGuiTableColumnSortSpecs_destroy(self_: *mut ImGuiTableColumnSort
 #[inline]
 pub unsafe fn ImGuiTableColumn_ImGuiTableColumn() -> *mut ImGuiTableColumn {
     static PROC: Proc = Proc::new(c"ImGuiTableColumn_ImGuiTableColumn");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumn =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableColumn = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6639,8 +5618,7 @@ pub unsafe fn ImGuiTableColumn_ImGuiTableColumn() -> *mut ImGuiTableColumn {
 #[inline]
 pub unsafe fn ImGuiTableColumn_destroy(self_: *mut ImGuiTableColumn) {
     static PROC: Proc = Proc::new(c"ImGuiTableColumn_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableColumn) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableColumn) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6648,8 +5626,7 @@ pub unsafe fn ImGuiTableColumn_destroy(self_: *mut ImGuiTableColumn) {
 #[inline]
 pub unsafe fn ImGuiTableInstanceData_ImGuiTableInstanceData() -> *mut ImGuiTableInstanceData {
     static PROC: Proc = Proc::new(c"ImGuiTableInstanceData_ImGuiTableInstanceData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableInstanceData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableInstanceData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6657,19 +5634,15 @@ pub unsafe fn ImGuiTableInstanceData_ImGuiTableInstanceData() -> *mut ImGuiTable
 #[inline]
 pub unsafe fn ImGuiTableInstanceData_destroy(self_: *mut ImGuiTableInstanceData) {
     static PROC: Proc = Proc::new(c"ImGuiTableInstanceData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableInstanceData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableInstanceData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiTableSettings_GetColumnSettings`
 #[inline]
-pub unsafe fn ImGuiTableSettings_GetColumnSettings(
-    self_: *mut ImGuiTableSettings,
-) -> *mut ImGuiTableColumnSettings {
+pub unsafe fn ImGuiTableSettings_GetColumnSettings(self_: *mut ImGuiTableSettings) -> *mut ImGuiTableColumnSettings {
     static PROC: Proc = Proc::new(c"ImGuiTableSettings_GetColumnSettings");
-    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) -> *mut ImGuiTableColumnSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) -> *mut ImGuiTableColumnSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6677,8 +5650,7 @@ pub unsafe fn ImGuiTableSettings_GetColumnSettings(
 #[inline]
 pub unsafe fn ImGuiTableSettings_ImGuiTableSettings() -> *mut ImGuiTableSettings {
     static PROC: Proc = Proc::new(c"ImGuiTableSettings_ImGuiTableSettings");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6686,8 +5658,7 @@ pub unsafe fn ImGuiTableSettings_ImGuiTableSettings() -> *mut ImGuiTableSettings
 #[inline]
 pub unsafe fn ImGuiTableSettings_destroy(self_: *mut ImGuiTableSettings) {
     static PROC: Proc = Proc::new(c"ImGuiTableSettings_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6695,8 +5666,7 @@ pub unsafe fn ImGuiTableSettings_destroy(self_: *mut ImGuiTableSettings) {
 #[inline]
 pub unsafe fn ImGuiTableSortSpecs_ImGuiTableSortSpecs() -> *mut ImGuiTableSortSpecs {
     static PROC: Proc = Proc::new(c"ImGuiTableSortSpecs_ImGuiTableSortSpecs");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableSortSpecs =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableSortSpecs = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6704,8 +5674,7 @@ pub unsafe fn ImGuiTableSortSpecs_ImGuiTableSortSpecs() -> *mut ImGuiTableSortSp
 #[inline]
 pub unsafe fn ImGuiTableSortSpecs_destroy(self_: *mut ImGuiTableSortSpecs) {
     static PROC: Proc = Proc::new(c"ImGuiTableSortSpecs_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableSortSpecs) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableSortSpecs) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6713,8 +5682,7 @@ pub unsafe fn ImGuiTableSortSpecs_destroy(self_: *mut ImGuiTableSortSpecs) {
 #[inline]
 pub unsafe fn ImGuiTableTempData_ImGuiTableTempData() -> *mut ImGuiTableTempData {
     static PROC: Proc = Proc::new(c"ImGuiTableTempData_ImGuiTableTempData");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableTempData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableTempData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6722,8 +5690,7 @@ pub unsafe fn ImGuiTableTempData_ImGuiTableTempData() -> *mut ImGuiTableTempData
 #[inline]
 pub unsafe fn ImGuiTableTempData_destroy(self_: *mut ImGuiTableTempData) {
     static PROC: Proc = Proc::new(c"ImGuiTableTempData_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTableTempData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableTempData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6731,8 +5698,7 @@ pub unsafe fn ImGuiTableTempData_destroy(self_: *mut ImGuiTableTempData) {
 #[inline]
 pub unsafe fn ImGuiTable_ImGuiTable() -> *mut ImGuiTable {
     static PROC: Proc = Proc::new(c"ImGuiTable_ImGuiTable");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTable =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTable = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -6748,34 +5714,23 @@ pub unsafe fn ImGuiTable_destroy(self_: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn ImGuiTextBuffer_ImGuiTextBuffer() -> *mut ImGuiTextBuffer {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_ImGuiTextBuffer");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTextBuffer =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTextBuffer = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiTextBuffer_append`
 #[inline]
-pub unsafe fn ImGuiTextBuffer_append(
-    self_: *mut ImGuiTextBuffer,
-    str: *const c_char,
-    str_end: *const c_char,
-) {
+pub unsafe fn ImGuiTextBuffer_append(self_: *mut ImGuiTextBuffer, str: *const c_char, str_end: *const c_char) {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_append");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, *const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, *const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, str, str_end) }
 }
 
 /// `ImGuiTextBuffer_appendfv`
 #[inline]
-pub unsafe fn ImGuiTextBuffer_appendfv(
-    self_: *mut ImGuiTextBuffer,
-    fmt: *const c_char,
-    args: VaList<'_>,
-) {
+pub unsafe fn ImGuiTextBuffer_appendfv(self_: *mut ImGuiTextBuffer, fmt: *const c_char, args: VaList<'_>) {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_appendfv");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, *const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, *const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, fmt, args) }
 }
 
@@ -6783,8 +5738,7 @@ pub unsafe fn ImGuiTextBuffer_appendfv(
 #[inline]
 pub unsafe fn ImGuiTextBuffer_begin(self_: *mut ImGuiTextBuffer) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_begin");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6792,8 +5746,7 @@ pub unsafe fn ImGuiTextBuffer_begin(self_: *mut ImGuiTextBuffer) -> *const c_cha
 #[inline]
 pub unsafe fn ImGuiTextBuffer_c_str(self_: *mut ImGuiTextBuffer) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_c_str");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6801,8 +5754,7 @@ pub unsafe fn ImGuiTextBuffer_c_str(self_: *mut ImGuiTextBuffer) -> *const c_cha
 #[inline]
 pub unsafe fn ImGuiTextBuffer_clear(self_: *mut ImGuiTextBuffer) {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_clear");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6810,8 +5762,7 @@ pub unsafe fn ImGuiTextBuffer_clear(self_: *mut ImGuiTextBuffer) {
 #[inline]
 pub unsafe fn ImGuiTextBuffer_destroy(self_: *mut ImGuiTextBuffer) {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6819,8 +5770,7 @@ pub unsafe fn ImGuiTextBuffer_destroy(self_: *mut ImGuiTextBuffer) {
 #[inline]
 pub unsafe fn ImGuiTextBuffer_empty(self_: *mut ImGuiTextBuffer) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_empty");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6828,8 +5778,7 @@ pub unsafe fn ImGuiTextBuffer_empty(self_: *mut ImGuiTextBuffer) -> bool {
 #[inline]
 pub unsafe fn ImGuiTextBuffer_end(self_: *mut ImGuiTextBuffer) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_end");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6837,8 +5786,7 @@ pub unsafe fn ImGuiTextBuffer_end(self_: *mut ImGuiTextBuffer) -> *const c_char 
 #[inline]
 pub unsafe fn ImGuiTextBuffer_reserve(self_: *mut ImGuiTextBuffer, capacity: i32) {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_reserve");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, capacity) }
 }
 
@@ -6846,8 +5794,7 @@ pub unsafe fn ImGuiTextBuffer_reserve(self_: *mut ImGuiTextBuffer, capacity: i32
 #[inline]
 pub unsafe fn ImGuiTextBuffer_size(self_: *mut ImGuiTextBuffer) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiTextBuffer_size");
-    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextBuffer) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6871,8 +5818,7 @@ pub unsafe fn ImGuiTextFilter_Clear(a0: *mut Data) {
 #[inline]
 pub unsafe fn ImGuiTextFilter_Draw(a0: *mut Data, a1: *const c_char, a2: f32) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiTextFilter_Draw");
-    let func: unsafe extern "C" fn(*mut Data, *const c_char, f32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut Data, *const c_char, f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -6880,8 +5826,7 @@ pub unsafe fn ImGuiTextFilter_Draw(a0: *mut Data, a1: *const c_char, a2: f32) ->
 #[inline]
 pub unsafe fn ImGuiTextFilter_ImGuiTextFilter(default_filter: *const c_char) -> *mut Data {
     static PROC: Proc = Proc::new(c"ImGuiTextFilter_ImGuiTextFilter");
-    let func: unsafe extern "C" fn(*const c_char) -> *mut Data =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *mut Data = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(default_filter) }
 }
 
@@ -6895,14 +5840,9 @@ pub unsafe fn ImGuiTextFilter_IsActive(a0: *mut Data) -> bool {
 
 /// `ImGuiTextFilter_PassFilter`
 #[inline]
-pub unsafe fn ImGuiTextFilter_PassFilter(
-    a0: *mut Data,
-    a1: *const c_char,
-    a2: *const c_char,
-) -> bool {
+pub unsafe fn ImGuiTextFilter_PassFilter(a0: *mut Data, a1: *const c_char, a2: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiTextFilter_PassFilter");
-    let func: unsafe extern "C" fn(*mut Data, *const c_char, *const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut Data, *const c_char, *const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -6916,15 +5856,9 @@ pub unsafe fn ImGuiTextFilter_destroy(a0: *mut Data) {
 
 /// `ImGuiTextIndex_append`
 #[inline]
-pub unsafe fn ImGuiTextIndex_append(
-    self_: *mut ImGuiTextIndex,
-    base: *const c_char,
-    old_size: i32,
-    new_size: i32,
-) {
+pub unsafe fn ImGuiTextIndex_append(self_: *mut ImGuiTextIndex, base: *const c_char, old_size: i32, new_size: i32) {
     static PROC: Proc = Proc::new(c"ImGuiTextIndex_append");
-    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, base, old_size, new_size) }
 }
 
@@ -6932,34 +5866,23 @@ pub unsafe fn ImGuiTextIndex_append(
 #[inline]
 pub unsafe fn ImGuiTextIndex_clear(self_: *mut ImGuiTextIndex) {
     static PROC: Proc = Proc::new(c"ImGuiTextIndex_clear");
-    let func: unsafe extern "C" fn(*mut ImGuiTextIndex) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextIndex) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiTextIndex_get_line_begin`
 #[inline]
-pub unsafe fn ImGuiTextIndex_get_line_begin(
-    self_: *mut ImGuiTextIndex,
-    base: *const c_char,
-    n: i32,
-) -> *const c_char {
+pub unsafe fn ImGuiTextIndex_get_line_begin(self_: *mut ImGuiTextIndex, base: *const c_char, n: i32) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImGuiTextIndex_get_line_begin");
-    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, base, n) }
 }
 
 /// `ImGuiTextIndex_get_line_end`
 #[inline]
-pub unsafe fn ImGuiTextIndex_get_line_end(
-    self_: *mut ImGuiTextIndex,
-    base: *const c_char,
-    n: i32,
-) -> *const c_char {
+pub unsafe fn ImGuiTextIndex_get_line_end(self_: *mut ImGuiTextIndex, base: *const c_char, n: i32) -> *const c_char {
     static PROC: Proc = Proc::new(c"ImGuiTextIndex_get_line_end");
-    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextIndex, *const c_char, i32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, base, n) }
 }
 
@@ -6967,8 +5890,7 @@ pub unsafe fn ImGuiTextIndex_get_line_end(
 #[inline]
 pub unsafe fn ImGuiTextIndex_size(self_: *mut ImGuiTextIndex) -> i32 {
     static PROC: Proc = Proc::new(c"ImGuiTextIndex_size");
-    let func: unsafe extern "C" fn(*mut ImGuiTextIndex) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextIndex) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -6976,20 +5898,15 @@ pub unsafe fn ImGuiTextIndex_size(self_: *mut ImGuiTextIndex) -> i32 {
 #[inline]
 pub unsafe fn ImGuiTextRange_ImGuiTextRange_Nil() -> *mut ImGuiTextRange {
     static PROC: Proc = Proc::new(c"ImGuiTextRange_ImGuiTextRange_Nil");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTextRange =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTextRange = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
 /// `ImGuiTextRange_ImGuiTextRange_Str`
 #[inline]
-pub unsafe fn ImGuiTextRange_ImGuiTextRange_Str(
-    _b: *const c_char,
-    _e: *const c_char,
-) -> *mut ImGuiTextRange {
+pub unsafe fn ImGuiTextRange_ImGuiTextRange_Str(_b: *const c_char, _e: *const c_char) -> *mut ImGuiTextRange {
     static PROC: Proc = Proc::new(c"ImGuiTextRange_ImGuiTextRange_Str");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *mut ImGuiTextRange =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *mut ImGuiTextRange = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_b, _e) }
 }
 
@@ -6997,8 +5914,7 @@ pub unsafe fn ImGuiTextRange_ImGuiTextRange_Str(
 #[inline]
 pub unsafe fn ImGuiTextRange_destroy(self_: *mut ImGuiTextRange) {
     static PROC: Proc = Proc::new(c"ImGuiTextRange_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTextRange) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextRange) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7006,21 +5922,15 @@ pub unsafe fn ImGuiTextRange_destroy(self_: *mut ImGuiTextRange) {
 #[inline]
 pub unsafe fn ImGuiTextRange_empty(self_: *mut ImGuiTextRange) -> bool {
     static PROC: Proc = Proc::new(c"ImGuiTextRange_empty");
-    let func: unsafe extern "C" fn(*mut ImGuiTextRange) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextRange) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `ImGuiTextRange_split`
 #[inline]
-pub unsafe fn ImGuiTextRange_split(
-    self_: *mut ImGuiTextRange,
-    separator: c_char,
-    out: *mut ImVector_ImGuiTextRange,
-) {
+pub unsafe fn ImGuiTextRange_split(self_: *mut ImGuiTextRange, separator: c_char, out: *mut ImVector_ImGuiTextRange) {
     static PROC: Proc = Proc::new(c"ImGuiTextRange_split");
-    let func: unsafe extern "C" fn(*mut ImGuiTextRange, c_char, *mut ImVector_ImGuiTextRange) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTextRange, c_char, *mut ImVector_ImGuiTextRange) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, separator, out) }
 }
 
@@ -7028,8 +5938,7 @@ pub unsafe fn ImGuiTextRange_split(
 #[inline]
 pub unsafe fn ImGuiTypingSelectState_Clear(self_: *mut ImGuiTypingSelectState) {
     static PROC: Proc = Proc::new(c"ImGuiTypingSelectState_Clear");
-    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7037,8 +5946,7 @@ pub unsafe fn ImGuiTypingSelectState_Clear(self_: *mut ImGuiTypingSelectState) {
 #[inline]
 pub unsafe fn ImGuiTypingSelectState_ImGuiTypingSelectState() -> *mut ImGuiTypingSelectState {
     static PROC: Proc = Proc::new(c"ImGuiTypingSelectState_ImGuiTypingSelectState");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTypingSelectState =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTypingSelectState = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7046,8 +5954,7 @@ pub unsafe fn ImGuiTypingSelectState_ImGuiTypingSelectState() -> *mut ImGuiTypin
 #[inline]
 pub unsafe fn ImGuiTypingSelectState_destroy(self_: *mut ImGuiTypingSelectState) {
     static PROC: Proc = Proc::new(c"ImGuiTypingSelectState_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7055,22 +5962,15 @@ pub unsafe fn ImGuiTypingSelectState_destroy(self_: *mut ImGuiTypingSelectState)
 #[inline]
 pub unsafe fn ImGuiViewportP_CalcWorkRectPos(a0: *mut ImVec2, a1: *mut ImGuiViewportP, a2: ImVec2) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_CalcWorkRectPos");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewportP, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewportP, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
 /// `ImGuiViewportP_CalcWorkRectSize`
 #[inline]
-pub unsafe fn ImGuiViewportP_CalcWorkRectSize(
-    a0: *mut ImVec2,
-    a1: *mut ImGuiViewportP,
-    a2: ImVec2,
-    a3: ImVec2,
-) {
+pub unsafe fn ImGuiViewportP_CalcWorkRectSize(a0: *mut ImVec2, a1: *mut ImGuiViewportP, a2: ImVec2, a3: ImVec2) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_CalcWorkRectSize");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewportP, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewportP, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -7078,8 +5978,7 @@ pub unsafe fn ImGuiViewportP_CalcWorkRectSize(
 #[inline]
 pub unsafe fn ImGuiViewportP_ClearRequestFlags(self_: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_ClearRequestFlags");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7087,8 +5986,7 @@ pub unsafe fn ImGuiViewportP_ClearRequestFlags(self_: *mut ImGuiViewportP) {
 #[inline]
 pub unsafe fn ImGuiViewportP_GetBuildWorkRect(a0: *mut ImRect, a1: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_GetBuildWorkRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7096,8 +5994,7 @@ pub unsafe fn ImGuiViewportP_GetBuildWorkRect(a0: *mut ImRect, a1: *mut ImGuiVie
 #[inline]
 pub unsafe fn ImGuiViewportP_GetMainRect(a0: *mut ImRect, a1: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_GetMainRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7105,8 +6002,7 @@ pub unsafe fn ImGuiViewportP_GetMainRect(a0: *mut ImRect, a1: *mut ImGuiViewport
 #[inline]
 pub unsafe fn ImGuiViewportP_GetWorkRect(a0: *mut ImRect, a1: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_GetWorkRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7114,8 +6010,7 @@ pub unsafe fn ImGuiViewportP_GetWorkRect(a0: *mut ImRect, a1: *mut ImGuiViewport
 #[inline]
 pub unsafe fn ImGuiViewportP_ImGuiViewportP() -> *mut ImGuiViewportP {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_ImGuiViewportP");
-    let func: unsafe extern "C" fn() -> *mut ImGuiViewportP =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiViewportP = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7123,8 +6018,7 @@ pub unsafe fn ImGuiViewportP_ImGuiViewportP() -> *mut ImGuiViewportP {
 #[inline]
 pub unsafe fn ImGuiViewportP_UpdateWorkRect(self_: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_UpdateWorkRect");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7132,8 +6026,7 @@ pub unsafe fn ImGuiViewportP_UpdateWorkRect(self_: *mut ImGuiViewportP) {
 #[inline]
 pub unsafe fn ImGuiViewportP_destroy(self_: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"ImGuiViewportP_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7141,8 +6034,7 @@ pub unsafe fn ImGuiViewportP_destroy(self_: *mut ImGuiViewportP) {
 #[inline]
 pub unsafe fn ImGuiViewport_GetCenter(a0: *mut ImVec2, a1: *mut ImGuiViewport) {
     static PROC: Proc = Proc::new(c"ImGuiViewport_GetCenter");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewport) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewport) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7150,8 +6042,7 @@ pub unsafe fn ImGuiViewport_GetCenter(a0: *mut ImVec2, a1: *mut ImGuiViewport) {
 #[inline]
 pub unsafe fn ImGuiViewport_GetWorkCenter(a0: *mut ImVec2, a1: *mut ImGuiViewport) {
     static PROC: Proc = Proc::new(c"ImGuiViewport_GetWorkCenter");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewport) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiViewport) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7159,8 +6050,7 @@ pub unsafe fn ImGuiViewport_GetWorkCenter(a0: *mut ImVec2, a1: *mut ImGuiViewpor
 #[inline]
 pub unsafe fn ImGuiViewport_ImGuiViewport() -> *mut ImGuiViewport {
     static PROC: Proc = Proc::new(c"ImGuiViewport_ImGuiViewport");
-    let func: unsafe extern "C" fn() -> *mut ImGuiViewport =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiViewport = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7168,8 +6058,7 @@ pub unsafe fn ImGuiViewport_ImGuiViewport() -> *mut ImGuiViewport {
 #[inline]
 pub unsafe fn ImGuiViewport_destroy(self_: *mut ImGuiViewport) {
     static PROC: Proc = Proc::new(c"ImGuiViewport_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiViewport) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewport) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7177,8 +6066,7 @@ pub unsafe fn ImGuiViewport_destroy(self_: *mut ImGuiViewport) {
 #[inline]
 pub unsafe fn ImGuiWindowClass_ImGuiWindowClass() -> *mut ImGuiWindowClass {
     static PROC: Proc = Proc::new(c"ImGuiWindowClass_ImGuiWindowClass");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindowClass =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindowClass = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7186,8 +6074,7 @@ pub unsafe fn ImGuiWindowClass_ImGuiWindowClass() -> *mut ImGuiWindowClass {
 #[inline]
 pub unsafe fn ImGuiWindowClass_destroy(self_: *mut ImGuiWindowClass) {
     static PROC: Proc = Proc::new(c"ImGuiWindowClass_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiWindowClass) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindowClass) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7195,8 +6082,7 @@ pub unsafe fn ImGuiWindowClass_destroy(self_: *mut ImGuiWindowClass) {
 #[inline]
 pub unsafe fn ImGuiWindowSettings_GetName(self_: *mut ImGuiWindowSettings) -> *mut c_char {
     static PROC: Proc = Proc::new(c"ImGuiWindowSettings_GetName");
-    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) -> *mut c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) -> *mut c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7204,8 +6090,7 @@ pub unsafe fn ImGuiWindowSettings_GetName(self_: *mut ImGuiWindowSettings) -> *m
 #[inline]
 pub unsafe fn ImGuiWindowSettings_ImGuiWindowSettings() -> *mut ImGuiWindowSettings {
     static PROC: Proc = Proc::new(c"ImGuiWindowSettings_ImGuiWindowSettings");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindowSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindowSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7213,8 +6098,7 @@ pub unsafe fn ImGuiWindowSettings_ImGuiWindowSettings() -> *mut ImGuiWindowSetti
 #[inline]
 pub unsafe fn ImGuiWindowSettings_destroy(self_: *mut ImGuiWindowSettings) {
     static PROC: Proc = Proc::new(c"ImGuiWindowSettings_destroy");
-    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7222,8 +6106,7 @@ pub unsafe fn ImGuiWindowSettings_destroy(self_: *mut ImGuiWindowSettings) {
 #[inline]
 pub unsafe fn ImGuiWindow_CalcFontSize(self_: *mut ImGuiWindow) -> f32 {
     static PROC: Proc = Proc::new(c"ImGuiWindow_CalcFontSize");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7231,8 +6114,7 @@ pub unsafe fn ImGuiWindow_CalcFontSize(self_: *mut ImGuiWindow) -> f32 {
 #[inline]
 pub unsafe fn ImGuiWindow_GetIDFromRectangle(self_: *mut ImGuiWindow, r_abs: ImRect) -> ImGuiID {
     static PROC: Proc = Proc::new(c"ImGuiWindow_GetIDFromRectangle");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r_abs) }
 }
 
@@ -7240,8 +6122,7 @@ pub unsafe fn ImGuiWindow_GetIDFromRectangle(self_: *mut ImGuiWindow, r_abs: ImR
 #[inline]
 pub unsafe fn ImGuiWindow_GetID_Int(self_: *mut ImGuiWindow, n: i32) -> ImGuiID {
     static PROC: Proc = Proc::new(c"ImGuiWindow_GetID_Int");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, i32) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, i32) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, n) }
 }
 
@@ -7249,33 +6130,23 @@ pub unsafe fn ImGuiWindow_GetID_Int(self_: *mut ImGuiWindow, n: i32) -> ImGuiID 
 #[inline]
 pub unsafe fn ImGuiWindow_GetID_Ptr(self_: *mut ImGuiWindow, ptr: *const c_void) -> ImGuiID {
     static PROC: Proc = Proc::new(c"ImGuiWindow_GetID_Ptr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_void) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_void) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, ptr) }
 }
 
 /// `ImGuiWindow_GetID_Str`
 #[inline]
-pub unsafe fn ImGuiWindow_GetID_Str(
-    self_: *mut ImGuiWindow,
-    str: *const c_char,
-    str_end: *const c_char,
-) -> ImGuiID {
+pub unsafe fn ImGuiWindow_GetID_Str(self_: *mut ImGuiWindow, str: *const c_char, str_end: *const c_char) -> ImGuiID {
     static PROC: Proc = Proc::new(c"ImGuiWindow_GetID_Str");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_char, *const c_char) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_char, *const c_char) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, str, str_end) }
 }
 
 /// `ImGuiWindow_ImGuiWindow`
 #[inline]
-pub unsafe fn ImGuiWindow_ImGuiWindow(
-    context: *mut ImGuiContext,
-    name: *const c_char,
-) -> *mut ImGuiWindow {
+pub unsafe fn ImGuiWindow_ImGuiWindow(context: *mut ImGuiContext, name: *const c_char) -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"ImGuiWindow_ImGuiWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *const c_char) -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *const c_char) -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(context, name) }
 }
 
@@ -7283,8 +6154,7 @@ pub unsafe fn ImGuiWindow_ImGuiWindow(
 #[inline]
 pub unsafe fn ImGuiWindow_MenuBarRect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"ImGuiWindow_MenuBarRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7292,8 +6162,7 @@ pub unsafe fn ImGuiWindow_MenuBarRect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
 #[inline]
 pub unsafe fn ImGuiWindow_Rect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"ImGuiWindow_Rect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7301,8 +6170,7 @@ pub unsafe fn ImGuiWindow_Rect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
 #[inline]
 pub unsafe fn ImGuiWindow_TitleBarRect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"ImGuiWindow_TitleBarRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7318,8 +6186,7 @@ pub unsafe fn ImGuiWindow_destroy(self_: *mut ImGuiWindow) {
 #[inline]
 pub unsafe fn ImRect_Add_Rect(self_: *mut ImRect, r: ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_Add_Rect");
-    let func: unsafe extern "C" fn(*mut ImRect, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r) }
 }
 
@@ -7327,8 +6194,7 @@ pub unsafe fn ImRect_Add_Rect(self_: *mut ImRect, r: ImRect) {
 #[inline]
 pub unsafe fn ImRect_Add_Vec2(self_: *mut ImRect, p: ImVec2) {
     static PROC: Proc = Proc::new(c"ImRect_Add_Vec2");
-    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p) }
 }
 
@@ -7336,8 +6202,7 @@ pub unsafe fn ImRect_Add_Vec2(self_: *mut ImRect, p: ImVec2) {
 #[inline]
 pub unsafe fn ImRect_ClipWith(self_: *mut ImRect, r: ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_ClipWith");
-    let func: unsafe extern "C" fn(*mut ImRect, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r) }
 }
 
@@ -7345,8 +6210,7 @@ pub unsafe fn ImRect_ClipWith(self_: *mut ImRect, r: ImRect) {
 #[inline]
 pub unsafe fn ImRect_ClipWithFull(self_: *mut ImRect, r: ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_ClipWithFull");
-    let func: unsafe extern "C" fn(*mut ImRect, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r) }
 }
 
@@ -7354,8 +6218,7 @@ pub unsafe fn ImRect_ClipWithFull(self_: *mut ImRect, r: ImRect) {
 #[inline]
 pub unsafe fn ImRect_ContainsWithPad(self_: *mut ImRect, p: ImVec2, pad: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"ImRect_ContainsWithPad");
-    let func: unsafe extern "C" fn(*mut ImRect, ImVec2, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImVec2, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p, pad) }
 }
 
@@ -7363,8 +6226,7 @@ pub unsafe fn ImRect_ContainsWithPad(self_: *mut ImRect, p: ImVec2, pad: ImVec2)
 #[inline]
 pub unsafe fn ImRect_Contains_Rect(self_: *mut ImRect, r: ImRect) -> bool {
     static PROC: Proc = Proc::new(c"ImRect_Contains_Rect");
-    let func: unsafe extern "C" fn(*mut ImRect, ImRect) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImRect) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r) }
 }
 
@@ -7372,8 +6234,7 @@ pub unsafe fn ImRect_Contains_Rect(self_: *mut ImRect, r: ImRect) -> bool {
 #[inline]
 pub unsafe fn ImRect_Contains_Vec2(self_: *mut ImRect, p: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"ImRect_Contains_Vec2");
-    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, p) }
 }
 
@@ -7389,8 +6250,7 @@ pub unsafe fn ImRect_Expand_Float(self_: *mut ImRect, amount: f32) {
 #[inline]
 pub unsafe fn ImRect_Expand_Vec2(self_: *mut ImRect, amount: ImVec2) {
     static PROC: Proc = Proc::new(c"ImRect_Expand_Vec2");
-    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, amount) }
 }
 
@@ -7406,8 +6266,7 @@ pub unsafe fn ImRect_Floor(self_: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetArea(self_: *mut ImRect) -> f32 {
     static PROC: Proc = Proc::new(c"ImRect_GetArea");
-    let func: unsafe extern "C" fn(*mut ImRect) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7415,8 +6274,7 @@ pub unsafe fn ImRect_GetArea(self_: *mut ImRect) -> f32 {
 #[inline]
 pub unsafe fn ImRect_GetBL(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetBL");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7424,8 +6282,7 @@ pub unsafe fn ImRect_GetBL(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetBR(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetBR");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7433,8 +6290,7 @@ pub unsafe fn ImRect_GetBR(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetCenter(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetCenter");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7442,8 +6298,7 @@ pub unsafe fn ImRect_GetCenter(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetHeight(self_: *mut ImRect) -> f32 {
     static PROC: Proc = Proc::new(c"ImRect_GetHeight");
-    let func: unsafe extern "C" fn(*mut ImRect) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7451,8 +6306,7 @@ pub unsafe fn ImRect_GetHeight(self_: *mut ImRect) -> f32 {
 #[inline]
 pub unsafe fn ImRect_GetSize(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetSize");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7460,8 +6314,7 @@ pub unsafe fn ImRect_GetSize(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetTL(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetTL");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7469,8 +6322,7 @@ pub unsafe fn ImRect_GetTL(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetTR(a0: *mut ImVec2, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_GetTR");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7478,8 +6330,7 @@ pub unsafe fn ImRect_GetTR(a0: *mut ImVec2, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_GetWidth(self_: *mut ImRect) -> f32 {
     static PROC: Proc = Proc::new(c"ImRect_GetWidth");
-    let func: unsafe extern "C" fn(*mut ImRect) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7487,8 +6338,7 @@ pub unsafe fn ImRect_GetWidth(self_: *mut ImRect) -> f32 {
 #[inline]
 pub unsafe fn ImRect_ImRect_Float(x1: f32, y1: f32, x2: f32, y2: f32) -> *mut ImRect {
     static PROC: Proc = Proc::new(c"ImRect_ImRect_Float");
-    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImRect =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImRect = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(x1, y1, x2, y2) }
 }
 
@@ -7504,8 +6354,7 @@ pub unsafe fn ImRect_ImRect_Nil() -> *mut ImRect {
 #[inline]
 pub unsafe fn ImRect_ImRect_Vec2(min: ImVec2, max: ImVec2) -> *mut ImRect {
     static PROC: Proc = Proc::new(c"ImRect_ImRect_Vec2");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> *mut ImRect =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> *mut ImRect = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(min, max) }
 }
 
@@ -7513,8 +6362,7 @@ pub unsafe fn ImRect_ImRect_Vec2(min: ImVec2, max: ImVec2) -> *mut ImRect {
 #[inline]
 pub unsafe fn ImRect_ImRect_Vec4(v: ImVec4) -> *mut ImRect {
     static PROC: Proc = Proc::new(c"ImRect_ImRect_Vec4");
-    let func: unsafe extern "C" fn(ImVec4) -> *mut ImRect =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec4) -> *mut ImRect = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(v) }
 }
 
@@ -7522,8 +6370,7 @@ pub unsafe fn ImRect_ImRect_Vec4(v: ImVec4) -> *mut ImRect {
 #[inline]
 pub unsafe fn ImRect_IsInverted(self_: *mut ImRect) -> bool {
     static PROC: Proc = Proc::new(c"ImRect_IsInverted");
-    let func: unsafe extern "C" fn(*mut ImRect) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
@@ -7531,8 +6378,7 @@ pub unsafe fn ImRect_IsInverted(self_: *mut ImRect) -> bool {
 #[inline]
 pub unsafe fn ImRect_Overlaps(self_: *mut ImRect, r: ImRect) -> bool {
     static PROC: Proc = Proc::new(c"ImRect_Overlaps");
-    let func: unsafe extern "C" fn(*mut ImRect, ImRect) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImRect) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, r) }
 }
 
@@ -7540,8 +6386,7 @@ pub unsafe fn ImRect_Overlaps(self_: *mut ImRect, r: ImRect) -> bool {
 #[inline]
 pub unsafe fn ImRect_ToVec4(a0: *mut ImVec4, a1: *mut ImRect) {
     static PROC: Proc = Proc::new(c"ImRect_ToVec4");
-    let func: unsafe extern "C" fn(*mut ImVec4, *mut ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec4, *mut ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -7549,8 +6394,7 @@ pub unsafe fn ImRect_ToVec4(a0: *mut ImVec4, a1: *mut ImRect) {
 #[inline]
 pub unsafe fn ImRect_Translate(self_: *mut ImRect, d: ImVec2) {
     static PROC: Proc = Proc::new(c"ImRect_Translate");
-    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_, d) }
 }
 
@@ -7582,8 +6426,7 @@ pub unsafe fn ImRect_destroy(self_: *mut ImRect) {
 #[inline]
 pub unsafe fn ImVec1_ImVec1_Float(_x: f32) -> *mut ImVec1 {
     static PROC: Proc = Proc::new(c"ImVec1_ImVec1_Float");
-    let func: unsafe extern "C" fn(f32) -> *mut ImVec1 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32) -> *mut ImVec1 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_x) }
 }
 
@@ -7607,8 +6450,7 @@ pub unsafe fn ImVec1_destroy(self_: *mut ImVec1) {
 #[inline]
 pub unsafe fn ImVec2_ImVec2_Float(_x: f32, _y: f32) -> *mut ImVec2 {
     static PROC: Proc = Proc::new(c"ImVec2_ImVec2_Float");
-    let func: unsafe extern "C" fn(f32, f32) -> *mut ImVec2 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32) -> *mut ImVec2 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_x, _y) }
 }
 
@@ -7640,8 +6482,7 @@ pub unsafe fn ImVec2ih_ImVec2ih_Nil() -> *mut ImVec2ih {
 #[inline]
 pub unsafe fn ImVec2ih_ImVec2ih_Vec2(rhs: ImVec2) -> *mut ImVec2ih {
     static PROC: Proc = Proc::new(c"ImVec2ih_ImVec2ih_Vec2");
-    let func: unsafe extern "C" fn(ImVec2) -> *mut ImVec2ih =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2) -> *mut ImVec2ih = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(rhs) }
 }
 
@@ -7649,8 +6490,7 @@ pub unsafe fn ImVec2ih_ImVec2ih_Vec2(rhs: ImVec2) -> *mut ImVec2ih {
 #[inline]
 pub unsafe fn ImVec2ih_ImVec2ih_short(_x: i16, _y: i16) -> *mut ImVec2ih {
     static PROC: Proc = Proc::new(c"ImVec2ih_ImVec2ih_short");
-    let func: unsafe extern "C" fn(i16, i16) -> *mut ImVec2ih =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i16, i16) -> *mut ImVec2ih = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_x, _y) }
 }
 
@@ -7666,8 +6506,7 @@ pub unsafe fn ImVec2ih_destroy(self_: *mut ImVec2ih) {
 #[inline]
 pub unsafe fn ImVec4_ImVec4_Float(_x: f32, _y: f32, _z: f32, _w: f32) -> *mut ImVec4 {
     static PROC: Proc = Proc::new(c"ImVec4_ImVec4_Float");
-    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImVec4 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> *mut ImVec4 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(_x, _y, _z, _w) }
 }
 
@@ -7691,8 +6530,7 @@ pub unsafe fn ImVec4_destroy(self_: *mut ImVec4) {
 #[inline]
 pub unsafe fn ImVector_ImWchar_Init(p: *mut ImVector_ImWchar) {
     static PROC: Proc = Proc::new(c"ImVector_ImWchar_Init");
-    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(p) }
 }
 
@@ -7700,8 +6538,7 @@ pub unsafe fn ImVector_ImWchar_Init(p: *mut ImVector_ImWchar) {
 #[inline]
 pub unsafe fn ImVector_ImWchar_UnInit(p: *mut ImVector_ImWchar) {
     static PROC: Proc = Proc::new(c"ImVector_ImWchar_UnInit");
-    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(p) }
 }
 
@@ -7709,8 +6546,7 @@ pub unsafe fn ImVector_ImWchar_UnInit(p: *mut ImVector_ImWchar) {
 #[inline]
 pub unsafe fn ImVector_ImWchar_create() -> *mut ImVector_ImWchar {
     static PROC: Proc = Proc::new(c"ImVector_ImWchar_create");
-    let func: unsafe extern "C" fn() -> *mut ImVector_ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImVector_ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -7718,20 +6554,15 @@ pub unsafe fn ImVector_ImWchar_create() -> *mut ImVector_ImWchar {
 #[inline]
 pub unsafe fn ImVector_ImWchar_destroy(self_: *mut ImVector_ImWchar) {
     static PROC: Proc = Proc::new(c"ImVector_ImWchar_destroy");
-    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVector_ImWchar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(self_) }
 }
 
 /// `igAcceptDragDropPayload`
 #[inline]
-pub unsafe fn igAcceptDragDropPayload(
-    type_: *const c_char,
-    flags: ImGuiDragDropFlags,
-) -> *const ImGuiPayload {
+pub unsafe fn igAcceptDragDropPayload(type_: *const c_char, flags: ImGuiDragDropFlags) -> *const ImGuiPayload {
     static PROC: Proc = Proc::new(c"igAcceptDragDropPayload");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiDragDropFlags) -> *const ImGuiPayload =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDragDropFlags) -> *const ImGuiPayload = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(type_, flags) }
 }
 
@@ -7745,26 +6576,17 @@ pub unsafe fn igActivateItemByID(id: ImGuiID) {
 
 /// `igAddContextHook`
 #[inline]
-pub unsafe fn igAddContextHook(
-    context: *mut ImGuiContext,
-    hook: *const ImGuiContextHook,
-) -> ImGuiID {
+pub unsafe fn igAddContextHook(context: *mut ImGuiContext, hook: *const ImGuiContextHook) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igAddContextHook");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *const ImGuiContextHook) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *const ImGuiContextHook) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(context, hook) }
 }
 
 /// `igAddDrawListToDrawDataEx`
 #[inline]
-pub unsafe fn igAddDrawListToDrawDataEx(
-    draw_data: *mut ImDrawData,
-    out_list: *mut ImVector_ImDrawListPtr,
-    draw_list: *mut ImDrawList,
-) {
+pub unsafe fn igAddDrawListToDrawDataEx(draw_data: *mut ImDrawData, out_list: *mut ImVector_ImDrawListPtr, draw_list: *mut ImDrawList) {
     static PROC: Proc = Proc::new(c"igAddDrawListToDrawDataEx");
-    let func: unsafe extern "C" fn(*mut ImDrawData, *mut ImVector_ImDrawListPtr, *mut ImDrawList) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawData, *mut ImVector_ImDrawListPtr, *mut ImDrawList) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_data, out_list, draw_list) }
 }
 
@@ -7772,8 +6594,7 @@ pub unsafe fn igAddDrawListToDrawDataEx(
 #[inline]
 pub unsafe fn igAddSettingsHandler(handler: *const ImGuiSettingsHandler) {
     static PROC: Proc = Proc::new(c"igAddSettingsHandler");
-    let func: unsafe extern "C" fn(*const ImGuiSettingsHandler) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiSettingsHandler) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(handler) }
 }
 
@@ -7789,22 +6610,15 @@ pub unsafe fn igAlignTextToFramePadding() {
 #[inline]
 pub unsafe fn igArrowButton(str_id: *const c_char, dir: ImGuiDir) -> bool {
     static PROC: Proc = Proc::new(c"igArrowButton");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiDir) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDir) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, dir) }
 }
 
 /// `igArrowButtonEx`
 #[inline]
-pub unsafe fn igArrowButtonEx(
-    str_id: *const c_char,
-    dir: ImGuiDir,
-    size_arg: ImVec2,
-    flags: ImGuiButtonFlags,
-) -> bool {
+pub unsafe fn igArrowButtonEx(str_id: *const c_char, dir: ImGuiDir, size_arg: ImVec2, flags: ImGuiButtonFlags) -> bool {
     static PROC: Proc = Proc::new(c"igArrowButtonEx");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiDir, ImVec2, ImGuiButtonFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDir, ImVec2, ImGuiButtonFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, dir, size_arg, flags) }
 }
 
@@ -7812,60 +6626,31 @@ pub unsafe fn igArrowButtonEx(
 #[inline]
 pub unsafe fn igBegin(name: *const c_char, p_open: *mut bool, flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBegin");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, p_open, flags) }
 }
 
 /// `igBeginChildEx`
 #[inline]
-pub unsafe fn igBeginChildEx(
-    name: *const c_char,
-    id: ImGuiID,
-    size_arg: ImVec2,
-    child_flags: ImGuiChildFlags,
-    window_flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginChildEx(name: *const c_char, id: ImGuiID, size_arg: ImVec2, child_flags: ImGuiChildFlags, window_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginChildEx");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiID,
-        ImVec2,
-        ImGuiChildFlags,
-        ImGuiWindowFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiID, ImVec2, ImGuiChildFlags, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, id, size_arg, child_flags, window_flags) }
 }
 
 /// `igBeginChild_ID`
 #[inline]
-pub unsafe fn igBeginChild_ID(
-    id: ImGuiID,
-    size: ImVec2,
-    child_flags: ImGuiChildFlags,
-    window_flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginChild_ID(id: ImGuiID, size: ImVec2, child_flags: ImGuiChildFlags, window_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginChild_ID");
-    let func: unsafe extern "C" fn(ImGuiID, ImVec2, ImGuiChildFlags, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImVec2, ImGuiChildFlags, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, size, child_flags, window_flags) }
 }
 
 /// `igBeginChild_Str`
 #[inline]
-pub unsafe fn igBeginChild_Str(
-    str_id: *const c_char,
-    size: ImVec2,
-    child_flags: ImGuiChildFlags,
-    window_flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginChild_Str(str_id: *const c_char, size: ImVec2, child_flags: ImGuiChildFlags, window_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginChild_Str");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImVec2,
-        ImGuiChildFlags,
-        ImGuiWindowFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiChildFlags, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, size, child_flags, window_flags) }
 }
 
@@ -7873,21 +6658,15 @@ pub unsafe fn igBeginChild_Str(
 #[inline]
 pub unsafe fn igBeginColumns(str_id: *const c_char, count: i32, flags: ImGuiOldColumnFlags) {
     static PROC: Proc = Proc::new(c"igBeginColumns");
-    let func: unsafe extern "C" fn(*const c_char, i32, ImGuiOldColumnFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, i32, ImGuiOldColumnFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, count, flags) }
 }
 
 /// `igBeginCombo`
 #[inline]
-pub unsafe fn igBeginCombo(
-    label: *const c_char,
-    preview_value: *const c_char,
-    flags: ImGuiComboFlags,
-) -> bool {
+pub unsafe fn igBeginCombo(label: *const c_char, preview_value: *const c_char, flags: ImGuiComboFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginCombo");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiComboFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiComboFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, preview_value, flags) }
 }
 
@@ -7895,8 +6674,7 @@ pub unsafe fn igBeginCombo(
 #[inline]
 pub unsafe fn igBeginComboPopup(popup_id: ImGuiID, bb: ImRect, flags: ImGuiComboFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginComboPopup");
-    let func: unsafe extern "C" fn(ImGuiID, ImRect, ImGuiComboFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImRect, ImGuiComboFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(popup_id, bb, flags) }
 }
 
@@ -7944,8 +6722,7 @@ pub unsafe fn igBeginDockableDragDropTarget(window: *mut ImGuiWindow) {
 #[inline]
 pub unsafe fn igBeginDocked(window: *mut ImGuiWindow, p_open: *mut bool) {
     static PROC: Proc = Proc::new(c"igBeginDocked");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, p_open) }
 }
 
@@ -7953,8 +6730,7 @@ pub unsafe fn igBeginDocked(window: *mut ImGuiWindow, p_open: *mut bool) {
 #[inline]
 pub unsafe fn igBeginDragDropSource(flags: ImGuiDragDropFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginDragDropSource");
-    let func: unsafe extern "C" fn(ImGuiDragDropFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDragDropFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -7970,8 +6746,7 @@ pub unsafe fn igBeginDragDropTarget() -> bool {
 #[inline]
 pub unsafe fn igBeginDragDropTargetCustom(bb: ImRect, id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igBeginDragDropTargetCustom");
-    let func: unsafe extern "C" fn(ImRect, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id) }
 }
 
@@ -7995,8 +6770,7 @@ pub unsafe fn igBeginItemTooltip() -> bool {
 #[inline]
 pub unsafe fn igBeginListBox(label: *const c_char, size: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igBeginListBox");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, size) }
 }
 
@@ -8012,8 +6786,7 @@ pub unsafe fn igBeginMainMenuBar() -> bool {
 #[inline]
 pub unsafe fn igBeginMenu(label: *const c_char, enabled: bool) -> bool {
     static PROC: Proc = Proc::new(c"igBeginMenu");
-    let func: unsafe extern "C" fn(*const c_char, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, enabled) }
 }
 
@@ -8029,8 +6802,7 @@ pub unsafe fn igBeginMenuBar() -> bool {
 #[inline]
 pub unsafe fn igBeginMenuEx(label: *const c_char, icon: *const c_char, enabled: bool) -> bool {
     static PROC: Proc = Proc::new(c"igBeginMenuEx");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, icon, enabled) }
 }
 
@@ -8038,8 +6810,7 @@ pub unsafe fn igBeginMenuEx(label: *const c_char, icon: *const c_char, enabled: 
 #[inline]
 pub unsafe fn igBeginPopup(str_id: *const c_char, flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopup");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, flags) }
 }
 
@@ -8047,8 +6818,7 @@ pub unsafe fn igBeginPopup(str_id: *const c_char, flags: ImGuiWindowFlags) -> bo
 #[inline]
 pub unsafe fn igBeginPopupContextItem(str_id: *const c_char, popup_flags: ImGuiPopupFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopupContextItem");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, popup_flags) }
 }
 
@@ -8056,20 +6826,15 @@ pub unsafe fn igBeginPopupContextItem(str_id: *const c_char, popup_flags: ImGuiP
 #[inline]
 pub unsafe fn igBeginPopupContextVoid(str_id: *const c_char, popup_flags: ImGuiPopupFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopupContextVoid");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, popup_flags) }
 }
 
 /// `igBeginPopupContextWindow`
 #[inline]
-pub unsafe fn igBeginPopupContextWindow(
-    str_id: *const c_char,
-    popup_flags: ImGuiPopupFlags,
-) -> bool {
+pub unsafe fn igBeginPopupContextWindow(str_id: *const c_char, popup_flags: ImGuiPopupFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopupContextWindow");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, popup_flags) }
 }
 
@@ -8077,21 +6842,15 @@ pub unsafe fn igBeginPopupContextWindow(
 #[inline]
 pub unsafe fn igBeginPopupEx(id: ImGuiID, extra_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopupEx");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, extra_flags) }
 }
 
 /// `igBeginPopupModal`
 #[inline]
-pub unsafe fn igBeginPopupModal(
-    name: *const c_char,
-    p_open: *mut bool,
-    flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginPopupModal(name: *const c_char, p_open: *mut bool, flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginPopupModal");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, p_open, flags) }
 }
 
@@ -8099,71 +6858,39 @@ pub unsafe fn igBeginPopupModal(
 #[inline]
 pub unsafe fn igBeginTabBar(str_id: *const c_char, flags: ImGuiTabBarFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTabBar");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiTabBarFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTabBarFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, flags) }
 }
 
 /// `igBeginTabBarEx`
 #[inline]
-pub unsafe fn igBeginTabBarEx(
-    tab_bar: *mut ImGuiTabBar,
-    bb: ImRect,
-    flags: ImGuiTabBarFlags,
-) -> bool {
+pub unsafe fn igBeginTabBarEx(tab_bar: *mut ImGuiTabBar, bb: ImRect, flags: ImGuiTabBarFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTabBarEx");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImRect, ImGuiTabBarFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImRect, ImGuiTabBarFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, bb, flags) }
 }
 
 /// `igBeginTabItem`
 #[inline]
-pub unsafe fn igBeginTabItem(
-    label: *const c_char,
-    p_open: *mut bool,
-    flags: ImGuiTabItemFlags,
-) -> bool {
+pub unsafe fn igBeginTabItem(label: *const c_char, p_open: *mut bool, flags: ImGuiTabItemFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTabItem");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiTabItemFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiTabItemFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, p_open, flags) }
 }
 
 /// `igBeginTable`
 #[inline]
-pub unsafe fn igBeginTable(
-    str_id: *const c_char,
-    column: i32,
-    flags: ImGuiTableFlags,
-    outer_size: ImVec2,
-    inner_width: f32,
-) -> bool {
+pub unsafe fn igBeginTable(str_id: *const c_char, column: i32, flags: ImGuiTableFlags, outer_size: ImVec2, inner_width: f32) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTable");
-    let func: unsafe extern "C" fn(*const c_char, i32, ImGuiTableFlags, ImVec2, f32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, i32, ImGuiTableFlags, ImVec2, f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, column, flags, outer_size, inner_width) }
 }
 
 /// `igBeginTableEx`
 #[inline]
-pub unsafe fn igBeginTableEx(
-    name: *const c_char,
-    id: ImGuiID,
-    columns_count: i32,
-    flags: ImGuiTableFlags,
-    outer_size: ImVec2,
-    inner_width: f32,
-) -> bool {
+pub unsafe fn igBeginTableEx(name: *const c_char, id: ImGuiID, columns_count: i32, flags: ImGuiTableFlags, outer_size: ImVec2, inner_width: f32) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTableEx");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiID,
-        i32,
-        ImGuiTableFlags,
-        ImVec2,
-        f32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiID, i32, ImGuiTableFlags, ImVec2, f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, id, columns_count, flags, outer_size, inner_width) }
 }
 
@@ -8177,13 +6904,9 @@ pub unsafe fn igBeginTooltip() -> bool {
 
 /// `igBeginTooltipEx`
 #[inline]
-pub unsafe fn igBeginTooltipEx(
-    tooltip_flags: ImGuiTooltipFlags,
-    extra_window_flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginTooltipEx(tooltip_flags: ImGuiTooltipFlags, extra_window_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginTooltipEx");
-    let func: unsafe extern "C" fn(ImGuiTooltipFlags, ImGuiWindowFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiTooltipFlags, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tooltip_flags, extra_window_flags) }
 }
 
@@ -8197,21 +6920,9 @@ pub unsafe fn igBeginTooltipHidden() -> bool {
 
 /// `igBeginViewportSideBar`
 #[inline]
-pub unsafe fn igBeginViewportSideBar(
-    name: *const c_char,
-    viewport: *mut ImGuiViewport,
-    dir: ImGuiDir,
-    size: f32,
-    window_flags: ImGuiWindowFlags,
-) -> bool {
+pub unsafe fn igBeginViewportSideBar(name: *const c_char, viewport: *mut ImGuiViewport, dir: ImGuiDir, size: f32, window_flags: ImGuiWindowFlags) -> bool {
     static PROC: Proc = Proc::new(c"igBeginViewportSideBar");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut ImGuiViewport,
-        ImGuiDir,
-        f32,
-        ImGuiWindowFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut ImGuiViewport, ImGuiDir, f32, ImGuiWindowFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, viewport, dir, size, window_flags) }
 }
 
@@ -8225,13 +6936,9 @@ pub unsafe fn igBringWindowToDisplayBack(window: *mut ImGuiWindow) {
 
 /// `igBringWindowToDisplayBehind`
 #[inline]
-pub unsafe fn igBringWindowToDisplayBehind(
-    window: *mut ImGuiWindow,
-    above_window: *mut ImGuiWindow,
-) {
+pub unsafe fn igBringWindowToDisplayBehind(window: *mut ImGuiWindow, above_window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igBringWindowToDisplayBehind");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, above_window) }
 }
 
@@ -8263,8 +6970,7 @@ pub unsafe fn igBullet() {
 #[inline]
 pub unsafe fn igBulletTextV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igBulletTextV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -8272,28 +6978,15 @@ pub unsafe fn igBulletTextV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igButton(label: *const c_char, size: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igButton");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, size) }
 }
 
 /// `igButtonBehavior`
 #[inline]
-pub unsafe fn igButtonBehavior(
-    bb: ImRect,
-    id: ImGuiID,
-    out_hovered: *mut bool,
-    out_held: *mut bool,
-    flags: ImGuiButtonFlags,
-) -> bool {
+pub unsafe fn igButtonBehavior(bb: ImRect, id: ImGuiID, out_hovered: *mut bool, out_held: *mut bool, flags: ImGuiButtonFlags) -> bool {
     static PROC: Proc = Proc::new(c"igButtonBehavior");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        *mut bool,
-        *mut bool,
-        ImGuiButtonFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, *mut bool, *mut bool, ImGuiButtonFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, out_hovered, out_held, flags) }
 }
 
@@ -8301,8 +6994,7 @@ pub unsafe fn igButtonBehavior(
 #[inline]
 pub unsafe fn igButtonEx(label: *const c_char, size_arg: ImVec2, flags: ImGuiButtonFlags) -> bool {
     static PROC: Proc = Proc::new(c"igButtonEx");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiButtonFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiButtonFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, size_arg, flags) }
 }
 
@@ -8310,8 +7002,7 @@ pub unsafe fn igButtonEx(label: *const c_char, size_arg: ImVec2, flags: ImGuiBut
 #[inline]
 pub unsafe fn igCalcItemSize(a0: *mut ImVec2, a1: ImVec2, a2: f32, a3: f32) {
     static PROC: Proc = Proc::new(c"igCalcItemSize");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -8325,43 +7016,25 @@ pub unsafe fn igCalcItemWidth() -> f32 {
 
 /// `igCalcRoundingFlagsForRectInRect`
 #[inline]
-pub unsafe fn igCalcRoundingFlagsForRectInRect(
-    r_in: ImRect,
-    r_outer: ImRect,
-    threshold: f32,
-) -> ImDrawFlags {
+pub unsafe fn igCalcRoundingFlagsForRectInRect(r_in: ImRect, r_outer: ImRect, threshold: f32) -> ImDrawFlags {
     static PROC: Proc = Proc::new(c"igCalcRoundingFlagsForRectInRect");
-    let func: unsafe extern "C" fn(ImRect, ImRect, f32) -> ImDrawFlags =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImRect, f32) -> ImDrawFlags = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(r_in, r_outer, threshold) }
 }
 
 /// `igCalcTextSize`
 #[inline]
-pub unsafe fn igCalcTextSize(
-    a0: *mut ImVec2,
-    a1: *const c_char,
-    a2: *const c_char,
-    a3: bool,
-    a4: f32,
-) {
+pub unsafe fn igCalcTextSize(a0: *mut ImVec2, a1: *const c_char, a2: *const c_char, a3: bool, a4: f32) {
     static PROC: Proc = Proc::new(c"igCalcTextSize");
-    let func: unsafe extern "C" fn(*mut ImVec2, *const c_char, *const c_char, bool, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *const c_char, *const c_char, bool, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4) }
 }
 
 /// `igCalcTypematicRepeatAmount`
 #[inline]
-pub unsafe fn igCalcTypematicRepeatAmount(
-    t0: f32,
-    t1: f32,
-    repeat_delay: f32,
-    repeat_rate: f32,
-) -> i32 {
+pub unsafe fn igCalcTypematicRepeatAmount(t0: f32, t1: f32, repeat_delay: f32, repeat_rate: f32) -> i32 {
     static PROC: Proc = Proc::new(c"igCalcTypematicRepeatAmount");
-    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, f32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(t0, t1, repeat_delay, repeat_rate) }
 }
 
@@ -8369,8 +7042,7 @@ pub unsafe fn igCalcTypematicRepeatAmount(
 #[inline]
 pub unsafe fn igCalcWindowNextAutoFitSize(a0: *mut ImVec2, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igCalcWindowNextAutoFitSize");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -8378,8 +7050,7 @@ pub unsafe fn igCalcWindowNextAutoFitSize(a0: *mut ImVec2, a1: *mut ImGuiWindow)
 #[inline]
 pub unsafe fn igCalcWrapWidthForPos(pos: ImVec2, wrap_pos_x: f32) -> f32 {
     static PROC: Proc = Proc::new(c"igCalcWrapWidthForPos");
-    let func: unsafe extern "C" fn(ImVec2, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos, wrap_pos_x) }
 }
 
@@ -8387,8 +7058,7 @@ pub unsafe fn igCalcWrapWidthForPos(pos: ImVec2, wrap_pos_x: f32) -> f32 {
 #[inline]
 pub unsafe fn igCallContextHooks(context: *mut ImGuiContext, type_: ImGuiContextHookType) {
     static PROC: Proc = Proc::new(c"igCallContextHooks");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiContextHookType) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiContextHookType) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(context, type_) }
 }
 
@@ -8396,60 +7066,39 @@ pub unsafe fn igCallContextHooks(context: *mut ImGuiContext, type_: ImGuiContext
 #[inline]
 pub unsafe fn igCheckbox(label: *const c_char, v: *mut bool) -> bool {
     static PROC: Proc = Proc::new(c"igCheckbox");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v) }
 }
 
 /// `igCheckboxFlags_IntPtr`
 #[inline]
-pub unsafe fn igCheckboxFlags_IntPtr(
-    label: *const c_char,
-    flags: *mut i32,
-    flags_value: i32,
-) -> bool {
+pub unsafe fn igCheckboxFlags_IntPtr(label: *const c_char, flags: *mut i32, flags_value: i32) -> bool {
     static PROC: Proc = Proc::new(c"igCheckboxFlags_IntPtr");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags, flags_value) }
 }
 
 /// `igCheckboxFlags_S64Ptr`
 #[inline]
-pub unsafe fn igCheckboxFlags_S64Ptr(
-    label: *const c_char,
-    flags: *mut ImS64,
-    flags_value: ImS64,
-) -> bool {
+pub unsafe fn igCheckboxFlags_S64Ptr(label: *const c_char, flags: *mut ImS64, flags_value: ImS64) -> bool {
     static PROC: Proc = Proc::new(c"igCheckboxFlags_S64Ptr");
-    let func: unsafe extern "C" fn(*const c_char, *mut ImS64, ImS64) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut ImS64, ImS64) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags, flags_value) }
 }
 
 /// `igCheckboxFlags_U64Ptr`
 #[inline]
-pub unsafe fn igCheckboxFlags_U64Ptr(
-    label: *const c_char,
-    flags: *mut ImU64,
-    flags_value: ImU64,
-) -> bool {
+pub unsafe fn igCheckboxFlags_U64Ptr(label: *const c_char, flags: *mut ImU64, flags_value: ImU64) -> bool {
     static PROC: Proc = Proc::new(c"igCheckboxFlags_U64Ptr");
-    let func: unsafe extern "C" fn(*const c_char, *mut ImU64, ImU64) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut ImU64, ImU64) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags, flags_value) }
 }
 
 /// `igCheckboxFlags_UintPtr`
 #[inline]
-pub unsafe fn igCheckboxFlags_UintPtr(
-    label: *const c_char,
-    flags: *mut u32,
-    flags_value: u32,
-) -> bool {
+pub unsafe fn igCheckboxFlags_UintPtr(label: *const c_char, flags: *mut u32, flags_value: u32) -> bool {
     static PROC: Proc = Proc::new(c"igCheckboxFlags_UintPtr");
-    let func: unsafe extern "C" fn(*const c_char, *mut u32, u32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut u32, u32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags, flags_value) }
 }
 
@@ -8489,8 +7138,7 @@ pub unsafe fn igClearWindowSettings(name: *const c_char) {
 #[inline]
 pub unsafe fn igCloseButton(id: ImGuiID, pos: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igCloseButton");
-    let func: unsafe extern "C" fn(ImGuiID, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, pos) }
 }
 
@@ -8520,13 +7168,9 @@ pub unsafe fn igClosePopupsExceptModals() {
 
 /// `igClosePopupsOverWindow`
 #[inline]
-pub unsafe fn igClosePopupsOverWindow(
-    ref_window: *mut ImGuiWindow,
-    restore_focus_to_window_under_popup: bool,
-) {
+pub unsafe fn igClosePopupsOverWindow(ref_window: *mut ImGuiWindow, restore_focus_to_window_under_popup: bool) {
     static PROC: Proc = Proc::new(c"igClosePopupsOverWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ref_window, restore_focus_to_window_under_popup) }
 }
 
@@ -8534,47 +7178,31 @@ pub unsafe fn igClosePopupsOverWindow(
 #[inline]
 pub unsafe fn igCollapseButton(id: ImGuiID, pos: ImVec2, dock_node: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"igCollapseButton");
-    let func: unsafe extern "C" fn(ImGuiID, ImVec2, *mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImVec2, *mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, pos, dock_node) }
 }
 
 /// `igCollapsingHeader_BoolPtr`
 #[inline]
-pub unsafe fn igCollapsingHeader_BoolPtr(
-    label: *const c_char,
-    p_visible: *mut bool,
-    flags: ImGuiTreeNodeFlags,
-) -> bool {
+pub unsafe fn igCollapsingHeader_BoolPtr(label: *const c_char, p_visible: *mut bool, flags: ImGuiTreeNodeFlags) -> bool {
     static PROC: Proc = Proc::new(c"igCollapsingHeader_BoolPtr");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiTreeNodeFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiTreeNodeFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, p_visible, flags) }
 }
 
 /// `igCollapsingHeader_TreeNodeFlags`
 #[inline]
-pub unsafe fn igCollapsingHeader_TreeNodeFlags(
-    label: *const c_char,
-    flags: ImGuiTreeNodeFlags,
-) -> bool {
+pub unsafe fn igCollapsingHeader_TreeNodeFlags(label: *const c_char, flags: ImGuiTreeNodeFlags) -> bool {
     static PROC: Proc = Proc::new(c"igCollapsingHeader_TreeNodeFlags");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiTreeNodeFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTreeNodeFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags) }
 }
 
 /// `igColorButton`
 #[inline]
-pub unsafe fn igColorButton(
-    desc_id: *const c_char,
-    col: ImVec4,
-    flags: ImGuiColorEditFlags,
-    size: ImVec2,
-) -> bool {
+pub unsafe fn igColorButton(desc_id: *const c_char, col: ImVec4, flags: ImGuiColorEditFlags, size: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igColorButton");
-    let func: unsafe extern "C" fn(*const c_char, ImVec4, ImGuiColorEditFlags, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec4, ImGuiColorEditFlags, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(desc_id, col, flags, size) }
 }
 
@@ -8588,33 +7216,17 @@ pub unsafe fn igColorConvertFloat4ToU32(in_: ImVec4) -> ImU32 {
 
 /// `igColorConvertHSVtoRGB`
 #[inline]
-pub unsafe fn igColorConvertHSVtoRGB(
-    h: f32,
-    s: f32,
-    v: f32,
-    out_r: *mut f32,
-    out_g: *mut f32,
-    out_b: *mut f32,
-) {
+pub unsafe fn igColorConvertHSVtoRGB(h: f32, s: f32, v: f32, out_r: *mut f32, out_g: *mut f32, out_b: *mut f32) {
     static PROC: Proc = Proc::new(c"igColorConvertHSVtoRGB");
-    let func: unsafe extern "C" fn(f32, f32, f32, *mut f32, *mut f32, *mut f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, *mut f32, *mut f32, *mut f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(h, s, v, out_r, out_g, out_b) }
 }
 
 /// `igColorConvertRGBtoHSV`
 #[inline]
-pub unsafe fn igColorConvertRGBtoHSV(
-    r: f32,
-    g: f32,
-    b: f32,
-    out_h: *mut f32,
-    out_s: *mut f32,
-    out_v: *mut f32,
-) {
+pub unsafe fn igColorConvertRGBtoHSV(r: f32, g: f32, b: f32, out_h: *mut f32, out_s: *mut f32, out_v: *mut f32) {
     static PROC: Proc = Proc::new(c"igColorConvertRGBtoHSV");
-    let func: unsafe extern "C" fn(f32, f32, f32, *mut f32, *mut f32, *mut f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32, *mut f32, *mut f32, *mut f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(r, g, b, out_h, out_s, out_v) }
 }
 
@@ -8622,34 +7234,23 @@ pub unsafe fn igColorConvertRGBtoHSV(
 #[inline]
 pub unsafe fn igColorConvertU32ToFloat4(a0: *mut ImVec4, a1: ImU32) {
     static PROC: Proc = Proc::new(c"igColorConvertU32ToFloat4");
-    let func: unsafe extern "C" fn(*mut ImVec4, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec4, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
 /// `igColorEdit3`
 #[inline]
-pub unsafe fn igColorEdit3(
-    label: *const c_char,
-    col: *mut f32,
-    flags: ImGuiColorEditFlags,
-) -> bool {
+pub unsafe fn igColorEdit3(label: *const c_char, col: *mut f32, flags: ImGuiColorEditFlags) -> bool {
     static PROC: Proc = Proc::new(c"igColorEdit3");
-    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, col, flags) }
 }
 
 /// `igColorEdit4`
 #[inline]
-pub unsafe fn igColorEdit4(
-    label: *const c_char,
-    col: *mut f32,
-    flags: ImGuiColorEditFlags,
-) -> bool {
+pub unsafe fn igColorEdit4(label: *const c_char, col: *mut f32, flags: ImGuiColorEditFlags) -> bool {
     static PROC: Proc = Proc::new(c"igColorEdit4");
-    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, col, flags) }
 }
 
@@ -8657,39 +7258,23 @@ pub unsafe fn igColorEdit4(
 #[inline]
 pub unsafe fn igColorEditOptionsPopup(col: *const f32, flags: ImGuiColorEditFlags) {
     static PROC: Proc = Proc::new(c"igColorEditOptionsPopup");
-    let func: unsafe extern "C" fn(*const f32, ImGuiColorEditFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const f32, ImGuiColorEditFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(col, flags) }
 }
 
 /// `igColorPicker3`
 #[inline]
-pub unsafe fn igColorPicker3(
-    label: *const c_char,
-    col: *mut f32,
-    flags: ImGuiColorEditFlags,
-) -> bool {
+pub unsafe fn igColorPicker3(label: *const c_char, col: *mut f32, flags: ImGuiColorEditFlags) -> bool {
     static PROC: Proc = Proc::new(c"igColorPicker3");
-    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, col, flags) }
 }
 
 /// `igColorPicker4`
 #[inline]
-pub unsafe fn igColorPicker4(
-    label: *const c_char,
-    col: *mut f32,
-    flags: ImGuiColorEditFlags,
-    ref_col: *const f32,
-) -> bool {
+pub unsafe fn igColorPicker4(label: *const c_char, col: *mut f32, flags: ImGuiColorEditFlags, ref_col: *const f32) -> bool {
     static PROC: Proc = Proc::new(c"igColorPicker4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        ImGuiColorEditFlags,
-        *const f32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, ImGuiColorEditFlags, *const f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, col, flags, ref_col) }
 }
 
@@ -8697,8 +7282,7 @@ pub unsafe fn igColorPicker4(
 #[inline]
 pub unsafe fn igColorPickerOptionsPopup(ref_col: *const f32, flags: ImGuiColorEditFlags) {
     static PROC: Proc = Proc::new(c"igColorPickerOptionsPopup");
-    let func: unsafe extern "C" fn(*const f32, ImGuiColorEditFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const f32, ImGuiColorEditFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ref_col, flags) }
 }
 
@@ -8706,8 +7290,7 @@ pub unsafe fn igColorPickerOptionsPopup(ref_col: *const f32, flags: ImGuiColorEd
 #[inline]
 pub unsafe fn igColorTooltip(text: *const c_char, col: *const f32, flags: ImGuiColorEditFlags) {
     static PROC: Proc = Proc::new(c"igColorTooltip");
-    let func: unsafe extern "C" fn(*const c_char, *const f32, ImGuiColorEditFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const f32, ImGuiColorEditFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(text, col, flags) }
 }
 
@@ -8715,64 +7298,31 @@ pub unsafe fn igColorTooltip(text: *const c_char, col: *const f32, flags: ImGuiC
 #[inline]
 pub unsafe fn igColumns(count: i32, id: *const c_char, border: bool) {
     static PROC: Proc = Proc::new(c"igColumns");
-    let func: unsafe extern "C" fn(i32, *const c_char, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, *const c_char, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(count, id, border) }
 }
 
 /// `igCombo_FnStrPtr`
 #[inline]
-pub unsafe fn igCombo_FnStrPtr(
-    label: *const c_char,
-    current_item: *mut i32,
-    getter: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-    user_data: *mut c_void,
-    items_count: i32,
-    popup_max_height_in_items: i32,
-) -> bool {
+pub unsafe fn igCombo_FnStrPtr(label: *const c_char, current_item: *mut i32, getter: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, user_data: *mut c_void, items_count: i32, popup_max_height_in_items: i32) -> bool {
     static PROC: Proc = Proc::new(c"igCombo_FnStrPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-        *mut c_void,
-        i32,
-        i32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, *mut c_void, i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, current_item, getter, user_data, items_count, popup_max_height_in_items) }
 }
 
 /// `igCombo_Str`
 #[inline]
-pub unsafe fn igCombo_Str(
-    label: *const c_char,
-    current_item: *mut i32,
-    items_separated_by_zeros: *const c_char,
-    popup_max_height_in_items: i32,
-) -> bool {
+pub unsafe fn igCombo_Str(label: *const c_char, current_item: *mut i32, items_separated_by_zeros: *const c_char, popup_max_height_in_items: i32) -> bool {
     static PROC: Proc = Proc::new(c"igCombo_Str");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, *const c_char, i32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, *const c_char, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, current_item, items_separated_by_zeros, popup_max_height_in_items) }
 }
 
 /// `igCombo_Str_arr`
 #[inline]
-pub unsafe fn igCombo_Str_arr(
-    label: *const c_char,
-    current_item: *mut i32,
-    items: *const *const c_char,
-    items_count: i32,
-    popup_max_height_in_items: i32,
-) -> bool {
+pub unsafe fn igCombo_Str_arr(label: *const c_char, current_item: *mut i32, items: *const *const c_char, items_count: i32, popup_max_height_in_items: i32) -> bool {
     static PROC: Proc = Proc::new(c"igCombo_Str_arr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        *const *const c_char,
-        i32,
-        i32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, *const *const c_char, i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, current_item, items, items_count, popup_max_height_in_items) }
 }
 
@@ -8780,8 +7330,7 @@ pub unsafe fn igCombo_Str_arr(
 #[inline]
 pub unsafe fn igConvertSingleModFlagToKey(key: ImGuiKey) -> ImGuiKey {
     static PROC: Proc = Proc::new(c"igConvertSingleModFlagToKey");
-    let func: unsafe extern "C" fn(ImGuiKey) -> ImGuiKey =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey) -> ImGuiKey = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key) }
 }
 
@@ -8789,8 +7338,7 @@ pub unsafe fn igConvertSingleModFlagToKey(key: ImGuiKey) -> ImGuiKey {
 #[inline]
 pub unsafe fn igCreateContext(shared_font_atlas: *mut ImFontAtlas) -> *mut ImGuiContext {
     static PROC: Proc = Proc::new(c"igCreateContext");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *mut ImGuiContext =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas) -> *mut ImGuiContext = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(shared_font_atlas) }
 }
 
@@ -8798,94 +7346,47 @@ pub unsafe fn igCreateContext(shared_font_atlas: *mut ImFontAtlas) -> *mut ImGui
 #[inline]
 pub unsafe fn igCreateNewWindowSettings(name: *const c_char) -> *mut ImGuiWindowSettings {
     static PROC: Proc = Proc::new(c"igCreateNewWindowSettings");
-    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiWindowSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiWindowSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name) }
 }
 
 /// `igDataTypeApplyFromText`
 #[inline]
-pub unsafe fn igDataTypeApplyFromText(
-    buf: *const c_char,
-    data_type: ImGuiDataType,
-    p_data: *mut c_void,
-    format: *const c_char,
-    p_data_when_empty: *mut c_void,
-) -> bool {
+pub unsafe fn igDataTypeApplyFromText(buf: *const c_char, data_type: ImGuiDataType, p_data: *mut c_void, format: *const c_char, p_data_when_empty: *mut c_void) -> bool {
     static PROC: Proc = Proc::new(c"igDataTypeApplyFromText");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_char,
-        *mut c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, *const c_char, *mut c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(buf, data_type, p_data, format, p_data_when_empty) }
 }
 
 /// `igDataTypeApplyOp`
 #[inline]
-pub unsafe fn igDataTypeApplyOp(
-    data_type: ImGuiDataType,
-    op: i32,
-    output: *mut c_void,
-    arg_1: *const c_void,
-    arg_2: *const c_void,
-) {
+pub unsafe fn igDataTypeApplyOp(data_type: ImGuiDataType, op: i32, output: *mut c_void, arg_1: *const c_void, arg_2: *const c_void) {
     static PROC: Proc = Proc::new(c"igDataTypeApplyOp");
-    let func: unsafe extern "C" fn(ImGuiDataType, i32, *mut c_void, *const c_void, *const c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDataType, i32, *mut c_void, *const c_void, *const c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data_type, op, output, arg_1, arg_2) }
 }
 
 /// `igDataTypeClamp`
 #[inline]
-pub unsafe fn igDataTypeClamp(
-    data_type: ImGuiDataType,
-    p_data: *mut c_void,
-    p_min: *const c_void,
-    p_max: *const c_void,
-) -> bool {
+pub unsafe fn igDataTypeClamp(data_type: ImGuiDataType, p_data: *mut c_void, p_min: *const c_void, p_max: *const c_void) -> bool {
     static PROC: Proc = Proc::new(c"igDataTypeClamp");
-    let func: unsafe extern "C" fn(
-        ImGuiDataType,
-        *mut c_void,
-        *const c_void,
-        *const c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDataType, *mut c_void, *const c_void, *const c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data_type, p_data, p_min, p_max) }
 }
 
 /// `igDataTypeCompare`
 #[inline]
-pub unsafe fn igDataTypeCompare(
-    data_type: ImGuiDataType,
-    arg_1: *const c_void,
-    arg_2: *const c_void,
-) -> i32 {
+pub unsafe fn igDataTypeCompare(data_type: ImGuiDataType, arg_1: *const c_void, arg_2: *const c_void) -> i32 {
     static PROC: Proc = Proc::new(c"igDataTypeCompare");
-    let func: unsafe extern "C" fn(ImGuiDataType, *const c_void, *const c_void) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDataType, *const c_void, *const c_void) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data_type, arg_1, arg_2) }
 }
 
 /// `igDataTypeFormatString`
 #[inline]
-pub unsafe fn igDataTypeFormatString(
-    buf: *mut c_char,
-    buf_size: i32,
-    data_type: ImGuiDataType,
-    p_data: *const c_void,
-    format: *const c_char,
-) -> i32 {
+pub unsafe fn igDataTypeFormatString(buf: *mut c_char, buf_size: i32, data_type: ImGuiDataType, p_data: *const c_void, format: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igDataTypeFormatString");
-    let func: unsafe extern "C" fn(
-        *mut c_char,
-        i32,
-        ImGuiDataType,
-        *const c_void,
-        *const c_char,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, i32, ImGuiDataType, *const c_void, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(buf, buf_size, data_type, p_data, format) }
 }
 
@@ -8893,46 +7394,31 @@ pub unsafe fn igDataTypeFormatString(
 #[inline]
 pub unsafe fn igDataTypeGetInfo(data_type: ImGuiDataType) -> *const ImGuiDataTypeInfo {
     static PROC: Proc = Proc::new(c"igDataTypeGetInfo");
-    let func: unsafe extern "C" fn(ImGuiDataType) -> *const ImGuiDataTypeInfo =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDataType) -> *const ImGuiDataTypeInfo = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data_type) }
 }
 
 /// `igDebugAllocHook`
 #[inline]
-pub unsafe fn igDebugAllocHook(
-    info: *mut ImGuiDebugAllocInfo,
-    frame_count: i32,
-    ptr: *mut c_void,
-    size: usize,
-) {
+pub unsafe fn igDebugAllocHook(info: *mut ImGuiDebugAllocInfo, frame_count: i32, ptr: *mut c_void, size: usize) {
     static PROC: Proc = Proc::new(c"igDebugAllocHook");
-    let func: unsafe extern "C" fn(*mut ImGuiDebugAllocInfo, i32, *mut c_void, usize) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDebugAllocInfo, i32, *mut c_void, usize) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(info, frame_count, ptr, size) }
 }
 
 /// `igDebugBreakButton`
 #[inline]
-pub unsafe fn igDebugBreakButton(
-    label: *const c_char,
-    description_of_location: *const c_char,
-) -> bool {
+pub unsafe fn igDebugBreakButton(label: *const c_char, description_of_location: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"igDebugBreakButton");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, description_of_location) }
 }
 
 /// `igDebugBreakButtonTooltip`
 #[inline]
-pub unsafe fn igDebugBreakButtonTooltip(
-    keyboard_only: bool,
-    description_of_location: *const c_char,
-) {
+pub unsafe fn igDebugBreakButtonTooltip(keyboard_only: bool, description_of_location: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugBreakButtonTooltip");
-    let func: unsafe extern "C" fn(bool, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(bool, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(keyboard_only, description_of_location) }
 }
 
@@ -8946,25 +7432,9 @@ pub unsafe fn igDebugBreakClearData() {
 
 /// `igDebugCheckVersionAndDataLayout`
 #[inline]
-pub unsafe fn igDebugCheckVersionAndDataLayout(
-    version_str: *const c_char,
-    sz_io: usize,
-    sz_style: usize,
-    sz_vec2: usize,
-    sz_vec4: usize,
-    sz_drawvert: usize,
-    sz_drawidx: usize,
-) -> bool {
+pub unsafe fn igDebugCheckVersionAndDataLayout(version_str: *const c_char, sz_io: usize, sz_style: usize, sz_vec2: usize, sz_vec4: usize, sz_drawvert: usize, sz_drawidx: usize) -> bool {
     static PROC: Proc = Proc::new(c"igDebugCheckVersionAndDataLayout");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        usize,
-        usize,
-        usize,
-        usize,
-        usize,
-        usize,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, usize, usize, usize, usize, usize, usize) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(version_str, sz_io, sz_style, sz_vec2, sz_vec4, sz_drawvert, sz_drawidx) }
 }
 
@@ -9002,15 +7472,9 @@ pub unsafe fn igDebugFlashStyleColor(idx: ImGuiCol) {
 
 /// `igDebugHookIdInfo`
 #[inline]
-pub unsafe fn igDebugHookIdInfo(
-    id: ImGuiID,
-    data_type: ImGuiDataType,
-    data_id: *const c_void,
-    data_id_end: *const c_void,
-) {
+pub unsafe fn igDebugHookIdInfo(id: ImGuiID, data_type: ImGuiDataType, data_id: *const c_void, data_id_end: *const c_void) {
     static PROC: Proc = Proc::new(c"igDebugHookIdInfo");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiDataType, *const c_void, *const c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiDataType, *const c_void, *const c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, data_type, data_id, data_id_end) }
 }
 
@@ -9042,8 +7506,7 @@ pub unsafe fn igDebugLocateItemResolveWithLastItem() {
 #[inline]
 pub unsafe fn igDebugLogV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igDebugLogV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -9051,8 +7514,7 @@ pub unsafe fn igDebugLogV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igDebugNodeColumns(columns: *mut ImGuiOldColumns) {
     static PROC: Proc = Proc::new(c"igDebugNodeColumns");
-    let func: unsafe extern "C" fn(*mut ImGuiOldColumns) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiOldColumns) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(columns) }
 }
 
@@ -9060,46 +7522,23 @@ pub unsafe fn igDebugNodeColumns(columns: *mut ImGuiOldColumns) {
 #[inline]
 pub unsafe fn igDebugNodeDockNode(node: *mut ImGuiDockNode, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeDockNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node, label) }
 }
 
 /// `igDebugNodeDrawCmdShowMeshAndBoundingBox`
 #[inline]
-pub unsafe fn igDebugNodeDrawCmdShowMeshAndBoundingBox(
-    out_draw_list: *mut ImDrawList,
-    draw_list: *const ImDrawList,
-    draw_cmd: *const ImDrawCmd,
-    show_mesh: bool,
-    show_aabb: bool,
-) {
+pub unsafe fn igDebugNodeDrawCmdShowMeshAndBoundingBox(out_draw_list: *mut ImDrawList, draw_list: *const ImDrawList, draw_cmd: *const ImDrawCmd, show_mesh: bool, show_aabb: bool) {
     static PROC: Proc = Proc::new(c"igDebugNodeDrawCmdShowMeshAndBoundingBox");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        *const ImDrawList,
-        *const ImDrawCmd,
-        bool,
-        bool,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *const ImDrawList, *const ImDrawCmd, bool, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_draw_list, draw_list, draw_cmd, show_mesh, show_aabb) }
 }
 
 /// `igDebugNodeDrawList`
 #[inline]
-pub unsafe fn igDebugNodeDrawList(
-    window: *mut ImGuiWindow,
-    viewport: *mut ImGuiViewportP,
-    draw_list: *const ImDrawList,
-    label: *const c_char,
-) {
+pub unsafe fn igDebugNodeDrawList(window: *mut ImGuiWindow, viewport: *mut ImGuiViewportP, draw_list: *const ImDrawList, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeDrawList");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiWindow,
-        *mut ImGuiViewportP,
-        *const ImDrawList,
-        *const c_char,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiViewportP, *const ImDrawList, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, viewport, draw_list, label) }
 }
 
@@ -9115,8 +7554,7 @@ pub unsafe fn igDebugNodeFont(font: *mut ImFont) {
 #[inline]
 pub unsafe fn igDebugNodeFontGlyph(font: *mut ImFont, glyph: *const ImFontGlyph) {
     static PROC: Proc = Proc::new(c"igDebugNodeFontGlyph");
-    let func: unsafe extern "C" fn(*mut ImFont, *const ImFontGlyph) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFont, *const ImFontGlyph) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(font, glyph) }
 }
 
@@ -9124,8 +7562,7 @@ pub unsafe fn igDebugNodeFontGlyph(font: *mut ImFont, glyph: *const ImFontGlyph)
 #[inline]
 pub unsafe fn igDebugNodeInputTextState(state: *mut ImGuiInputTextState) {
     static PROC: Proc = Proc::new(c"igDebugNodeInputTextState");
-    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiInputTextState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(state) }
 }
 
@@ -9133,8 +7570,7 @@ pub unsafe fn igDebugNodeInputTextState(state: *mut ImGuiInputTextState) {
 #[inline]
 pub unsafe fn igDebugNodeStorage(storage: *mut ImGuiStorage, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeStorage");
-    let func: unsafe extern "C" fn(*mut ImGuiStorage, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiStorage, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(storage, label) }
 }
 
@@ -9142,8 +7578,7 @@ pub unsafe fn igDebugNodeStorage(storage: *mut ImGuiStorage, label: *const c_cha
 #[inline]
 pub unsafe fn igDebugNodeTabBar(tab_bar: *mut ImGuiTabBar, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeTabBar");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, label) }
 }
 
@@ -9159,8 +7594,7 @@ pub unsafe fn igDebugNodeTable(table: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn igDebugNodeTableSettings(settings: *mut ImGuiTableSettings) {
     static PROC: Proc = Proc::new(c"igDebugNodeTableSettings");
-    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableSettings) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(settings) }
 }
 
@@ -9168,8 +7602,7 @@ pub unsafe fn igDebugNodeTableSettings(settings: *mut ImGuiTableSettings) {
 #[inline]
 pub unsafe fn igDebugNodeTypingSelectState(state: *mut ImGuiTypingSelectState) {
     static PROC: Proc = Proc::new(c"igDebugNodeTypingSelectState");
-    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectState) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(state) }
 }
 
@@ -9177,8 +7610,7 @@ pub unsafe fn igDebugNodeTypingSelectState(state: *mut ImGuiTypingSelectState) {
 #[inline]
 pub unsafe fn igDebugNodeViewport(viewport: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"igDebugNodeViewport");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport) }
 }
 
@@ -9186,8 +7618,7 @@ pub unsafe fn igDebugNodeViewport(viewport: *mut ImGuiViewportP) {
 #[inline]
 pub unsafe fn igDebugNodeWindow(window: *mut ImGuiWindow, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, label) }
 }
 
@@ -9195,8 +7626,7 @@ pub unsafe fn igDebugNodeWindow(window: *mut ImGuiWindow, label: *const c_char) 
 #[inline]
 pub unsafe fn igDebugNodeWindowSettings(settings: *mut ImGuiWindowSettings) {
     static PROC: Proc = Proc::new(c"igDebugNodeWindowSettings");
-    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindowSettings) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(settings) }
 }
 
@@ -9204,21 +7634,15 @@ pub unsafe fn igDebugNodeWindowSettings(settings: *mut ImGuiWindowSettings) {
 #[inline]
 pub unsafe fn igDebugNodeWindowsList(windows: *mut ImVector_ImGuiWindowPtr, label: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugNodeWindowsList");
-    let func: unsafe extern "C" fn(*mut ImVector_ImGuiWindowPtr, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVector_ImGuiWindowPtr, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(windows, label) }
 }
 
 /// `igDebugNodeWindowsListByBeginStackParent`
 #[inline]
-pub unsafe fn igDebugNodeWindowsListByBeginStackParent(
-    windows: *mut *mut ImGuiWindow,
-    windows_size: i32,
-    parent_in_begin_stack: *mut ImGuiWindow,
-) {
+pub unsafe fn igDebugNodeWindowsListByBeginStackParent(windows: *mut *mut ImGuiWindow, windows_size: i32, parent_in_begin_stack: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igDebugNodeWindowsListByBeginStackParent");
-    let func: unsafe extern "C" fn(*mut *mut ImGuiWindow, i32, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut *mut ImGuiWindow, i32, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(windows, windows_size, parent_in_begin_stack) }
 }
 
@@ -9232,14 +7656,9 @@ pub unsafe fn igDebugRenderKeyboardPreview(draw_list: *mut ImDrawList) {
 
 /// `igDebugRenderViewportThumbnail`
 #[inline]
-pub unsafe fn igDebugRenderViewportThumbnail(
-    draw_list: *mut ImDrawList,
-    viewport: *mut ImGuiViewportP,
-    bb: ImRect,
-) {
+pub unsafe fn igDebugRenderViewportThumbnail(draw_list: *mut ImDrawList, viewport: *mut ImGuiViewportP, bb: ImRect) {
     static PROC: Proc = Proc::new(c"igDebugRenderViewportThumbnail");
-    let func: unsafe extern "C" fn(*mut ImDrawList, *mut ImGuiViewportP, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, *mut ImGuiViewportP, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, viewport, bb) }
 }
 
@@ -9261,13 +7680,9 @@ pub unsafe fn igDebugTextEncoding(text: *const c_char) {
 
 /// `igDebugTextUnformattedWithLocateItem`
 #[inline]
-pub unsafe fn igDebugTextUnformattedWithLocateItem(
-    line_begin: *const c_char,
-    line_end: *const c_char,
-) {
+pub unsafe fn igDebugTextUnformattedWithLocateItem(line_begin: *const c_char, line_end: *const c_char) {
     static PROC: Proc = Proc::new(c"igDebugTextUnformattedWithLocateItem");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(line_begin, line_end) }
 }
 
@@ -9283,8 +7698,7 @@ pub unsafe fn igDestroyContext(ctx: *mut ImGuiContext) {
 #[inline]
 pub unsafe fn igDestroyPlatformWindow(viewport: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"igDestroyPlatformWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport) }
 }
 
@@ -9300,34 +7714,23 @@ pub unsafe fn igDestroyPlatformWindows() {
 #[inline]
 pub unsafe fn igDockBuilderAddNode(node_id: ImGuiID, flags: ImGuiDockNodeFlags) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockBuilderAddNode");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiDockNodeFlags) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiDockNodeFlags) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node_id, flags) }
 }
 
 /// `igDockBuilderCopyDockSpace`
 #[inline]
-pub unsafe fn igDockBuilderCopyDockSpace(
-    src_dockspace_id: ImGuiID,
-    dst_dockspace_id: ImGuiID,
-    in_window_remap_pairs: *mut ImVector_const_charPtr,
-) {
+pub unsafe fn igDockBuilderCopyDockSpace(src_dockspace_id: ImGuiID, dst_dockspace_id: ImGuiID, in_window_remap_pairs: *mut ImVector_const_charPtr) {
     static PROC: Proc = Proc::new(c"igDockBuilderCopyDockSpace");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiID, *mut ImVector_const_charPtr) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiID, *mut ImVector_const_charPtr) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(src_dockspace_id, dst_dockspace_id, in_window_remap_pairs) }
 }
 
 /// `igDockBuilderCopyNode`
 #[inline]
-pub unsafe fn igDockBuilderCopyNode(
-    src_node_id: ImGuiID,
-    dst_node_id: ImGuiID,
-    out_node_remap_pairs: *mut ImVector_ImGuiID,
-) {
+pub unsafe fn igDockBuilderCopyNode(src_node_id: ImGuiID, dst_node_id: ImGuiID, out_node_remap_pairs: *mut ImVector_ImGuiID) {
     static PROC: Proc = Proc::new(c"igDockBuilderCopyNode");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiID, *mut ImVector_ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiID, *mut ImVector_ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(src_node_id, dst_node_id, out_node_remap_pairs) }
 }
 
@@ -9335,8 +7738,7 @@ pub unsafe fn igDockBuilderCopyNode(
 #[inline]
 pub unsafe fn igDockBuilderCopyWindowSettings(src_name: *const c_char, dst_name: *const c_char) {
     static PROC: Proc = Proc::new(c"igDockBuilderCopyWindowSettings");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(src_name, dst_name) }
 }
 
@@ -9344,8 +7746,7 @@ pub unsafe fn igDockBuilderCopyWindowSettings(src_name: *const c_char, dst_name:
 #[inline]
 pub unsafe fn igDockBuilderDockWindow(window_name: *const c_char, node_id: ImGuiID) {
     static PROC: Proc = Proc::new(c"igDockBuilderDockWindow");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window_name, node_id) }
 }
 
@@ -9361,8 +7762,7 @@ pub unsafe fn igDockBuilderFinish(node_id: ImGuiID) {
 #[inline]
 pub unsafe fn igDockBuilderGetCentralNode(node_id: ImGuiID) -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"igDockBuilderGetCentralNode");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node_id) }
 }
 
@@ -9370,8 +7770,7 @@ pub unsafe fn igDockBuilderGetCentralNode(node_id: ImGuiID) -> *mut ImGuiDockNod
 #[inline]
 pub unsafe fn igDockBuilderGetNode(node_id: ImGuiID) -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"igDockBuilderGetNode");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node_id) }
 }
 
@@ -9417,55 +7816,25 @@ pub unsafe fn igDockBuilderSetNodeSize(node_id: ImGuiID, size: ImVec2) {
 
 /// `igDockBuilderSplitNode`
 #[inline]
-pub unsafe fn igDockBuilderSplitNode(
-    node_id: ImGuiID,
-    split_dir: ImGuiDir,
-    size_ratio_for_node_at_dir: f32,
-    out_id_at_dir: *mut ImGuiID,
-    out_id_at_opposite_dir: *mut ImGuiID,
-) -> ImGuiID {
+pub unsafe fn igDockBuilderSplitNode(node_id: ImGuiID, split_dir: ImGuiDir, size_ratio_for_node_at_dir: f32, out_id_at_dir: *mut ImGuiID, out_id_at_opposite_dir: *mut ImGuiID) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockBuilderSplitNode");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiDir, f32, *mut ImGuiID, *mut ImGuiID) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
-    unsafe {
-        func(node_id, split_dir, size_ratio_for_node_at_dir, out_id_at_dir, out_id_at_opposite_dir)
-    }
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiDir, f32, *mut ImGuiID, *mut ImGuiID) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
+    unsafe { func(node_id, split_dir, size_ratio_for_node_at_dir, out_id_at_dir, out_id_at_opposite_dir) }
 }
 
 /// `igDockContextCalcDropPosForDocking`
 #[inline]
-pub unsafe fn igDockContextCalcDropPosForDocking(
-    a0: *mut ImGuiWindow,
-    a1: *mut ImGuiDockNode,
-    a2: *mut ImGuiWindow,
-    a3: *mut ImGuiDockNode,
-    a4: ImGuiDir,
-    a5: bool,
-    a6: *mut ImVec2,
-) -> bool {
+pub unsafe fn igDockContextCalcDropPosForDocking(a0: *mut ImGuiWindow, a1: *mut ImGuiDockNode, a2: *mut ImGuiWindow, a3: *mut ImGuiDockNode, a4: ImGuiDir, a5: bool, a6: *mut ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igDockContextCalcDropPosForDocking");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiWindow,
-        *mut ImGuiDockNode,
-        *mut ImGuiWindow,
-        *mut ImGuiDockNode,
-        ImGuiDir,
-        bool,
-        *mut ImVec2,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiDockNode, *mut ImGuiWindow, *mut ImGuiDockNode, ImGuiDir, bool, *mut ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igDockContextClearNodes`
 #[inline]
-pub unsafe fn igDockContextClearNodes(
-    ctx: *mut ImGuiContext,
-    root_id: ImGuiID,
-    clear_settings_refs: bool,
-) {
+pub unsafe fn igDockContextClearNodes(ctx: *mut ImGuiContext, root_id: ImGuiID, clear_settings_refs: bool) {
     static PROC: Proc = Proc::new(c"igDockContextClearNodes");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, root_id, clear_settings_refs) }
 }
 
@@ -9481,8 +7850,7 @@ pub unsafe fn igDockContextEndFrame(ctx: *mut ImGuiContext) {
 #[inline]
 pub unsafe fn igDockContextFindNodeByID(ctx: *mut ImGuiContext, id: ImGuiID) -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"igDockContextFindNodeByID");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID) -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID) -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, id) }
 }
 
@@ -9490,8 +7858,7 @@ pub unsafe fn igDockContextFindNodeByID(ctx: *mut ImGuiContext, id: ImGuiID) -> 
 #[inline]
 pub unsafe fn igDockContextGenNodeID(ctx: *mut ImGuiContext) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockContextGenNodeID");
-    let func: unsafe extern "C" fn(*mut ImGuiContext) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx) }
 }
 
@@ -9523,45 +7890,23 @@ pub unsafe fn igDockContextNewFrameUpdateUndocking(ctx: *mut ImGuiContext) {
 #[inline]
 pub unsafe fn igDockContextProcessUndockNode(ctx: *mut ImGuiContext, node: *mut ImGuiDockNode) {
     static PROC: Proc = Proc::new(c"igDockContextProcessUndockNode");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, node) }
 }
 
 /// `igDockContextProcessUndockWindow`
 #[inline]
-pub unsafe fn igDockContextProcessUndockWindow(
-    ctx: *mut ImGuiContext,
-    window: *mut ImGuiWindow,
-    clear_persistent_docking_ref: bool,
-) {
+pub unsafe fn igDockContextProcessUndockWindow(ctx: *mut ImGuiContext, window: *mut ImGuiWindow, clear_persistent_docking_ref: bool) {
     static PROC: Proc = Proc::new(c"igDockContextProcessUndockWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiWindow, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiWindow, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, window, clear_persistent_docking_ref) }
 }
 
 /// `igDockContextQueueDock`
 #[inline]
-pub unsafe fn igDockContextQueueDock(
-    ctx: *mut ImGuiContext,
-    target: *mut ImGuiWindow,
-    target_node: *mut ImGuiDockNode,
-    payload: *mut ImGuiWindow,
-    split_dir: ImGuiDir,
-    split_ratio: f32,
-    split_outer: bool,
-) {
+pub unsafe fn igDockContextQueueDock(ctx: *mut ImGuiContext, target: *mut ImGuiWindow, target_node: *mut ImGuiDockNode, payload: *mut ImGuiWindow, split_dir: ImGuiDir, split_ratio: f32, split_outer: bool) {
     static PROC: Proc = Proc::new(c"igDockContextQueueDock");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiContext,
-        *mut ImGuiWindow,
-        *mut ImGuiDockNode,
-        *mut ImGuiWindow,
-        ImGuiDir,
-        f32,
-        bool,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiWindow, *mut ImGuiDockNode, *mut ImGuiWindow, ImGuiDir, f32, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, target, target_node, payload, split_dir, split_ratio, split_outer) }
 }
 
@@ -9569,8 +7914,7 @@ pub unsafe fn igDockContextQueueDock(
 #[inline]
 pub unsafe fn igDockContextQueueUndockNode(ctx: *mut ImGuiContext, node: *mut ImGuiDockNode) {
     static PROC: Proc = Proc::new(c"igDockContextQueueUndockNode");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, node) }
 }
 
@@ -9578,8 +7922,7 @@ pub unsafe fn igDockContextQueueUndockNode(ctx: *mut ImGuiContext, node: *mut Im
 #[inline]
 pub unsafe fn igDockContextQueueUndockWindow(ctx: *mut ImGuiContext, window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igDockContextQueueUndockWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, window) }
 }
 
@@ -9603,8 +7946,7 @@ pub unsafe fn igDockContextShutdown(ctx: *mut ImGuiContext) {
 #[inline]
 pub unsafe fn igDockNodeBeginAmendTabBar(node: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"igDockNodeBeginAmendTabBar");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node) }
 }
 
@@ -9620,8 +7962,7 @@ pub unsafe fn igDockNodeEndAmendTabBar() {
 #[inline]
 pub unsafe fn igDockNodeGetDepth(node: *const ImGuiDockNode) -> i32 {
     static PROC: Proc = Proc::new(c"igDockNodeGetDepth");
-    let func: unsafe extern "C" fn(*const ImGuiDockNode) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiDockNode) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node) }
 }
 
@@ -9629,8 +7970,7 @@ pub unsafe fn igDockNodeGetDepth(node: *const ImGuiDockNode) -> i32 {
 #[inline]
 pub unsafe fn igDockNodeGetRootNode(node: *mut ImGuiDockNode) -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"igDockNodeGetRootNode");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode) -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node) }
 }
 
@@ -9638,397 +7978,143 @@ pub unsafe fn igDockNodeGetRootNode(node: *mut ImGuiDockNode) -> *mut ImGuiDockN
 #[inline]
 pub unsafe fn igDockNodeGetWindowMenuButtonId(node: *const ImGuiDockNode) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockNodeGetWindowMenuButtonId");
-    let func: unsafe extern "C" fn(*const ImGuiDockNode) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiDockNode) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node) }
 }
 
 /// `igDockNodeIsInHierarchyOf`
 #[inline]
-pub unsafe fn igDockNodeIsInHierarchyOf(
-    node: *mut ImGuiDockNode,
-    parent: *mut ImGuiDockNode,
-) -> bool {
+pub unsafe fn igDockNodeIsInHierarchyOf(node: *mut ImGuiDockNode, parent: *mut ImGuiDockNode) -> bool {
     static PROC: Proc = Proc::new(c"igDockNodeIsInHierarchyOf");
-    let func: unsafe extern "C" fn(*mut ImGuiDockNode, *mut ImGuiDockNode) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiDockNode, *mut ImGuiDockNode) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(node, parent) }
 }
 
 /// `igDockNodeWindowMenuHandler_Default`
 #[inline]
-pub unsafe fn igDockNodeWindowMenuHandler_Default(
-    ctx: *mut ImGuiContext,
-    node: *mut ImGuiDockNode,
-    tab_bar: *mut ImGuiTabBar,
-) {
+pub unsafe fn igDockNodeWindowMenuHandler_Default(ctx: *mut ImGuiContext, node: *mut ImGuiDockNode, tab_bar: *mut ImGuiTabBar) {
     static PROC: Proc = Proc::new(c"igDockNodeWindowMenuHandler_Default");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode, *mut ImGuiTabBar) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, *mut ImGuiDockNode, *mut ImGuiTabBar) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, node, tab_bar) }
 }
 
 /// `igDockSpace`
 #[inline]
-pub unsafe fn igDockSpace(
-    dockspace_id: ImGuiID,
-    size: ImVec2,
-    flags: ImGuiDockNodeFlags,
-    window_class: *const ImGuiWindowClass,
-) -> ImGuiID {
+pub unsafe fn igDockSpace(dockspace_id: ImGuiID, size: ImVec2, flags: ImGuiDockNodeFlags, window_class: *const ImGuiWindowClass) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockSpace");
-    let func: unsafe extern "C" fn(
-        ImGuiID,
-        ImVec2,
-        ImGuiDockNodeFlags,
-        *const ImGuiWindowClass,
-    ) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImVec2, ImGuiDockNodeFlags, *const ImGuiWindowClass) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(dockspace_id, size, flags, window_class) }
 }
 
 /// `igDockSpaceOverViewport`
 #[inline]
-pub unsafe fn igDockSpaceOverViewport(
-    dockspace_id: ImGuiID,
-    viewport: *const ImGuiViewport,
-    flags: ImGuiDockNodeFlags,
-    window_class: *const ImGuiWindowClass,
-) -> ImGuiID {
+pub unsafe fn igDockSpaceOverViewport(dockspace_id: ImGuiID, viewport: *const ImGuiViewport, flags: ImGuiDockNodeFlags, window_class: *const ImGuiWindowClass) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igDockSpaceOverViewport");
-    let func: unsafe extern "C" fn(
-        ImGuiID,
-        *const ImGuiViewport,
-        ImGuiDockNodeFlags,
-        *const ImGuiWindowClass,
-    ) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, *const ImGuiViewport, ImGuiDockNodeFlags, *const ImGuiWindowClass) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(dockspace_id, viewport, flags, window_class) }
 }
 
 /// `igDragBehavior`
 #[inline]
-pub unsafe fn igDragBehavior(
-    id: ImGuiID,
-    data_type: ImGuiDataType,
-    p_v: *mut c_void,
-    v_speed: f32,
-    p_min: *const c_void,
-    p_max: *const c_void,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragBehavior(id: ImGuiID, data_type: ImGuiDataType, p_v: *mut c_void, v_speed: f32, p_min: *const c_void, p_max: *const c_void, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragBehavior");
-    let func: unsafe extern "C" fn(
-        ImGuiID,
-        ImGuiDataType,
-        *mut c_void,
-        f32,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiDataType, *mut c_void, f32, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, data_type, p_v, v_speed, p_min, p_max, format, flags) }
 }
 
 /// `igDragFloat`
 #[inline]
-pub unsafe fn igDragFloat(
-    label: *const c_char,
-    v: *mut f32,
-    v_speed: f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragFloat(label: *const c_char, v: *mut f32, v_speed: f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragFloat");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragFloat2`
 #[inline]
-pub unsafe fn igDragFloat2(
-    label: *const c_char,
-    v: *mut f32,
-    v_speed: f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragFloat2(label: *const c_char, v: *mut f32, v_speed: f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragFloat2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragFloat3`
 #[inline]
-pub unsafe fn igDragFloat3(
-    label: *const c_char,
-    v: *mut f32,
-    v_speed: f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragFloat3(label: *const c_char, v: *mut f32, v_speed: f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragFloat3");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragFloat4`
 #[inline]
-pub unsafe fn igDragFloat4(
-    label: *const c_char,
-    v: *mut f32,
-    v_speed: f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragFloat4(label: *const c_char, v: *mut f32, v_speed: f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragFloat4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragFloatRange2`
 #[inline]
-pub unsafe fn igDragFloatRange2(
-    a0: *const c_char,
-    a1: *mut f32,
-    a2: *mut f32,
-    a3: f32,
-    a4: f32,
-    a5: f32,
-    a6: *const c_char,
-    a7: *const c_char,
-    a8: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragFloatRange2(a0: *const c_char, a1: *mut f32, a2: *mut f32, a3: f32, a4: f32, a5: f32, a6: *const c_char, a7: *const c_char, a8: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragFloatRange2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        *const c_char,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, *mut f32, f32, f32, f32, *const c_char, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `igDragInt`
 #[inline]
-pub unsafe fn igDragInt(
-    label: *const c_char,
-    v: *mut i32,
-    v_speed: f32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragInt(label: *const c_char, v: *mut i32, v_speed: f32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragInt");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        f32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, f32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragInt2`
 #[inline]
-pub unsafe fn igDragInt2(
-    label: *const c_char,
-    v: *mut i32,
-    v_speed: f32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragInt2(label: *const c_char, v: *mut i32, v_speed: f32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragInt2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        f32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, f32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragInt3`
 #[inline]
-pub unsafe fn igDragInt3(
-    label: *const c_char,
-    v: *mut i32,
-    v_speed: f32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragInt3(label: *const c_char, v: *mut i32, v_speed: f32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragInt3");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        f32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, f32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragInt4`
 #[inline]
-pub unsafe fn igDragInt4(
-    label: *const c_char,
-    v: *mut i32,
-    v_speed: f32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragInt4(label: *const c_char, v: *mut i32, v_speed: f32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragInt4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        f32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, f32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_speed, v_min, v_max, format, flags) }
 }
 
 /// `igDragIntRange2`
 #[inline]
-pub unsafe fn igDragIntRange2(
-    a0: *const c_char,
-    a1: *mut i32,
-    a2: *mut i32,
-    a3: f32,
-    a4: i32,
-    a5: i32,
-    a6: *const c_char,
-    a7: *const c_char,
-    a8: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragIntRange2(a0: *const c_char, a1: *mut i32, a2: *mut i32, a3: f32, a4: i32, a5: i32, a6: *const c_char, a7: *const c_char, a8: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragIntRange2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        *mut i32,
-        f32,
-        i32,
-        i32,
-        *const c_char,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, *mut i32, f32, i32, i32, *const c_char, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `igDragScalar`
 #[inline]
-pub unsafe fn igDragScalar(
-    a0: *const c_char,
-    a1: ImGuiDataType,
-    a2: *mut c_void,
-    a3: f32,
-    a4: *const c_void,
-    a5: *const c_void,
-    a6: *const c_char,
-    a7: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragScalar(a0: *const c_char, a1: ImGuiDataType, a2: *mut c_void, a3: f32, a4: *const c_void, a5: *const c_void, a6: *const c_char, a7: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragScalar");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        f32,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, f32, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
 /// `igDragScalarN`
 #[inline]
-pub unsafe fn igDragScalarN(
-    a0: *const c_char,
-    a1: ImGuiDataType,
-    a2: *mut c_void,
-    a3: i32,
-    a4: f32,
-    a5: *const c_void,
-    a6: *const c_void,
-    a7: *const c_char,
-    a8: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igDragScalarN(a0: *const c_char, a1: ImGuiDataType, a2: *mut c_void, a3: i32, a4: f32, a5: *const c_void, a6: *const c_void, a7: *const c_char, a8: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igDragScalarN");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        i32,
-        f32,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, i32, f32, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
@@ -10202,25 +8288,17 @@ pub unsafe fn igEndTooltip() {
 
 /// `igErrorCheckEndFrameRecover`
 #[inline]
-pub unsafe fn igErrorCheckEndFrameRecover(
-    log_callback: ImGuiErrorLogCallback,
-    user_data: *mut c_void,
-) {
+pub unsafe fn igErrorCheckEndFrameRecover(log_callback: ImGuiErrorLogCallback, user_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"igErrorCheckEndFrameRecover");
-    let func: unsafe extern "C" fn(ImGuiErrorLogCallback, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiErrorLogCallback, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(log_callback, user_data) }
 }
 
 /// `igErrorCheckEndWindowRecover`
 #[inline]
-pub unsafe fn igErrorCheckEndWindowRecover(
-    log_callback: ImGuiErrorLogCallback,
-    user_data: *mut c_void,
-) {
+pub unsafe fn igErrorCheckEndWindowRecover(log_callback: ImGuiErrorLogCallback, user_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"igErrorCheckEndWindowRecover");
-    let func: unsafe extern "C" fn(ImGuiErrorLogCallback, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiErrorLogCallback, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(log_callback, user_data) }
 }
 
@@ -10236,32 +8314,15 @@ pub unsafe fn igErrorCheckUsingSetCursorPosToExtendParentBoundaries() {
 #[inline]
 pub unsafe fn igFindBestWindowPosForPopup(a0: *mut ImVec2, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igFindBestWindowPosForPopup");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
 /// `igFindBestWindowPosForPopupEx`
 #[inline]
-pub unsafe fn igFindBestWindowPosForPopupEx(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: *mut ImGuiDir,
-    a4: ImRect,
-    a5: ImRect,
-    a6: ImGuiPopupPositionPolicy,
-) {
+pub unsafe fn igFindBestWindowPosForPopupEx(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: *mut ImGuiDir, a4: ImRect, a5: ImRect, a6: ImGuiPopupPositionPolicy) {
     static PROC: Proc = Proc::new(c"igFindBestWindowPosForPopupEx");
-    let func: unsafe extern "C" fn(
-        *mut ImVec2,
-        ImVec2,
-        ImVec2,
-        *mut ImGuiDir,
-        ImRect,
-        ImRect,
-        ImGuiPopupPositionPolicy,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, *mut ImGuiDir, ImRect, ImRect, ImGuiPopupPositionPolicy) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
@@ -10269,60 +8330,39 @@ pub unsafe fn igFindBestWindowPosForPopupEx(
 #[inline]
 pub unsafe fn igFindBlockingModal(window: *mut ImGuiWindow) -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igFindBlockingModal");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
 /// `igFindBottomMostVisibleWindowWithinBeginStack`
 #[inline]
-pub unsafe fn igFindBottomMostVisibleWindowWithinBeginStack(
-    window: *mut ImGuiWindow,
-) -> *mut ImGuiWindow {
+pub unsafe fn igFindBottomMostVisibleWindowWithinBeginStack(window: *mut ImGuiWindow) -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igFindBottomMostVisibleWindowWithinBeginStack");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
 /// `igFindHoveredViewportFromPlatformWindowStack`
 #[inline]
-pub unsafe fn igFindHoveredViewportFromPlatformWindowStack(
-    mouse_platform_pos: ImVec2,
-) -> *mut ImGuiViewportP {
+pub unsafe fn igFindHoveredViewportFromPlatformWindowStack(mouse_platform_pos: ImVec2) -> *mut ImGuiViewportP {
     static PROC: Proc = Proc::new(c"igFindHoveredViewportFromPlatformWindowStack");
-    let func: unsafe extern "C" fn(ImVec2) -> *mut ImGuiViewportP =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2) -> *mut ImGuiViewportP = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(mouse_platform_pos) }
 }
 
 /// `igFindHoveredWindowEx`
 #[inline]
-pub unsafe fn igFindHoveredWindowEx(
-    pos: ImVec2,
-    find_first_and_in_any_viewport: bool,
-    out_hovered_window: *mut *mut ImGuiWindow,
-    out_hovered_window_under_moving_window: *mut *mut ImGuiWindow,
-) {
+pub unsafe fn igFindHoveredWindowEx(pos: ImVec2, find_first_and_in_any_viewport: bool, out_hovered_window: *mut *mut ImGuiWindow, out_hovered_window_under_moving_window: *mut *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igFindHoveredWindowEx");
-    let func: unsafe extern "C" fn(ImVec2, bool, *mut *mut ImGuiWindow, *mut *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
-    unsafe {
-        func(
-            pos,
-            find_first_and_in_any_viewport,
-            out_hovered_window,
-            out_hovered_window_under_moving_window,
-        )
-    }
+    let func: unsafe extern "C" fn(ImVec2, bool, *mut *mut ImGuiWindow, *mut *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
+    unsafe { func(pos, find_first_and_in_any_viewport, out_hovered_window, out_hovered_window_under_moving_window) }
 }
 
 /// `igFindOrCreateColumns`
 #[inline]
 pub unsafe fn igFindOrCreateColumns(window: *mut ImGuiWindow, id: ImGuiID) -> *mut ImGuiOldColumns {
     static PROC: Proc = Proc::new(c"igFindOrCreateColumns");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiID) -> *mut ImGuiOldColumns =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiID) -> *mut ImGuiOldColumns = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, id) }
 }
 
@@ -10330,8 +8370,7 @@ pub unsafe fn igFindOrCreateColumns(window: *mut ImGuiWindow, id: ImGuiID) -> *m
 #[inline]
 pub unsafe fn igFindRenderedTextEnd(text: *const c_char, text_end: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igFindRenderedTextEnd");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(text, text_end) }
 }
 
@@ -10339,8 +8378,7 @@ pub unsafe fn igFindRenderedTextEnd(text: *const c_char, text_end: *const c_char
 #[inline]
 pub unsafe fn igFindSettingsHandler(type_name: *const c_char) -> *mut ImGuiSettingsHandler {
     static PROC: Proc = Proc::new(c"igFindSettingsHandler");
-    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiSettingsHandler =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiSettingsHandler = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(type_name) }
 }
 
@@ -10348,8 +8386,7 @@ pub unsafe fn igFindSettingsHandler(type_name: *const c_char) -> *mut ImGuiSetti
 #[inline]
 pub unsafe fn igFindViewportByID(id: ImGuiID) -> *mut ImGuiViewport {
     static PROC: Proc = Proc::new(c"igFindViewportByID");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiViewport =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiViewport = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -10357,8 +8394,7 @@ pub unsafe fn igFindViewportByID(id: ImGuiID) -> *mut ImGuiViewport {
 #[inline]
 pub unsafe fn igFindViewportByPlatformHandle(platform_handle: *mut c_void) -> *mut ImGuiViewport {
     static PROC: Proc = Proc::new(c"igFindViewportByPlatformHandle");
-    let func: unsafe extern "C" fn(*mut c_void) -> *mut ImGuiViewport =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_void) -> *mut ImGuiViewport = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(platform_handle) }
 }
 
@@ -10366,8 +8402,7 @@ pub unsafe fn igFindViewportByPlatformHandle(platform_handle: *mut c_void) -> *m
 #[inline]
 pub unsafe fn igFindWindowByID(id: ImGuiID) -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igFindWindowByID");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -10375,8 +8410,7 @@ pub unsafe fn igFindWindowByID(id: ImGuiID) -> *mut ImGuiWindow {
 #[inline]
 pub unsafe fn igFindWindowByName(name: *const c_char) -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igFindWindowByName");
-    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name) }
 }
 
@@ -10384,8 +8418,7 @@ pub unsafe fn igFindWindowByName(name: *const c_char) -> *mut ImGuiWindow {
 #[inline]
 pub unsafe fn igFindWindowDisplayIndex(window: *mut ImGuiWindow) -> i32 {
     static PROC: Proc = Proc::new(c"igFindWindowDisplayIndex");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
@@ -10393,8 +8426,7 @@ pub unsafe fn igFindWindowDisplayIndex(window: *mut ImGuiWindow) -> i32 {
 #[inline]
 pub unsafe fn igFindWindowSettingsByID(id: ImGuiID) -> *mut ImGuiWindowSettings {
     static PROC: Proc = Proc::new(c"igFindWindowSettingsByID");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiWindowSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiWindowSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -10402,8 +8434,7 @@ pub unsafe fn igFindWindowSettingsByID(id: ImGuiID) -> *mut ImGuiWindowSettings 
 #[inline]
 pub unsafe fn igFindWindowSettingsByWindow(window: *mut ImGuiWindow) -> *mut ImGuiWindowSettings {
     static PROC: Proc = Proc::new(c"igFindWindowSettingsByWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindowSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImGuiWindowSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
@@ -10411,8 +8442,7 @@ pub unsafe fn igFindWindowSettingsByWindow(window: *mut ImGuiWindow) -> *mut ImG
 #[inline]
 pub unsafe fn igFixupKeyChord(key_chord: ImGuiKeyChord) -> ImGuiKeyChord {
     static PROC: Proc = Proc::new(c"igFixupKeyChord");
-    let func: unsafe extern "C" fn(ImGuiKeyChord) -> ImGuiKeyChord =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord) -> ImGuiKeyChord = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord) }
 }
 
@@ -10426,19 +8456,9 @@ pub unsafe fn igFocusItem() {
 
 /// `igFocusTopMostWindowUnderOne`
 #[inline]
-pub unsafe fn igFocusTopMostWindowUnderOne(
-    under_this_window: *mut ImGuiWindow,
-    ignore_window: *mut ImGuiWindow,
-    filter_viewport: *mut ImGuiViewport,
-    flags: ImGuiFocusRequestFlags,
-) {
+pub unsafe fn igFocusTopMostWindowUnderOne(under_this_window: *mut ImGuiWindow, ignore_window: *mut ImGuiWindow, filter_viewport: *mut ImGuiViewport, flags: ImGuiFocusRequestFlags) {
     static PROC: Proc = Proc::new(c"igFocusTopMostWindowUnderOne");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiWindow,
-        *mut ImGuiWindow,
-        *mut ImGuiViewport,
-        ImGuiFocusRequestFlags,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow, *mut ImGuiViewport, ImGuiFocusRequestFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(under_this_window, ignore_window, filter_viewport, flags) }
 }
 
@@ -10446,8 +8466,7 @@ pub unsafe fn igFocusTopMostWindowUnderOne(
 #[inline]
 pub unsafe fn igFocusWindow(window: *mut ImGuiWindow, flags: ImGuiFocusRequestFlags) {
     static PROC: Proc = Proc::new(c"igFocusWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiFocusRequestFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiFocusRequestFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, flags) }
 }
 
@@ -10501,17 +8520,9 @@ pub unsafe fn igGetActiveID() -> ImGuiID {
 
 /// `igGetAllocatorFunctions`
 #[inline]
-pub unsafe fn igGetAllocatorFunctions(
-    p_alloc_func: *mut ImGuiMemAllocFunc,
-    p_free_func: *mut ImGuiMemFreeFunc,
-    p_user_data: *mut *mut c_void,
-) {
+pub unsafe fn igGetAllocatorFunctions(p_alloc_func: *mut ImGuiMemAllocFunc, p_free_func: *mut ImGuiMemFreeFunc, p_user_data: *mut *mut c_void) {
     static PROC: Proc = Proc::new(c"igGetAllocatorFunctions");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiMemAllocFunc,
-        *mut ImGuiMemFreeFunc,
-        *mut *mut c_void,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiMemAllocFunc, *mut ImGuiMemFreeFunc, *mut *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(p_alloc_func, p_free_func, p_user_data) }
 }
 
@@ -10519,8 +8530,7 @@ pub unsafe fn igGetAllocatorFunctions(
 #[inline]
 pub unsafe fn igGetBackgroundDrawList_Nil() -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetBackgroundDrawList_Nil");
-    let func: unsafe extern "C" fn() -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10528,8 +8538,7 @@ pub unsafe fn igGetBackgroundDrawList_Nil() -> *mut ImDrawList {
 #[inline]
 pub unsafe fn igGetBackgroundDrawList_ViewportPtr(viewport: *mut ImGuiViewport) -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetBackgroundDrawList_ViewportPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport) }
 }
 
@@ -10545,8 +8554,7 @@ pub unsafe fn igGetClipboardText() -> *const c_char {
 #[inline]
 pub unsafe fn igGetColorU32_Col(idx: ImGuiCol, alpha_mul: f32) -> ImU32 {
     static PROC: Proc = Proc::new(c"igGetColorU32_Col");
-    let func: unsafe extern "C" fn(ImGuiCol, f32) -> ImU32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiCol, f32) -> ImU32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, alpha_mul) }
 }
 
@@ -10554,8 +8562,7 @@ pub unsafe fn igGetColorU32_Col(idx: ImGuiCol, alpha_mul: f32) -> ImU32 {
 #[inline]
 pub unsafe fn igGetColorU32_U32(col: ImU32, alpha_mul: f32) -> ImU32 {
     static PROC: Proc = Proc::new(c"igGetColorU32_U32");
-    let func: unsafe extern "C" fn(ImU32, f32) -> ImU32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImU32, f32) -> ImU32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(col, alpha_mul) }
 }
 
@@ -10579,8 +8586,7 @@ pub unsafe fn igGetColumnIndex() -> i32 {
 #[inline]
 pub unsafe fn igGetColumnNormFromOffset(columns: *const ImGuiOldColumns, offset: f32) -> f32 {
     static PROC: Proc = Proc::new(c"igGetColumnNormFromOffset");
-    let func: unsafe extern "C" fn(*const ImGuiOldColumns, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiOldColumns, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(columns, offset) }
 }
 
@@ -10596,8 +8602,7 @@ pub unsafe fn igGetColumnOffset(column_index: i32) -> f32 {
 #[inline]
 pub unsafe fn igGetColumnOffsetFromNorm(columns: *const ImGuiOldColumns, offset_norm: f32) -> f32 {
     static PROC: Proc = Proc::new(c"igGetColumnOffsetFromNorm");
-    let func: unsafe extern "C" fn(*const ImGuiOldColumns, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiOldColumns, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(columns, offset_norm) }
 }
 
@@ -10621,8 +8626,7 @@ pub unsafe fn igGetColumnsCount() -> i32 {
 #[inline]
 pub unsafe fn igGetColumnsID(str_id: *const c_char, count: i32) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetColumnsID");
-    let func: unsafe extern "C" fn(*const c_char, i32) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, i32) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, count) }
 }
 
@@ -10654,8 +8658,7 @@ pub unsafe fn igGetContentRegionMaxAbs(a0: *mut ImVec2) {
 #[inline]
 pub unsafe fn igGetCurrentContext() -> *mut ImGuiContext {
     static PROC: Proc = Proc::new(c"igGetCurrentContext");
-    let func: unsafe extern "C" fn() -> *mut ImGuiContext =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiContext = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10671,8 +8674,7 @@ pub unsafe fn igGetCurrentFocusScope() -> ImGuiID {
 #[inline]
 pub unsafe fn igGetCurrentTabBar() -> *mut ImGuiTabBar {
     static PROC: Proc = Proc::new(c"igGetCurrentTabBar");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTabBar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTabBar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10680,8 +8682,7 @@ pub unsafe fn igGetCurrentTabBar() -> *mut ImGuiTabBar {
 #[inline]
 pub unsafe fn igGetCurrentTable() -> *mut ImGuiTable {
     static PROC: Proc = Proc::new(c"igGetCurrentTable");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTable =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTable = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10689,8 +8690,7 @@ pub unsafe fn igGetCurrentTable() -> *mut ImGuiTable {
 #[inline]
 pub unsafe fn igGetCurrentWindow() -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igGetCurrentWindow");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10698,8 +8698,7 @@ pub unsafe fn igGetCurrentWindow() -> *mut ImGuiWindow {
 #[inline]
 pub unsafe fn igGetCurrentWindowRead() -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igGetCurrentWindowRead");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10755,8 +8754,7 @@ pub unsafe fn igGetDefaultFont() -> *mut ImFont {
 #[inline]
 pub unsafe fn igGetDragDropPayload() -> *const ImGuiPayload {
     static PROC: Proc = Proc::new(c"igGetDragDropPayload");
-    let func: unsafe extern "C" fn() -> *const ImGuiPayload =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *const ImGuiPayload = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10764,8 +8762,7 @@ pub unsafe fn igGetDragDropPayload() -> *const ImGuiPayload {
 #[inline]
 pub unsafe fn igGetDrawData() -> *mut ImDrawData {
     static PROC: Proc = Proc::new(c"igGetDrawData");
-    let func: unsafe extern "C" fn() -> *mut ImDrawData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10773,8 +8770,7 @@ pub unsafe fn igGetDrawData() -> *mut ImDrawData {
 #[inline]
 pub unsafe fn igGetDrawListSharedData() -> *mut ImDrawListSharedData {
     static PROC: Proc = Proc::new(c"igGetDrawListSharedData");
-    let func: unsafe extern "C" fn() -> *mut ImDrawListSharedData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawListSharedData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10814,8 +8810,7 @@ pub unsafe fn igGetFontTexUvWhitePixel(a0: *mut ImVec2) {
 #[inline]
 pub unsafe fn igGetForegroundDrawList_Nil() -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetForegroundDrawList_Nil");
-    let func: unsafe extern "C" fn() -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10823,8 +8818,7 @@ pub unsafe fn igGetForegroundDrawList_Nil() -> *mut ImDrawList {
 #[inline]
 pub unsafe fn igGetForegroundDrawList_ViewportPtr(viewport: *mut ImGuiViewport) -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetForegroundDrawList_ViewportPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport) }
 }
 
@@ -10832,8 +8826,7 @@ pub unsafe fn igGetForegroundDrawList_ViewportPtr(viewport: *mut ImGuiViewport) 
 #[inline]
 pub unsafe fn igGetForegroundDrawList_WindowPtr(window: *mut ImGuiWindow) -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetForegroundDrawList_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
@@ -10873,21 +8866,15 @@ pub unsafe fn igGetHoveredID() -> ImGuiID {
 #[inline]
 pub unsafe fn igGetIDWithSeed_Int(n: i32, seed: ImGuiID) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetIDWithSeed_Int");
-    let func: unsafe extern "C" fn(i32, ImGuiID) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, ImGuiID) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(n, seed) }
 }
 
 /// `igGetIDWithSeed_Str`
 #[inline]
-pub unsafe fn igGetIDWithSeed_Str(
-    str_id_begin: *const c_char,
-    str_id_end: *const c_char,
-    seed: ImGuiID,
-) -> ImGuiID {
+pub unsafe fn igGetIDWithSeed_Str(str_id_begin: *const c_char, str_id_end: *const c_char, seed: ImGuiID) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetIDWithSeed_Str");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiID) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiID) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id_begin, str_id_end, seed) }
 }
 
@@ -10895,8 +8882,7 @@ pub unsafe fn igGetIDWithSeed_Str(
 #[inline]
 pub unsafe fn igGetID_Ptr(ptr_id: *const c_void) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetID_Ptr");
-    let func: unsafe extern "C" fn(*const c_void) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_void) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ptr_id) }
 }
 
@@ -10904,8 +8890,7 @@ pub unsafe fn igGetID_Ptr(ptr_id: *const c_void) -> ImGuiID {
 #[inline]
 pub unsafe fn igGetID_Str(str_id: *const c_char) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetID_Str");
-    let func: unsafe extern "C" fn(*const c_char) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id) }
 }
 
@@ -10913,8 +8898,7 @@ pub unsafe fn igGetID_Str(str_id: *const c_char) -> ImGuiID {
 #[inline]
 pub unsafe fn igGetID_StrStr(str_id_begin: *const c_char, str_id_end: *const c_char) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetID_StrStr");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id_begin, str_id_end) }
 }
 
@@ -10930,8 +8914,7 @@ pub unsafe fn igGetIO() -> *mut ImGuiIO {
 #[inline]
 pub unsafe fn igGetInputTextState(id: ImGuiID) -> *mut ImGuiInputTextState {
     static PROC: Proc = Proc::new(c"igGetInputTextState");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiInputTextState =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiInputTextState = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -10939,8 +8922,7 @@ pub unsafe fn igGetInputTextState(id: ImGuiID) -> *mut ImGuiInputTextState {
 #[inline]
 pub unsafe fn igGetItemFlags() -> ImGuiItemFlags {
     static PROC: Proc = Proc::new(c"igGetItemFlags");
-    let func: unsafe extern "C" fn() -> ImGuiItemFlags =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> ImGuiItemFlags = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10980,8 +8962,7 @@ pub unsafe fn igGetItemRectSize(a0: *mut ImVec2) {
 #[inline]
 pub unsafe fn igGetItemStatusFlags() -> ImGuiItemStatusFlags {
     static PROC: Proc = Proc::new(c"igGetItemStatusFlags");
-    let func: unsafe extern "C" fn() -> ImGuiItemStatusFlags =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> ImGuiItemStatusFlags = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -10989,8 +8970,7 @@ pub unsafe fn igGetItemStatusFlags() -> ImGuiItemStatusFlags {
 #[inline]
 pub unsafe fn igGetKeyChordName(key_chord: ImGuiKeyChord) -> *const c_char {
     static PROC: Proc = Proc::new(c"igGetKeyChordName");
-    let func: unsafe extern "C" fn(ImGuiKeyChord) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord) }
 }
 
@@ -10998,8 +8978,7 @@ pub unsafe fn igGetKeyChordName(key_chord: ImGuiKeyChord) -> *const c_char {
 #[inline]
 pub unsafe fn igGetKeyData_ContextPtr(ctx: *mut ImGuiContext, key: ImGuiKey) -> *mut ImGuiKeyData {
     static PROC: Proc = Proc::new(c"igGetKeyData_ContextPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiKey) -> *mut ImGuiKeyData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiKey) -> *mut ImGuiKeyData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, key) }
 }
 
@@ -11007,23 +8986,15 @@ pub unsafe fn igGetKeyData_ContextPtr(ctx: *mut ImGuiContext, key: ImGuiKey) -> 
 #[inline]
 pub unsafe fn igGetKeyData_Key(key: ImGuiKey) -> *mut ImGuiKeyData {
     static PROC: Proc = Proc::new(c"igGetKeyData_Key");
-    let func: unsafe extern "C" fn(ImGuiKey) -> *mut ImGuiKeyData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey) -> *mut ImGuiKeyData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key) }
 }
 
 /// `igGetKeyMagnitude2d`
 #[inline]
-pub unsafe fn igGetKeyMagnitude2d(
-    a0: *mut ImVec2,
-    a1: ImGuiKey,
-    a2: ImGuiKey,
-    a3: ImGuiKey,
-    a4: ImGuiKey,
-) {
+pub unsafe fn igGetKeyMagnitude2d(a0: *mut ImVec2, a1: ImGuiKey, a2: ImGuiKey, a3: ImGuiKey, a4: ImGuiKey) {
     static PROC: Proc = Proc::new(c"igGetKeyMagnitude2d");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImGuiKey, ImGuiKey, ImGuiKey, ImGuiKey) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImGuiKey, ImGuiKey, ImGuiKey, ImGuiKey) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4) }
 }
 
@@ -11031,8 +9002,7 @@ pub unsafe fn igGetKeyMagnitude2d(
 #[inline]
 pub unsafe fn igGetKeyName(key: ImGuiKey) -> *const c_char {
     static PROC: Proc = Proc::new(c"igGetKeyName");
-    let func: unsafe extern "C" fn(ImGuiKey) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key) }
 }
 
@@ -11040,8 +9010,7 @@ pub unsafe fn igGetKeyName(key: ImGuiKey) -> *const c_char {
 #[inline]
 pub unsafe fn igGetKeyOwner(key: ImGuiKey) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetKeyOwner");
-    let func: unsafe extern "C" fn(ImGuiKey) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key) }
 }
 
@@ -11049,8 +9018,7 @@ pub unsafe fn igGetKeyOwner(key: ImGuiKey) -> ImGuiID {
 #[inline]
 pub unsafe fn igGetKeyOwnerData(ctx: *mut ImGuiContext, key: ImGuiKey) -> *mut ImGuiKeyOwnerData {
     static PROC: Proc = Proc::new(c"igGetKeyOwnerData");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiKey) -> *mut ImGuiKeyOwnerData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiKey) -> *mut ImGuiKeyOwnerData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ctx, key) }
 }
 
@@ -11058,8 +9026,7 @@ pub unsafe fn igGetKeyOwnerData(ctx: *mut ImGuiContext, key: ImGuiKey) -> *mut I
 #[inline]
 pub unsafe fn igGetKeyPressedAmount(key: ImGuiKey, repeat_delay: f32, rate: f32) -> i32 {
     static PROC: Proc = Proc::new(c"igGetKeyPressedAmount");
-    let func: unsafe extern "C" fn(ImGuiKey, f32, f32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, f32, f32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, repeat_delay, rate) }
 }
 
@@ -11067,8 +9034,7 @@ pub unsafe fn igGetKeyPressedAmount(key: ImGuiKey, repeat_delay: f32, rate: f32)
 #[inline]
 pub unsafe fn igGetMainViewport() -> *mut ImGuiViewport {
     static PROC: Proc = Proc::new(c"igGetMainViewport");
-    let func: unsafe extern "C" fn() -> *mut ImGuiViewport =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiViewport = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11076,8 +9042,7 @@ pub unsafe fn igGetMainViewport() -> *mut ImGuiViewport {
 #[inline]
 pub unsafe fn igGetMouseClickedCount(button: ImGuiMouseButton) -> i32 {
     static PROC: Proc = Proc::new(c"igGetMouseClickedCount");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button) }
 }
 
@@ -11085,8 +9050,7 @@ pub unsafe fn igGetMouseClickedCount(button: ImGuiMouseButton) -> i32 {
 #[inline]
 pub unsafe fn igGetMouseCursor() -> ImGuiMouseCursor {
     static PROC: Proc = Proc::new(c"igGetMouseCursor");
-    let func: unsafe extern "C" fn() -> ImGuiMouseCursor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> ImGuiMouseCursor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11094,8 +9058,7 @@ pub unsafe fn igGetMouseCursor() -> ImGuiMouseCursor {
 #[inline]
 pub unsafe fn igGetMouseDragDelta(a0: *mut ImVec2, a1: ImGuiMouseButton, a2: f32) {
     static PROC: Proc = Proc::new(c"igGetMouseDragDelta");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImGuiMouseButton, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImGuiMouseButton, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -11127,8 +9090,7 @@ pub unsafe fn igGetNavTweakPressedAmount(axis: ImGuiAxis) -> f32 {
 #[inline]
 pub unsafe fn igGetPlatformIO() -> *mut ImGuiPlatformIO {
     static PROC: Proc = Proc::new(c"igGetPlatformIO");
-    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformIO =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiPlatformIO = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11136,8 +9098,7 @@ pub unsafe fn igGetPlatformIO() -> *mut ImGuiPlatformIO {
 #[inline]
 pub unsafe fn igGetPopupAllowedExtentRect(a0: *mut ImRect, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igGetPopupAllowedExtentRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -11177,8 +9138,7 @@ pub unsafe fn igGetScrollY() -> f32 {
 #[inline]
 pub unsafe fn igGetShortcutRoutingData(key_chord: ImGuiKeyChord) -> *mut ImGuiKeyRoutingData {
     static PROC: Proc = Proc::new(c"igGetShortcutRoutingData");
-    let func: unsafe extern "C" fn(ImGuiKeyChord) -> *mut ImGuiKeyRoutingData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord) -> *mut ImGuiKeyRoutingData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord) }
 }
 
@@ -11186,8 +9146,7 @@ pub unsafe fn igGetShortcutRoutingData(key_chord: ImGuiKeyChord) -> *mut ImGuiKe
 #[inline]
 pub unsafe fn igGetStateStorage() -> *mut ImGuiStorage {
     static PROC: Proc = Proc::new(c"igGetStateStorage");
-    let func: unsafe extern "C" fn() -> *mut ImGuiStorage =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiStorage = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11195,8 +9154,7 @@ pub unsafe fn igGetStateStorage() -> *mut ImGuiStorage {
 #[inline]
 pub unsafe fn igGetStyle() -> *mut ImGuiStyle {
     static PROC: Proc = Proc::new(c"igGetStyle");
-    let func: unsafe extern "C" fn() -> *mut ImGuiStyle =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiStyle = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11204,8 +9162,7 @@ pub unsafe fn igGetStyle() -> *mut ImGuiStyle {
 #[inline]
 pub unsafe fn igGetStyleColorName(idx: ImGuiCol) -> *const c_char {
     static PROC: Proc = Proc::new(c"igGetStyleColorName");
-    let func: unsafe extern "C" fn(ImGuiCol) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiCol) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx) }
 }
 
@@ -11213,8 +9170,7 @@ pub unsafe fn igGetStyleColorName(idx: ImGuiCol) -> *const c_char {
 #[inline]
 pub unsafe fn igGetStyleColorVec4(idx: ImGuiCol) -> *const ImVec4 {
     static PROC: Proc = Proc::new(c"igGetStyleColorVec4");
-    let func: unsafe extern "C" fn(ImGuiCol) -> *const ImVec4 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiCol) -> *const ImVec4 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx) }
 }
 
@@ -11222,8 +9178,7 @@ pub unsafe fn igGetStyleColorVec4(idx: ImGuiCol) -> *const ImVec4 {
 #[inline]
 pub unsafe fn igGetStyleVarInfo(idx: ImGuiStyleVar) -> *const ImGuiDataVarInfo {
     static PROC: Proc = Proc::new(c"igGetStyleVarInfo");
-    let func: unsafe extern "C" fn(ImGuiStyleVar) -> *const ImGuiDataVarInfo =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar) -> *const ImGuiDataVarInfo = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx) }
 }
 
@@ -11255,8 +9210,7 @@ pub unsafe fn igGetTime() -> f64 {
 #[inline]
 pub unsafe fn igGetTopMostAndVisiblePopupModal() -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igGetTopMostAndVisiblePopupModal");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11264,8 +9218,7 @@ pub unsafe fn igGetTopMostAndVisiblePopupModal() -> *mut ImGuiWindow {
 #[inline]
 pub unsafe fn igGetTopMostPopupModal() -> *mut ImGuiWindow {
     static PROC: Proc = Proc::new(c"igGetTopMostPopupModal");
-    let func: unsafe extern "C" fn() -> *mut ImGuiWindow =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiWindow = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11279,25 +9232,17 @@ pub unsafe fn igGetTreeNodeToLabelSpacing() -> f32 {
 
 /// `igGetTypematicRepeatRate`
 #[inline]
-pub unsafe fn igGetTypematicRepeatRate(
-    flags: ImGuiInputFlags,
-    repeat_delay: *mut f32,
-    repeat_rate: *mut f32,
-) {
+pub unsafe fn igGetTypematicRepeatRate(flags: ImGuiInputFlags, repeat_delay: *mut f32, repeat_rate: *mut f32) {
     static PROC: Proc = Proc::new(c"igGetTypematicRepeatRate");
-    let func: unsafe extern "C" fn(ImGuiInputFlags, *mut f32, *mut f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiInputFlags, *mut f32, *mut f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags, repeat_delay, repeat_rate) }
 }
 
 /// `igGetTypingSelectRequest`
 #[inline]
-pub unsafe fn igGetTypingSelectRequest(
-    flags: ImGuiTypingSelectFlags,
-) -> *mut ImGuiTypingSelectRequest {
+pub unsafe fn igGetTypingSelectRequest(flags: ImGuiTypingSelectFlags) -> *mut ImGuiTypingSelectRequest {
     static PROC: Proc = Proc::new(c"igGetTypingSelectRequest");
-    let func: unsafe extern "C" fn(ImGuiTypingSelectFlags) -> *mut ImGuiTypingSelectRequest =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiTypingSelectFlags) -> *mut ImGuiTypingSelectRequest = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -11311,12 +9256,9 @@ pub unsafe fn igGetVersion() -> *const c_char {
 
 /// `igGetViewportPlatformMonitor`
 #[inline]
-pub unsafe fn igGetViewportPlatformMonitor(
-    viewport: *mut ImGuiViewport,
-) -> *const ImGuiPlatformMonitor {
+pub unsafe fn igGetViewportPlatformMonitor(viewport: *mut ImGuiViewport) -> *const ImGuiPlatformMonitor {
     static PROC: Proc = Proc::new(c"igGetViewportPlatformMonitor");
-    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *const ImGuiPlatformMonitor =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewport) -> *const ImGuiPlatformMonitor = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport) }
 }
 
@@ -11324,8 +9266,7 @@ pub unsafe fn igGetViewportPlatformMonitor(
 #[inline]
 pub unsafe fn igGetWindowAlwaysWantOwnTabBar(window: *mut ImGuiWindow) -> bool {
     static PROC: Proc = Proc::new(c"igGetWindowAlwaysWantOwnTabBar");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
@@ -11357,8 +9298,7 @@ pub unsafe fn igGetWindowDockID() -> ImGuiID {
 #[inline]
 pub unsafe fn igGetWindowDockNode() -> *mut ImGuiDockNode {
     static PROC: Proc = Proc::new(c"igGetWindowDockNode");
-    let func: unsafe extern "C" fn() -> *mut ImGuiDockNode =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiDockNode = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11374,8 +9314,7 @@ pub unsafe fn igGetWindowDpiScale() -> f32 {
 #[inline]
 pub unsafe fn igGetWindowDrawList() -> *mut ImDrawList {
     static PROC: Proc = Proc::new(c"igGetWindowDrawList");
-    let func: unsafe extern "C" fn() -> *mut ImDrawList =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImDrawList = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11399,8 +9338,7 @@ pub unsafe fn igGetWindowPos(a0: *mut ImVec2) {
 #[inline]
 pub unsafe fn igGetWindowResizeBorderID(window: *mut ImGuiWindow, dir: ImGuiDir) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetWindowResizeBorderID");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiDir) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiDir) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, dir) }
 }
 
@@ -11408,8 +9346,7 @@ pub unsafe fn igGetWindowResizeBorderID(window: *mut ImGuiWindow, dir: ImGuiDir)
 #[inline]
 pub unsafe fn igGetWindowResizeCornerID(window: *mut ImGuiWindow, n: i32) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetWindowResizeCornerID");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, i32) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, i32) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, n) }
 }
 
@@ -11417,8 +9354,7 @@ pub unsafe fn igGetWindowResizeCornerID(window: *mut ImGuiWindow, n: i32) -> ImG
 #[inline]
 pub unsafe fn igGetWindowScrollbarID(window: *mut ImGuiWindow, axis: ImGuiAxis) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igGetWindowScrollbarID");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiAxis) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiAxis) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, axis) }
 }
 
@@ -11426,8 +9362,7 @@ pub unsafe fn igGetWindowScrollbarID(window: *mut ImGuiWindow, axis: ImGuiAxis) 
 #[inline]
 pub unsafe fn igGetWindowScrollbarRect(a0: *mut ImRect, a1: *mut ImGuiWindow, a2: ImGuiAxis) {
     static PROC: Proc = Proc::new(c"igGetWindowScrollbarRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImGuiAxis) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImGuiAxis) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -11443,8 +9378,7 @@ pub unsafe fn igGetWindowSize(a0: *mut ImVec2) {
 #[inline]
 pub unsafe fn igGetWindowViewport() -> *mut ImGuiViewport {
     static PROC: Proc = Proc::new(c"igGetWindowViewport");
-    let func: unsafe extern "C" fn() -> *mut ImGuiViewport =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiViewport = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11484,73 +9418,39 @@ pub unsafe fn igImAbs_double(x: f64) -> f64 {
 #[inline]
 pub unsafe fn igImAlphaBlendColors(col_a: ImU32, col_b: ImU32) -> ImU32 {
     static PROC: Proc = Proc::new(c"igImAlphaBlendColors");
-    let func: unsafe extern "C" fn(ImU32, ImU32) -> ImU32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImU32, ImU32) -> ImU32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(col_a, col_b) }
 }
 
 /// `igImBezierCubicCalc`
 #[inline]
-pub unsafe fn igImBezierCubicCalc(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: f32,
-) {
+pub unsafe fn igImBezierCubicCalc(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: f32) {
     static PROC: Proc = Proc::new(c"igImBezierCubicCalc");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5) }
 }
 
 /// `igImBezierCubicClosestPoint`
 #[inline]
-pub unsafe fn igImBezierCubicClosestPoint(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec2,
-    a6: i32,
-) {
+pub unsafe fn igImBezierCubicClosestPoint(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec2, a6: i32) {
     static PROC: Proc = Proc::new(c"igImBezierCubicClosestPoint");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igImBezierCubicClosestPointCasteljau`
 #[inline]
-pub unsafe fn igImBezierCubicClosestPointCasteljau(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec2,
-    a6: f32,
-) {
+pub unsafe fn igImBezierCubicClosestPointCasteljau(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec2, a6: f32) {
     static PROC: Proc = Proc::new(c"igImBezierCubicClosestPointCasteljau");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, ImVec2, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igImBezierQuadraticCalc`
 #[inline]
-pub unsafe fn igImBezierQuadraticCalc(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: f32,
-) {
+pub unsafe fn igImBezierQuadraticCalc(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: f32) {
     static PROC: Proc = Proc::new(c"igImBezierQuadraticCalc");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4) }
 }
 
@@ -11590,8 +9490,7 @@ pub unsafe fn igImBitArraySetBit(arr: *mut ImU32, n: i32) {
 #[inline]
 pub unsafe fn igImBitArraySetBitRange(arr: *mut ImU32, n: i32, n2: i32) {
     static PROC: Proc = Proc::new(c"igImBitArraySetBitRange");
-    let func: unsafe extern "C" fn(*mut ImU32, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImU32, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(arr, n, n2) }
 }
 
@@ -11599,8 +9498,7 @@ pub unsafe fn igImBitArraySetBitRange(arr: *mut ImU32, n: i32, n2: i32) {
 #[inline]
 pub unsafe fn igImBitArrayTestBit(arr: *const ImU32, n: i32) -> bool {
     static PROC: Proc = Proc::new(c"igImBitArrayTestBit");
-    let func: unsafe extern "C" fn(*const ImU32, i32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImU32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(arr, n) }
 }
 
@@ -11624,8 +9522,7 @@ pub unsafe fn igImCharIsBlankW(c: u32) -> bool {
 #[inline]
 pub unsafe fn igImClamp(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2) {
     static PROC: Proc = Proc::new(c"igImClamp");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -11633,8 +9530,7 @@ pub unsafe fn igImClamp(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2) {
 #[inline]
 pub unsafe fn igImDot(a: ImVec2, b: ImVec2) -> f32 {
     static PROC: Proc = Proc::new(c"igImDot");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a, b) }
 }
 
@@ -11642,8 +9538,7 @@ pub unsafe fn igImDot(a: ImVec2, b: ImVec2) -> f32 {
 #[inline]
 pub unsafe fn igImExponentialMovingAverage(avg: f32, sample: f32, n: i32) -> f32 {
     static PROC: Proc = Proc::new(c"igImExponentialMovingAverage");
-    let func: unsafe extern "C" fn(f32, f32, i32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, i32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(avg, sample, n) }
 }
 
@@ -11651,8 +9546,7 @@ pub unsafe fn igImExponentialMovingAverage(avg: f32, sample: f32, n: i32) -> f32
 #[inline]
 pub unsafe fn igImFileClose(file: ImFileHandle) -> bool {
     static PROC: Proc = Proc::new(c"igImFileClose");
-    let func: unsafe extern "C" fn(ImFileHandle) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImFileHandle) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(file) }
 }
 
@@ -11660,22 +9554,15 @@ pub unsafe fn igImFileClose(file: ImFileHandle) -> bool {
 #[inline]
 pub unsafe fn igImFileGetSize(file: ImFileHandle) -> ImU64 {
     static PROC: Proc = Proc::new(c"igImFileGetSize");
-    let func: unsafe extern "C" fn(ImFileHandle) -> ImU64 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImFileHandle) -> ImU64 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(file) }
 }
 
 /// `igImFileLoadToMemory`
 #[inline]
-pub unsafe fn igImFileLoadToMemory(
-    filename: *const c_char,
-    mode: *const c_char,
-    out_file_size: *mut usize,
-    padding_bytes: i32,
-) -> *mut c_void {
+pub unsafe fn igImFileLoadToMemory(filename: *const c_char, mode: *const c_char, out_file_size: *mut usize, padding_bytes: i32) -> *mut c_void {
     static PROC: Proc = Proc::new(c"igImFileLoadToMemory");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut usize, i32) -> *mut c_void =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut usize, i32) -> *mut c_void = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(filename, mode, out_file_size, padding_bytes) }
 }
 
@@ -11683,36 +9570,23 @@ pub unsafe fn igImFileLoadToMemory(
 #[inline]
 pub unsafe fn igImFileOpen(filename: *const c_char, mode: *const c_char) -> ImFileHandle {
     static PROC: Proc = Proc::new(c"igImFileOpen");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> ImFileHandle =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> ImFileHandle = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(filename, mode) }
 }
 
 /// `igImFileRead`
 #[inline]
-pub unsafe fn igImFileRead(
-    data: *mut c_void,
-    size: ImU64,
-    count: ImU64,
-    file: ImFileHandle,
-) -> ImU64 {
+pub unsafe fn igImFileRead(data: *mut c_void, size: ImU64, count: ImU64, file: ImFileHandle) -> ImU64 {
     static PROC: Proc = Proc::new(c"igImFileRead");
-    let func: unsafe extern "C" fn(*mut c_void, ImU64, ImU64, ImFileHandle) -> ImU64 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_void, ImU64, ImU64, ImFileHandle) -> ImU64 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data, size, count, file) }
 }
 
 /// `igImFileWrite`
 #[inline]
-pub unsafe fn igImFileWrite(
-    data: *const c_void,
-    size: ImU64,
-    count: ImU64,
-    file: ImFileHandle,
-) -> ImU64 {
+pub unsafe fn igImFileWrite(data: *const c_void, size: ImU64, count: ImU64, file: ImFileHandle) -> ImU64 {
     static PROC: Proc = Proc::new(c"igImFileWrite");
-    let func: unsafe extern "C" fn(*const c_void, ImU64, ImU64, ImFileHandle) -> ImU64 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_void, ImU64, ImU64, ImFileHandle) -> ImU64 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data, size, count, file) }
 }
 
@@ -11728,8 +9602,7 @@ pub unsafe fn igImFloor_Float(f: f32) -> f32 {
 #[inline]
 pub unsafe fn igImFloor_Vec2(a0: *mut ImVec2, a1: ImVec2) {
     static PROC: Proc = Proc::new(c"igImFloor_Vec2");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -11751,10 +9624,7 @@ pub unsafe fn igImFontAtlasBuildInit(atlas: *mut ImFontAtlas) {
 
 /// `igImFontAtlasBuildMultiplyCalcLookupTable`
 #[inline]
-pub unsafe fn igImFontAtlasBuildMultiplyCalcLookupTable(
-    out_table: *mut u8,
-    in_multiply_factor: f32,
-) {
+pub unsafe fn igImFontAtlasBuildMultiplyCalcLookupTable(out_table: *mut u8, in_multiply_factor: f32) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildMultiplyCalcLookupTable");
     let func: unsafe extern "C" fn(*mut u8, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_table, in_multiply_factor) }
@@ -11762,97 +9632,41 @@ pub unsafe fn igImFontAtlasBuildMultiplyCalcLookupTable(
 
 /// `igImFontAtlasBuildMultiplyRectAlpha8`
 #[inline]
-pub unsafe fn igImFontAtlasBuildMultiplyRectAlpha8(
-    table: *const u8,
-    pixels: *mut u8,
-    x: i32,
-    y: i32,
-    w: i32,
-    h: i32,
-    stride: i32,
-) {
+pub unsafe fn igImFontAtlasBuildMultiplyRectAlpha8(table: *const u8, pixels: *mut u8, x: i32, y: i32, w: i32, h: i32, stride: i32) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildMultiplyRectAlpha8");
-    let func: unsafe extern "C" fn(*const u8, *mut u8, i32, i32, i32, i32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const u8, *mut u8, i32, i32, i32, i32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, pixels, x, y, w, h, stride) }
 }
 
 /// `igImFontAtlasBuildPackCustomRects`
 #[inline]
-pub unsafe fn igImFontAtlasBuildPackCustomRects(
-    atlas: *mut ImFontAtlas,
-    stbrp_context_opaque: *mut c_void,
-) {
+pub unsafe fn igImFontAtlasBuildPackCustomRects(atlas: *mut ImFontAtlas, stbrp_context_opaque: *mut c_void) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildPackCustomRects");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(atlas, stbrp_context_opaque) }
 }
 
 /// `igImFontAtlasBuildRender32bppRectFromString`
 #[inline]
-pub unsafe fn igImFontAtlasBuildRender32bppRectFromString(
-    atlas: *mut ImFontAtlas,
-    x: i32,
-    y: i32,
-    w: i32,
-    h: i32,
-    in_str: *const c_char,
-    in_marker_char: c_char,
-    in_marker_pixel_value: u32,
-) {
+pub unsafe fn igImFontAtlasBuildRender32bppRectFromString(atlas: *mut ImFontAtlas, x: i32, y: i32, w: i32, h: i32, in_str: *const c_char, in_marker_char: c_char, in_marker_pixel_value: u32) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildRender32bppRectFromString");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        i32,
-        i32,
-        i32,
-        i32,
-        *const c_char,
-        c_char,
-        u32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32, i32, i32, i32, *const c_char, c_char, u32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(atlas, x, y, w, h, in_str, in_marker_char, in_marker_pixel_value) }
 }
 
 /// `igImFontAtlasBuildRender8bppRectFromString`
 #[inline]
-pub unsafe fn igImFontAtlasBuildRender8bppRectFromString(
-    atlas: *mut ImFontAtlas,
-    x: i32,
-    y: i32,
-    w: i32,
-    h: i32,
-    in_str: *const c_char,
-    in_marker_char: c_char,
-    in_marker_pixel_value: u8,
-) {
+pub unsafe fn igImFontAtlasBuildRender8bppRectFromString(atlas: *mut ImFontAtlas, x: i32, y: i32, w: i32, h: i32, in_str: *const c_char, in_marker_char: c_char, in_marker_pixel_value: u8) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildRender8bppRectFromString");
-    let func: unsafe extern "C" fn(
-        *mut ImFontAtlas,
-        i32,
-        i32,
-        i32,
-        i32,
-        *const c_char,
-        c_char,
-        u8,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, i32, i32, i32, i32, *const c_char, c_char, u8) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(atlas, x, y, w, h, in_str, in_marker_char, in_marker_pixel_value) }
 }
 
 /// `igImFontAtlasBuildSetupFont`
 #[inline]
-pub unsafe fn igImFontAtlasBuildSetupFont(
-    atlas: *mut ImFontAtlas,
-    font: *mut ImFont,
-    font_config: *mut ImFontConfig,
-    ascent: f32,
-    descent: f32,
-) {
+pub unsafe fn igImFontAtlasBuildSetupFont(atlas: *mut ImFontAtlas, font: *mut ImFont, font_config: *mut ImFontConfig, ascent: f32, descent: f32) {
     static PROC: Proc = Proc::new(c"igImFontAtlasBuildSetupFont");
-    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut ImFont, *mut ImFontConfig, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImFontAtlas, *mut ImFont, *mut ImFontConfig, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(atlas, font, font_config, ascent, descent) }
 }
 
@@ -11860,8 +9674,7 @@ pub unsafe fn igImFontAtlasBuildSetupFont(
 #[inline]
 pub unsafe fn igImFontAtlasGetBuilderForStbTruetype() -> *const ImFontBuilderIO {
     static PROC: Proc = Proc::new(c"igImFontAtlasGetBuilderForStbTruetype");
-    let func: unsafe extern "C" fn() -> *const ImFontBuilderIO =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *const ImFontBuilderIO = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -11875,33 +9688,17 @@ pub unsafe fn igImFontAtlasUpdateConfigDataPointers(atlas: *mut ImFontAtlas) {
 
 /// `igImFormatStringToTempBufferV`
 #[inline]
-pub unsafe fn igImFormatStringToTempBufferV(
-    a0: *mut *const c_char,
-    a1: *mut *const c_char,
-    a2: *const c_char,
-    a3: VaList<'_>,
-) {
+pub unsafe fn igImFormatStringToTempBufferV(a0: *mut *const c_char, a1: *mut *const c_char, a2: *const c_char, a3: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igImFormatStringToTempBufferV");
-    let func: unsafe extern "C" fn(
-        *mut *const c_char,
-        *mut *const c_char,
-        *const c_char,
-        VaList<'_>,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut *const c_char, *mut *const c_char, *const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
 /// `igImFormatStringV`
 #[inline]
-pub unsafe fn igImFormatStringV(
-    a0: *mut c_char,
-    a1: usize,
-    a2: *const c_char,
-    a3: VaList<'_>,
-) -> i32 {
+pub unsafe fn igImFormatStringV(a0: *mut c_char, a1: usize, a2: *const c_char, a3: VaList<'_>) -> i32 {
     static PROC: Proc = Proc::new(c"igImFormatStringV");
-    let func: unsafe extern "C" fn(*mut c_char, usize, *const c_char, VaList<'_>) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, usize, *const c_char, VaList<'_>) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -11909,8 +9706,7 @@ pub unsafe fn igImFormatStringV(
 #[inline]
 pub unsafe fn igImHashData(data: *const c_void, data_size: usize, seed: ImGuiID) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igImHashData");
-    let func: unsafe extern "C" fn(*const c_void, usize, ImGuiID) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_void, usize, ImGuiID) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data, data_size, seed) }
 }
 
@@ -11918,8 +9714,7 @@ pub unsafe fn igImHashData(data: *const c_void, data_size: usize, seed: ImGuiID)
 #[inline]
 pub unsafe fn igImHashStr(data: *const c_char, data_size: usize, seed: ImGuiID) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igImHashStr");
-    let func: unsafe extern "C" fn(*const c_char, usize, ImGuiID) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, usize, ImGuiID) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data, data_size, seed) }
 }
 
@@ -11927,8 +9722,7 @@ pub unsafe fn igImHashStr(data: *const c_char, data_size: usize, seed: ImGuiID) 
 #[inline]
 pub unsafe fn igImInvLength(lhs: ImVec2, fail_value: f32) -> f32 {
     static PROC: Proc = Proc::new(c"igImInvLength");
-    let func: unsafe extern "C" fn(ImVec2, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(lhs, fail_value) }
 }
 
@@ -11976,8 +9770,7 @@ pub unsafe fn igImLengthSqr_Vec4(lhs: ImVec4) -> f32 {
 #[inline]
 pub unsafe fn igImLerp_Vec2Float(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: f32) {
     static PROC: Proc = Proc::new(c"igImLerp_Vec2Float");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -11985,8 +9778,7 @@ pub unsafe fn igImLerp_Vec2Float(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: f3
 #[inline]
 pub unsafe fn igImLerp_Vec2Vec2(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2) {
     static PROC: Proc = Proc::new(c"igImLerp_Vec2Vec2");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -11994,8 +9786,7 @@ pub unsafe fn igImLerp_Vec2Vec2(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImV
 #[inline]
 pub unsafe fn igImLerp_Vec4(a0: *mut ImVec4, a1: ImVec4, a2: ImVec4, a3: f32) {
     static PROC: Proc = Proc::new(c"igImLerp_Vec4");
-    let func: unsafe extern "C" fn(*mut ImVec4, ImVec4, ImVec4, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec4, ImVec4, ImVec4, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -12003,8 +9794,7 @@ pub unsafe fn igImLerp_Vec4(a0: *mut ImVec4, a1: ImVec4, a2: ImVec4, a3: f32) {
 #[inline]
 pub unsafe fn igImLineClosestPoint(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2) {
     static PROC: Proc = Proc::new(c"igImLineClosestPoint");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -12012,8 +9802,7 @@ pub unsafe fn igImLineClosestPoint(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: 
 #[inline]
 pub unsafe fn igImLinearSweep(current: f32, target: f32, speed: f32) -> f32 {
     static PROC: Proc = Proc::new(c"igImLinearSweep");
-    let func: unsafe extern "C" fn(f32, f32, f32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, f32, f32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(current, target, speed) }
 }
 
@@ -12037,8 +9826,7 @@ pub unsafe fn igImLog_double(x: f64) -> f64 {
 #[inline]
 pub unsafe fn igImMax(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2) {
     static PROC: Proc = Proc::new(c"igImMax");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -12046,8 +9834,7 @@ pub unsafe fn igImMax(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2) {
 #[inline]
 pub unsafe fn igImMin(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2) {
     static PROC: Proc = Proc::new(c"igImMin");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -12063,8 +9850,7 @@ pub unsafe fn igImModPositive(a: i32, b: i32) -> i32 {
 #[inline]
 pub unsafe fn igImMul(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2) {
     static PROC: Proc = Proc::new(c"igImMul");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -12072,8 +9858,7 @@ pub unsafe fn igImMul(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2) {
 #[inline]
 pub unsafe fn igImParseFormatFindEnd(format: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImParseFormatFindEnd");
-    let func: unsafe extern "C" fn(*const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(format) }
 }
 
@@ -12081,8 +9866,7 @@ pub unsafe fn igImParseFormatFindEnd(format: *const c_char) -> *const c_char {
 #[inline]
 pub unsafe fn igImParseFormatFindStart(format: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImParseFormatFindStart");
-    let func: unsafe extern "C" fn(*const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(format) }
 }
 
@@ -12090,47 +9874,31 @@ pub unsafe fn igImParseFormatFindStart(format: *const c_char) -> *const c_char {
 #[inline]
 pub unsafe fn igImParseFormatPrecision(format: *const c_char, default_value: i32) -> i32 {
     static PROC: Proc = Proc::new(c"igImParseFormatPrecision");
-    let func: unsafe extern "C" fn(*const c_char, i32) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, i32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(format, default_value) }
 }
 
 /// `igImParseFormatSanitizeForPrinting`
 #[inline]
-pub unsafe fn igImParseFormatSanitizeForPrinting(
-    fmt_in: *const c_char,
-    fmt_out: *mut c_char,
-    fmt_out_size: usize,
-) {
+pub unsafe fn igImParseFormatSanitizeForPrinting(fmt_in: *const c_char, fmt_out: *mut c_char, fmt_out_size: usize) {
     static PROC: Proc = Proc::new(c"igImParseFormatSanitizeForPrinting");
-    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(fmt_in, fmt_out, fmt_out_size) }
 }
 
 /// `igImParseFormatSanitizeForScanning`
 #[inline]
-pub unsafe fn igImParseFormatSanitizeForScanning(
-    fmt_in: *const c_char,
-    fmt_out: *mut c_char,
-    fmt_out_size: usize,
-) -> *const c_char {
+pub unsafe fn igImParseFormatSanitizeForScanning(fmt_in: *const c_char, fmt_out: *mut c_char, fmt_out_size: usize) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImParseFormatSanitizeForScanning");
-    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(fmt_in, fmt_out, fmt_out_size) }
 }
 
 /// `igImParseFormatTrimDecorations`
 #[inline]
-pub unsafe fn igImParseFormatTrimDecorations(
-    format: *const c_char,
-    buf: *mut c_char,
-    buf_size: usize,
-) -> *const c_char {
+pub unsafe fn igImParseFormatTrimDecorations(format: *const c_char, buf: *mut c_char, buf_size: usize) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImParseFormatTrimDecorations");
-    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(format, buf, buf_size) }
 }
 
@@ -12152,19 +9920,9 @@ pub unsafe fn igImPow_double(x: f64, y: f64) -> f64 {
 
 /// `igImQsort`
 #[inline]
-pub unsafe fn igImQsort(
-    base: *mut c_void,
-    count: usize,
-    size_of_element: usize,
-    compare_func: Option<unsafe extern "C" fn(*const c_void, *const c_void) -> i32>,
-) {
+pub unsafe fn igImQsort(base: *mut c_void, count: usize, size_of_element: usize, compare_func: Option<unsafe extern "C" fn(*const c_void, *const c_void) -> i32>) {
     static PROC: Proc = Proc::new(c"igImQsort");
-    let func: unsafe extern "C" fn(
-        *mut c_void,
-        usize,
-        usize,
-        Option<unsafe extern "C" fn(*const c_void, *const c_void) -> i32>,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_void, usize, usize, Option<unsafe extern "C" fn(*const c_void, *const c_void) -> i32>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(base, count, size_of_element, compare_func) }
 }
 
@@ -12172,8 +9930,7 @@ pub unsafe fn igImQsort(
 #[inline]
 pub unsafe fn igImRotate(a0: *mut ImVec2, a1: ImVec2, a2: f32, a3: f32) {
     static PROC: Proc = Proc::new(c"igImRotate");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -12221,8 +9978,7 @@ pub unsafe fn igImSign_double(x: f64) -> f64 {
 #[inline]
 pub unsafe fn igImStrSkipBlank(str: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImStrSkipBlank");
-    let func: unsafe extern "C" fn(*const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str) }
 }
 
@@ -12236,26 +9992,17 @@ pub unsafe fn igImStrTrimBlanks(str: *mut c_char) {
 
 /// `igImStrbolW`
 #[inline]
-pub unsafe fn igImStrbolW(
-    buf_mid_line: *const ImWchar,
-    buf_begin: *const ImWchar,
-) -> *const ImWchar {
+pub unsafe fn igImStrbolW(buf_mid_line: *const ImWchar, buf_begin: *const ImWchar) -> *const ImWchar {
     static PROC: Proc = Proc::new(c"igImStrbolW");
-    let func: unsafe extern "C" fn(*const ImWchar, *const ImWchar) -> *const ImWchar =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImWchar, *const ImWchar) -> *const ImWchar = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(buf_mid_line, buf_begin) }
 }
 
 /// `igImStrchrRange`
 #[inline]
-pub unsafe fn igImStrchrRange(
-    str_begin: *const c_char,
-    str_end: *const c_char,
-    c: c_char,
-) -> *const c_char {
+pub unsafe fn igImStrchrRange(str_begin: *const c_char, str_end: *const c_char, c: c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImStrchrRange");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_begin, str_end, c) }
 }
 
@@ -12263,21 +10010,15 @@ pub unsafe fn igImStrchrRange(
 #[inline]
 pub unsafe fn igImStrdup(str: *const c_char) -> *mut c_char {
     static PROC: Proc = Proc::new(c"igImStrdup");
-    let func: unsafe extern "C" fn(*const c_char) -> *mut c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> *mut c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str) }
 }
 
 /// `igImStrdupcpy`
 #[inline]
-pub unsafe fn igImStrdupcpy(
-    dst: *mut c_char,
-    p_dst_size: *mut usize,
-    str: *const c_char,
-) -> *mut c_char {
+pub unsafe fn igImStrdupcpy(dst: *mut c_char, p_dst_size: *mut usize, str: *const c_char) -> *mut c_char {
     static PROC: Proc = Proc::new(c"igImStrdupcpy");
-    let func: unsafe extern "C" fn(*mut c_char, *mut usize, *const c_char) -> *mut c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, *mut usize, *const c_char) -> *mut c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(dst, p_dst_size, str) }
 }
 
@@ -12285,8 +10026,7 @@ pub unsafe fn igImStrdupcpy(
 #[inline]
 pub unsafe fn igImStreolRange(str: *const c_char, str_end: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImStreolRange");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str, str_end) }
 }
 
@@ -12294,26 +10034,15 @@ pub unsafe fn igImStreolRange(str: *const c_char, str_end: *const c_char) -> *co
 #[inline]
 pub unsafe fn igImStricmp(str1: *const c_char, str2: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImStricmp");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str1, str2) }
 }
 
 /// `igImStristr`
 #[inline]
-pub unsafe fn igImStristr(
-    haystack: *const c_char,
-    haystack_end: *const c_char,
-    needle: *const c_char,
-    needle_end: *const c_char,
-) -> *const c_char {
+pub unsafe fn igImStristr(haystack: *const c_char, haystack_end: *const c_char, needle: *const c_char, needle_end: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImStristr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const c_char,
-        *const c_char,
-        *const c_char,
-    ) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *const c_char, *const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(haystack, haystack_end, needle, needle_end) }
 }
 
@@ -12321,8 +10050,7 @@ pub unsafe fn igImStristr(
 #[inline]
 pub unsafe fn igImStrlenW(str: *const ImWchar) -> i32 {
     static PROC: Proc = Proc::new(c"igImStrlenW");
-    let func: unsafe extern "C" fn(*const ImWchar) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImWchar) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str) }
 }
 
@@ -12330,8 +10058,7 @@ pub unsafe fn igImStrlenW(str: *const ImWchar) -> i32 {
 #[inline]
 pub unsafe fn igImStrncpy(dst: *mut c_char, src: *const c_char, count: usize) {
     static PROC: Proc = Proc::new(c"igImStrncpy");
-    let func: unsafe extern "C" fn(*mut c_char, *const c_char, usize) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, *const c_char, usize) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(dst, src, count) }
 }
 
@@ -12339,21 +10066,15 @@ pub unsafe fn igImStrncpy(dst: *mut c_char, src: *const c_char, count: usize) {
 #[inline]
 pub unsafe fn igImStrnicmp(str1: *const c_char, str2: *const c_char, count: usize) -> i32 {
     static PROC: Proc = Proc::new(c"igImStrnicmp");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, usize) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, usize) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str1, str2, count) }
 }
 
 /// `igImTextCharFromUtf8`
 #[inline]
-pub unsafe fn igImTextCharFromUtf8(
-    out_char: *mut u32,
-    in_text: *const c_char,
-    in_text_end: *const c_char,
-) -> i32 {
+pub unsafe fn igImTextCharFromUtf8(out_char: *mut u32, in_text: *const c_char, in_text_end: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextCharFromUtf8");
-    let func: unsafe extern "C" fn(*mut u32, *const c_char, *const c_char) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut u32, *const c_char, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_char, in_text, in_text_end) }
 }
 
@@ -12361,20 +10082,15 @@ pub unsafe fn igImTextCharFromUtf8(
 #[inline]
 pub unsafe fn igImTextCharToUtf8(out_buf: *mut c_char, c: u32) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImTextCharToUtf8");
-    let func: unsafe extern "C" fn(*mut c_char, u32) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, u32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_buf, c) }
 }
 
 /// `igImTextCountCharsFromUtf8`
 #[inline]
-pub unsafe fn igImTextCountCharsFromUtf8(
-    in_text: *const c_char,
-    in_text_end: *const c_char,
-) -> i32 {
+pub unsafe fn igImTextCountCharsFromUtf8(in_text: *const c_char, in_text_end: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextCountCharsFromUtf8");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(in_text, in_text_end) }
 }
 
@@ -12382,78 +10098,47 @@ pub unsafe fn igImTextCountCharsFromUtf8(
 #[inline]
 pub unsafe fn igImTextCountLines(in_text: *const c_char, in_text_end: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextCountLines");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(in_text, in_text_end) }
 }
 
 /// `igImTextCountUtf8BytesFromChar`
 #[inline]
-pub unsafe fn igImTextCountUtf8BytesFromChar(
-    in_text: *const c_char,
-    in_text_end: *const c_char,
-) -> i32 {
+pub unsafe fn igImTextCountUtf8BytesFromChar(in_text: *const c_char, in_text_end: *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextCountUtf8BytesFromChar");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(in_text, in_text_end) }
 }
 
 /// `igImTextCountUtf8BytesFromStr`
 #[inline]
-pub unsafe fn igImTextCountUtf8BytesFromStr(
-    in_text: *const ImWchar,
-    in_text_end: *const ImWchar,
-) -> i32 {
+pub unsafe fn igImTextCountUtf8BytesFromStr(in_text: *const ImWchar, in_text_end: *const ImWchar) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextCountUtf8BytesFromStr");
-    let func: unsafe extern "C" fn(*const ImWchar, *const ImWchar) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImWchar, *const ImWchar) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(in_text, in_text_end) }
 }
 
 /// `igImTextFindPreviousUtf8Codepoint`
 #[inline]
-pub unsafe fn igImTextFindPreviousUtf8Codepoint(
-    in_text_start: *const c_char,
-    in_text_curr: *const c_char,
-) -> *const c_char {
+pub unsafe fn igImTextFindPreviousUtf8Codepoint(in_text_start: *const c_char, in_text_curr: *const c_char) -> *const c_char {
     static PROC: Proc = Proc::new(c"igImTextFindPreviousUtf8Codepoint");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(in_text_start, in_text_curr) }
 }
 
 /// `igImTextStrFromUtf8`
 #[inline]
-pub unsafe fn igImTextStrFromUtf8(
-    out_buf: *mut ImWchar,
-    out_buf_size: i32,
-    in_text: *const c_char,
-    in_text_end: *const c_char,
-    in_remaining: *mut *const c_char,
-) -> i32 {
+pub unsafe fn igImTextStrFromUtf8(out_buf: *mut ImWchar, out_buf_size: i32, in_text: *const c_char, in_text_end: *const c_char, in_remaining: *mut *const c_char) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextStrFromUtf8");
-    let func: unsafe extern "C" fn(
-        *mut ImWchar,
-        i32,
-        *const c_char,
-        *const c_char,
-        *mut *const c_char,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImWchar, i32, *const c_char, *const c_char, *mut *const c_char) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_buf, out_buf_size, in_text, in_text_end, in_remaining) }
 }
 
 /// `igImTextStrToUtf8`
 #[inline]
-pub unsafe fn igImTextStrToUtf8(
-    out_buf: *mut c_char,
-    out_buf_size: i32,
-    in_text: *const ImWchar,
-    in_text_end: *const ImWchar,
-) -> i32 {
+pub unsafe fn igImTextStrToUtf8(out_buf: *mut c_char, out_buf_size: i32, in_text: *const ImWchar, in_text_end: *const ImWchar) -> i32 {
     static PROC: Proc = Proc::new(c"igImTextStrToUtf8");
-    let func: unsafe extern "C" fn(*mut c_char, i32, *const ImWchar, *const ImWchar) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_char, i32, *const ImWchar, *const ImWchar) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_buf, out_buf_size, in_text, in_text_end) }
 }
 
@@ -12469,40 +10154,23 @@ pub unsafe fn igImToUpper(c: c_char) -> c_char {
 #[inline]
 pub unsafe fn igImTriangleArea(a: ImVec2, b: ImVec2, c: ImVec2) -> f32 {
     static PROC: Proc = Proc::new(c"igImTriangleArea");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a, b, c) }
 }
 
 /// `igImTriangleBarycentricCoords`
 #[inline]
-pub unsafe fn igImTriangleBarycentricCoords(
-    a: ImVec2,
-    b: ImVec2,
-    c: ImVec2,
-    p: ImVec2,
-    out_u: *mut f32,
-    out_v: *mut f32,
-    out_w: *mut f32,
-) {
+pub unsafe fn igImTriangleBarycentricCoords(a: ImVec2, b: ImVec2, c: ImVec2, p: ImVec2, out_u: *mut f32, out_v: *mut f32, out_w: *mut f32) {
     static PROC: Proc = Proc::new(c"igImTriangleBarycentricCoords");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2, ImVec2, *mut f32, *mut f32, *mut f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2, ImVec2, *mut f32, *mut f32, *mut f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a, b, c, p, out_u, out_v, out_w) }
 }
 
 /// `igImTriangleClosestPoint`
 #[inline]
-pub unsafe fn igImTriangleClosestPoint(
-    a0: *mut ImVec2,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-) {
+pub unsafe fn igImTriangleClosestPoint(a0: *mut ImVec2, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec2) {
     static PROC: Proc = Proc::new(c"igImTriangleClosestPoint");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2, ImVec2, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4) }
 }
 
@@ -12510,8 +10178,7 @@ pub unsafe fn igImTriangleClosestPoint(
 #[inline]
 pub unsafe fn igImTriangleContainsPoint(a: ImVec2, b: ImVec2, c: ImVec2, p: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igImTriangleContainsPoint");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a, b, c, p) }
 }
 
@@ -12519,8 +10186,7 @@ pub unsafe fn igImTriangleContainsPoint(a: ImVec2, b: ImVec2, c: ImVec2, p: ImVe
 #[inline]
 pub unsafe fn igImTriangleIsClockwise(a: ImVec2, b: ImVec2, c: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igImTriangleIsClockwise");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a, b, c) }
 }
 
@@ -12536,8 +10202,7 @@ pub unsafe fn igImTrunc_Float(f: f32) -> f32 {
 #[inline]
 pub unsafe fn igImTrunc_Vec2(a0: *mut ImVec2, a1: ImVec2) {
     static PROC: Proc = Proc::new(c"igImTrunc_Vec2");
-    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -12553,58 +10218,23 @@ pub unsafe fn igImUpperPowerOfTwo(v: i32) -> i32 {
 #[inline]
 pub unsafe fn igImage(a0: ImTextureID, a1: ImVec2, a2: ImVec2, a3: ImVec2, a4: ImVec4, a5: ImVec4) {
     static PROC: Proc = Proc::new(c"igImage");
-    let func: unsafe extern "C" fn(ImTextureID, ImVec2, ImVec2, ImVec2, ImVec4, ImVec4) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImTextureID, ImVec2, ImVec2, ImVec2, ImVec4, ImVec4) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5) }
 }
 
 /// `igImageButton`
 #[inline]
-pub unsafe fn igImageButton(
-    a0: *const c_char,
-    a1: ImTextureID,
-    a2: ImVec2,
-    a3: ImVec2,
-    a4: ImVec2,
-    a5: ImVec4,
-    a6: ImVec4,
-) -> bool {
+pub unsafe fn igImageButton(a0: *const c_char, a1: ImTextureID, a2: ImVec2, a3: ImVec2, a4: ImVec2, a5: ImVec4, a6: ImVec4) -> bool {
     static PROC: Proc = Proc::new(c"igImageButton");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImTextureID,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec4,
-        ImVec4,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImTextureID, ImVec2, ImVec2, ImVec2, ImVec4, ImVec4) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igImageButtonEx`
 #[inline]
-pub unsafe fn igImageButtonEx(
-    id: ImGuiID,
-    texture_id: ImTextureID,
-    image_size: ImVec2,
-    uv0: ImVec2,
-    uv1: ImVec2,
-    bg_col: ImVec4,
-    tint_col: ImVec4,
-    flags: ImGuiButtonFlags,
-) -> bool {
+pub unsafe fn igImageButtonEx(id: ImGuiID, texture_id: ImTextureID, image_size: ImVec2, uv0: ImVec2, uv1: ImVec2, bg_col: ImVec4, tint_col: ImVec4, flags: ImGuiButtonFlags) -> bool {
     static PROC: Proc = Proc::new(c"igImageButtonEx");
-    let func: unsafe extern "C" fn(
-        ImGuiID,
-        ImTextureID,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec4,
-        ImVec4,
-        ImGuiButtonFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImTextureID, ImVec2, ImVec2, ImVec2, ImVec4, ImVec4, ImGuiButtonFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, texture_id, image_size, uv0, uv1, bg_col, tint_col, flags) }
 }
 
@@ -12626,114 +10256,49 @@ pub unsafe fn igInitialize() {
 
 /// `igInputDouble`
 #[inline]
-pub unsafe fn igInputDouble(
-    label: *const c_char,
-    v: *mut f64,
-    step: f64,
-    step_fast: f64,
-    format: *const c_char,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputDouble(label: *const c_char, v: *mut f64, step: f64, step_fast: f64, format: *const c_char, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputDouble");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f64,
-        f64,
-        f64,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f64, f64, f64, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, step, step_fast, format, flags) }
 }
 
 /// `igInputFloat`
 #[inline]
-pub unsafe fn igInputFloat(
-    label: *const c_char,
-    v: *mut f32,
-    step: f32,
-    step_fast: f32,
-    format: *const c_char,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputFloat(label: *const c_char, v: *mut f32, step: f32, step_fast: f32, format: *const c_char, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputFloat");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, step, step_fast, format, flags) }
 }
 
 /// `igInputFloat2`
 #[inline]
-pub unsafe fn igInputFloat2(
-    label: *const c_char,
-    v: *mut f32,
-    format: *const c_char,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputFloat2(label: *const c_char, v: *mut f32, format: *const c_char, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputFloat2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, format, flags) }
 }
 
 /// `igInputFloat3`
 #[inline]
-pub unsafe fn igInputFloat3(
-    label: *const c_char,
-    v: *mut f32,
-    format: *const c_char,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputFloat3(label: *const c_char, v: *mut f32, format: *const c_char, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputFloat3");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, format, flags) }
 }
 
 /// `igInputFloat4`
 #[inline]
-pub unsafe fn igInputFloat4(
-    label: *const c_char,
-    v: *mut f32,
-    format: *const c_char,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputFloat4(label: *const c_char, v: *mut f32, format: *const c_char, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputFloat4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, format, flags) }
 }
 
 /// `igInputInt`
 #[inline]
-pub unsafe fn igInputInt(
-    label: *const c_char,
-    v: *mut i32,
-    step: i32,
-    step_fast: i32,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputInt(label: *const c_char, v: *mut i32, step: i32, step_fast: i32, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputInt");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, ImGuiInputTextFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, step, step_fast, flags) }
 }
 
@@ -12741,8 +10306,7 @@ pub unsafe fn igInputInt(
 #[inline]
 pub unsafe fn igInputInt2(label: *const c_char, v: *mut i32, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputInt2");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, flags) }
 }
 
@@ -12750,8 +10314,7 @@ pub unsafe fn igInputInt2(label: *const c_char, v: *mut i32, flags: ImGuiInputTe
 #[inline]
 pub unsafe fn igInputInt3(label: *const c_char, v: *mut i32, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputInt3");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, flags) }
 }
 
@@ -12759,80 +10322,31 @@ pub unsafe fn igInputInt3(label: *const c_char, v: *mut i32, flags: ImGuiInputTe
 #[inline]
 pub unsafe fn igInputInt4(label: *const c_char, v: *mut i32, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputInt4");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, flags) }
 }
 
 /// `igInputScalar`
 #[inline]
-pub unsafe fn igInputScalar(
-    a0: *const c_char,
-    a1: ImGuiDataType,
-    a2: *mut c_void,
-    a3: *const c_void,
-    a4: *const c_void,
-    a5: *const c_char,
-    a6: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputScalar(a0: *const c_char, a1: ImGuiDataType, a2: *mut c_void, a3: *const c_void, a4: *const c_void, a5: *const c_char, a6: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputScalar");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, *const c_void, *const c_void, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igInputScalarN`
 #[inline]
-pub unsafe fn igInputScalarN(
-    a0: *const c_char,
-    a1: ImGuiDataType,
-    a2: *mut c_void,
-    a3: i32,
-    a4: *const c_void,
-    a5: *const c_void,
-    a6: *const c_char,
-    a7: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igInputScalarN(a0: *const c_char, a1: ImGuiDataType, a2: *mut c_void, a3: i32, a4: *const c_void, a5: *const c_void, a6: *const c_char, a7: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInputScalarN");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        i32,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, i32, *const c_void, *const c_void, *const c_char, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
 /// `igInputText`
 #[inline]
-pub unsafe fn igInputText(
-    label: *const c_char,
-    buf: *mut c_char,
-    buf_size: usize,
-    flags: ImGuiInputTextFlags,
-    callback: ImGuiInputTextCallback,
-    user_data: *mut c_void,
-) -> bool {
+pub unsafe fn igInputText(label: *const c_char, buf: *mut c_char, buf_size: usize, flags: ImGuiInputTextFlags, callback: ImGuiInputTextCallback, user_data: *mut c_void) -> bool {
     static PROC: Proc = Proc::new(c"igInputText");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut c_char,
-        usize,
-        ImGuiInputTextFlags,
-        ImGuiInputTextCallback,
-        *mut c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize, ImGuiInputTextFlags, ImGuiInputTextCallback, *mut c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, buf, buf_size, flags, callback, user_data) }
 }
 
@@ -12846,88 +10360,33 @@ pub unsafe fn igInputTextDeactivateHook(id: ImGuiID) {
 
 /// `igInputTextEx`
 #[inline]
-pub unsafe fn igInputTextEx(
-    label: *const c_char,
-    hint: *const c_char,
-    buf: *mut c_char,
-    buf_size: i32,
-    size_arg: ImVec2,
-    flags: ImGuiInputTextFlags,
-    callback: ImGuiInputTextCallback,
-    user_data: *mut c_void,
-) -> bool {
+pub unsafe fn igInputTextEx(label: *const c_char, hint: *const c_char, buf: *mut c_char, buf_size: i32, size_arg: ImVec2, flags: ImGuiInputTextFlags, callback: ImGuiInputTextCallback, user_data: *mut c_void) -> bool {
     static PROC: Proc = Proc::new(c"igInputTextEx");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const c_char,
-        *mut c_char,
-        i32,
-        ImVec2,
-        ImGuiInputTextFlags,
-        ImGuiInputTextCallback,
-        *mut c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut c_char, i32, ImVec2, ImGuiInputTextFlags, ImGuiInputTextCallback, *mut c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, hint, buf, buf_size, size_arg, flags, callback, user_data) }
 }
 
 /// `igInputTextMultiline`
 #[inline]
-pub unsafe fn igInputTextMultiline(
-    a0: *const c_char,
-    a1: *mut c_char,
-    a2: usize,
-    a3: ImVec2,
-    a4: ImGuiInputTextFlags,
-    a5: ImGuiInputTextCallback,
-    a6: *mut c_void,
-) -> bool {
+pub unsafe fn igInputTextMultiline(a0: *const c_char, a1: *mut c_char, a2: usize, a3: ImVec2, a4: ImGuiInputTextFlags, a5: ImGuiInputTextCallback, a6: *mut c_void) -> bool {
     static PROC: Proc = Proc::new(c"igInputTextMultiline");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut c_char,
-        usize,
-        ImVec2,
-        ImGuiInputTextFlags,
-        ImGuiInputTextCallback,
-        *mut c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut c_char, usize, ImVec2, ImGuiInputTextFlags, ImGuiInputTextCallback, *mut c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6) }
 }
 
 /// `igInputTextWithHint`
 #[inline]
-pub unsafe fn igInputTextWithHint(
-    label: *const c_char,
-    hint: *const c_char,
-    buf: *mut c_char,
-    buf_size: usize,
-    flags: ImGuiInputTextFlags,
-    callback: ImGuiInputTextCallback,
-    user_data: *mut c_void,
-) -> bool {
+pub unsafe fn igInputTextWithHint(label: *const c_char, hint: *const c_char, buf: *mut c_char, buf_size: usize, flags: ImGuiInputTextFlags, callback: ImGuiInputTextCallback, user_data: *mut c_void) -> bool {
     static PROC: Proc = Proc::new(c"igInputTextWithHint");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const c_char,
-        *mut c_char,
-        usize,
-        ImGuiInputTextFlags,
-        ImGuiInputTextCallback,
-        *mut c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut c_char, usize, ImGuiInputTextFlags, ImGuiInputTextCallback, *mut c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, hint, buf, buf_size, flags, callback, user_data) }
 }
 
 /// `igInvisibleButton`
 #[inline]
-pub unsafe fn igInvisibleButton(
-    str_id: *const c_char,
-    size: ImVec2,
-    flags: ImGuiButtonFlags,
-) -> bool {
+pub unsafe fn igInvisibleButton(str_id: *const c_char, size: ImVec2, flags: ImGuiButtonFlags) -> bool {
     static PROC: Proc = Proc::new(c"igInvisibleButton");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiButtonFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiButtonFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, size, flags) }
 }
 
@@ -12983,8 +10442,7 @@ pub unsafe fn igIsAnyMouseDown() -> bool {
 #[inline]
 pub unsafe fn igIsClippedEx(bb: ImRect, id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsClippedEx");
-    let func: unsafe extern "C" fn(ImRect, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id) }
 }
 
@@ -13032,8 +10490,7 @@ pub unsafe fn igIsItemActive() -> bool {
 #[inline]
 pub unsafe fn igIsItemClicked(mouse_button: ImGuiMouseButton) -> bool {
     static PROC: Proc = Proc::new(c"igIsItemClicked");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(mouse_button) }
 }
 
@@ -13073,8 +10530,7 @@ pub unsafe fn igIsItemFocused() -> bool {
 #[inline]
 pub unsafe fn igIsItemHovered(flags: ImGuiHoveredFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsItemHovered");
-    let func: unsafe extern "C" fn(ImGuiHoveredFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiHoveredFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -13104,14 +10560,9 @@ pub unsafe fn igIsItemVisible() -> bool {
 
 /// `igIsKeyChordPressed_InputFlags`
 #[inline]
-pub unsafe fn igIsKeyChordPressed_InputFlags(
-    key_chord: ImGuiKeyChord,
-    flags: ImGuiInputFlags,
-    owner_id: ImGuiID,
-) -> bool {
+pub unsafe fn igIsKeyChordPressed_InputFlags(key_chord: ImGuiKeyChord, flags: ImGuiInputFlags, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyChordPressed_InputFlags");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, flags, owner_id) }
 }
 
@@ -13119,8 +10570,7 @@ pub unsafe fn igIsKeyChordPressed_InputFlags(
 #[inline]
 pub unsafe fn igIsKeyChordPressed_Nil(key_chord: ImGuiKeyChord) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyChordPressed_Nil");
-    let func: unsafe extern "C" fn(ImGuiKeyChord) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord) }
 }
 
@@ -13128,8 +10578,7 @@ pub unsafe fn igIsKeyChordPressed_Nil(key_chord: ImGuiKeyChord) -> bool {
 #[inline]
 pub unsafe fn igIsKeyDown_ID(key: ImGuiKey, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyDown_ID");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, owner_id) }
 }
 
@@ -13145,21 +10594,15 @@ pub unsafe fn igIsKeyDown_Nil(key: ImGuiKey) -> bool {
 #[inline]
 pub unsafe fn igIsKeyPressed_Bool(key: ImGuiKey, repeat: bool) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyPressed_Bool");
-    let func: unsafe extern "C" fn(ImGuiKey, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, repeat) }
 }
 
 /// `igIsKeyPressed_InputFlags`
 #[inline]
-pub unsafe fn igIsKeyPressed_InputFlags(
-    key: ImGuiKey,
-    flags: ImGuiInputFlags,
-    owner_id: ImGuiID,
-) -> bool {
+pub unsafe fn igIsKeyPressed_InputFlags(key: ImGuiKey, flags: ImGuiInputFlags, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyPressed_InputFlags");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiInputFlags, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiInputFlags, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, flags, owner_id) }
 }
 
@@ -13167,8 +10610,7 @@ pub unsafe fn igIsKeyPressed_InputFlags(
 #[inline]
 pub unsafe fn igIsKeyReleased_ID(key: ImGuiKey, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsKeyReleased_ID");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, owner_id) }
 }
 
@@ -13208,21 +10650,15 @@ pub unsafe fn igIsModKey(key: ImGuiKey) -> bool {
 #[inline]
 pub unsafe fn igIsMouseClicked_Bool(button: ImGuiMouseButton, repeat: bool) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseClicked_Bool");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, repeat) }
 }
 
 /// `igIsMouseClicked_InputFlags`
 #[inline]
-pub unsafe fn igIsMouseClicked_InputFlags(
-    button: ImGuiMouseButton,
-    flags: ImGuiInputFlags,
-    owner_id: ImGuiID,
-) -> bool {
+pub unsafe fn igIsMouseClicked_InputFlags(button: ImGuiMouseButton, flags: ImGuiInputFlags, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseClicked_InputFlags");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiInputFlags, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiInputFlags, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, flags, owner_id) }
 }
 
@@ -13230,8 +10666,7 @@ pub unsafe fn igIsMouseClicked_InputFlags(
 #[inline]
 pub unsafe fn igIsMouseDoubleClicked_ID(button: ImGuiMouseButton, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDoubleClicked_ID");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, owner_id) }
 }
 
@@ -13239,8 +10674,7 @@ pub unsafe fn igIsMouseDoubleClicked_ID(button: ImGuiMouseButton, owner_id: ImGu
 #[inline]
 pub unsafe fn igIsMouseDoubleClicked_Nil(button: ImGuiMouseButton) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDoubleClicked_Nil");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button) }
 }
 
@@ -13248,8 +10682,7 @@ pub unsafe fn igIsMouseDoubleClicked_Nil(button: ImGuiMouseButton) -> bool {
 #[inline]
 pub unsafe fn igIsMouseDown_ID(button: ImGuiMouseButton, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDown_ID");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, owner_id) }
 }
 
@@ -13257,8 +10690,7 @@ pub unsafe fn igIsMouseDown_ID(button: ImGuiMouseButton, owner_id: ImGuiID) -> b
 #[inline]
 pub unsafe fn igIsMouseDown_Nil(button: ImGuiMouseButton) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDown_Nil");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button) }
 }
 
@@ -13266,8 +10698,7 @@ pub unsafe fn igIsMouseDown_Nil(button: ImGuiMouseButton) -> bool {
 #[inline]
 pub unsafe fn igIsMouseDragPastThreshold(button: ImGuiMouseButton, lock_threshold: f32) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDragPastThreshold");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, f32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, lock_threshold) }
 }
 
@@ -13275,8 +10706,7 @@ pub unsafe fn igIsMouseDragPastThreshold(button: ImGuiMouseButton, lock_threshol
 #[inline]
 pub unsafe fn igIsMouseDragging(button: ImGuiMouseButton, lock_threshold: f32) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseDragging");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, f32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, f32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, lock_threshold) }
 }
 
@@ -13284,8 +10714,7 @@ pub unsafe fn igIsMouseDragging(button: ImGuiMouseButton, lock_threshold: f32) -
 #[inline]
 pub unsafe fn igIsMouseHoveringRect(r_min: ImVec2, r_max: ImVec2, clip: bool) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseHoveringRect");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(r_min, r_max, clip) }
 }
 
@@ -13301,8 +10730,7 @@ pub unsafe fn igIsMouseKey(key: ImGuiKey) -> bool {
 #[inline]
 pub unsafe fn igIsMousePosValid(mouse_pos: *const ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igIsMousePosValid");
-    let func: unsafe extern "C" fn(*const ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(mouse_pos) }
 }
 
@@ -13310,8 +10738,7 @@ pub unsafe fn igIsMousePosValid(mouse_pos: *const ImVec2) -> bool {
 #[inline]
 pub unsafe fn igIsMouseReleased_ID(button: ImGuiMouseButton, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseReleased_ID");
-    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button, owner_id) }
 }
 
@@ -13319,8 +10746,7 @@ pub unsafe fn igIsMouseReleased_ID(button: ImGuiMouseButton, owner_id: ImGuiID) 
 #[inline]
 pub unsafe fn igIsMouseReleased_Nil(button: ImGuiMouseButton) -> bool {
     static PROC: Proc = Proc::new(c"igIsMouseReleased_Nil");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button) }
 }
 
@@ -13344,8 +10770,7 @@ pub unsafe fn igIsNamedKeyOrMod(key: ImGuiKey) -> bool {
 #[inline]
 pub unsafe fn igIsPopupOpen_ID(id: ImGuiID, popup_flags: ImGuiPopupFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsPopupOpen_ID");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, popup_flags) }
 }
 
@@ -13353,8 +10778,7 @@ pub unsafe fn igIsPopupOpen_ID(id: ImGuiID, popup_flags: ImGuiPopupFlags) -> boo
 #[inline]
 pub unsafe fn igIsPopupOpen_Str(str_id: *const c_char, flags: ImGuiPopupFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsPopupOpen_Str");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, flags) }
 }
 
@@ -13370,20 +10794,15 @@ pub unsafe fn igIsRectVisible_Nil(size: ImVec2) -> bool {
 #[inline]
 pub unsafe fn igIsRectVisible_Vec2(rect_min: ImVec2, rect_max: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igIsRectVisible_Vec2");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(rect_min, rect_max) }
 }
 
 /// `igIsWindowAbove`
 #[inline]
-pub unsafe fn igIsWindowAbove(
-    potential_above: *mut ImGuiWindow,
-    potential_below: *mut ImGuiWindow,
-) -> bool {
+pub unsafe fn igIsWindowAbove(potential_above: *mut ImGuiWindow, potential_below: *mut ImGuiWindow) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowAbove");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(potential_above, potential_below) }
 }
 
@@ -13397,15 +10816,9 @@ pub unsafe fn igIsWindowAppearing() -> bool {
 
 /// `igIsWindowChildOf`
 #[inline]
-pub unsafe fn igIsWindowChildOf(
-    window: *mut ImGuiWindow,
-    potential_parent: *mut ImGuiWindow,
-    popup_hierarchy: bool,
-    dock_hierarchy: bool,
-) -> bool {
+pub unsafe fn igIsWindowChildOf(window: *mut ImGuiWindow, potential_parent: *mut ImGuiWindow, popup_hierarchy: bool, dock_hierarchy: bool) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowChildOf");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow, bool, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow, bool, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, potential_parent, popup_hierarchy, dock_hierarchy) }
 }
 
@@ -13419,13 +10832,9 @@ pub unsafe fn igIsWindowCollapsed() -> bool {
 
 /// `igIsWindowContentHoverable`
 #[inline]
-pub unsafe fn igIsWindowContentHoverable(
-    window: *mut ImGuiWindow,
-    flags: ImGuiHoveredFlags,
-) -> bool {
+pub unsafe fn igIsWindowContentHoverable(window: *mut ImGuiWindow, flags: ImGuiHoveredFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowContentHoverable");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiHoveredFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiHoveredFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, flags) }
 }
 
@@ -13441,8 +10850,7 @@ pub unsafe fn igIsWindowDocked() -> bool {
 #[inline]
 pub unsafe fn igIsWindowFocused(flags: ImGuiFocusedFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowFocused");
-    let func: unsafe extern "C" fn(ImGuiFocusedFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiFocusedFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -13450,8 +10858,7 @@ pub unsafe fn igIsWindowFocused(flags: ImGuiFocusedFlags) -> bool {
 #[inline]
 pub unsafe fn igIsWindowHovered(flags: ImGuiHoveredFlags) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowHovered");
-    let func: unsafe extern "C" fn(ImGuiHoveredFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiHoveredFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -13459,34 +10866,23 @@ pub unsafe fn igIsWindowHovered(flags: ImGuiHoveredFlags) -> bool {
 #[inline]
 pub unsafe fn igIsWindowNavFocusable(window: *mut ImGuiWindow) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowNavFocusable");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window) }
 }
 
 /// `igIsWindowWithinBeginStackOf`
 #[inline]
-pub unsafe fn igIsWindowWithinBeginStackOf(
-    window: *mut ImGuiWindow,
-    potential_parent: *mut ImGuiWindow,
-) -> bool {
+pub unsafe fn igIsWindowWithinBeginStackOf(window: *mut ImGuiWindow, potential_parent: *mut ImGuiWindow) -> bool {
     static PROC: Proc = Proc::new(c"igIsWindowWithinBeginStackOf");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, potential_parent) }
 }
 
 /// `igItemAdd`
 #[inline]
-pub unsafe fn igItemAdd(
-    bb: ImRect,
-    id: ImGuiID,
-    nav_bb: *const ImRect,
-    extra_flags: ImGuiItemFlags,
-) -> bool {
+pub unsafe fn igItemAdd(bb: ImRect, id: ImGuiID, nav_bb: *const ImRect, extra_flags: ImGuiItemFlags) -> bool {
     static PROC: Proc = Proc::new(c"igItemAdd");
-    let func: unsafe extern "C" fn(ImRect, ImGuiID, *const ImRect, ImGuiItemFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, *const ImRect, ImGuiItemFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, nav_bb, extra_flags) }
 }
 
@@ -13494,8 +10890,7 @@ pub unsafe fn igItemAdd(
 #[inline]
 pub unsafe fn igItemHoverable(bb: ImRect, id: ImGuiID, item_flags: ImGuiItemFlags) -> bool {
     static PROC: Proc = Proc::new(c"igItemHoverable");
-    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiItemFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiItemFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, item_flags) }
 }
 
@@ -13527,50 +10922,23 @@ pub unsafe fn igKeepAliveID(id: ImGuiID) {
 #[inline]
 pub unsafe fn igLabelTextV(a0: *const c_char, a1: *const c_char, a2: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igLabelTextV");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
 /// `igListBox_FnStrPtr`
 #[inline]
-pub unsafe fn igListBox_FnStrPtr(
-    label: *const c_char,
-    current_item: *mut i32,
-    getter: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-    user_data: *mut c_void,
-    items_count: i32,
-    height_in_items: i32,
-) -> bool {
+pub unsafe fn igListBox_FnStrPtr(label: *const c_char, current_item: *mut i32, getter: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, user_data: *mut c_void, items_count: i32, height_in_items: i32) -> bool {
     static PROC: Proc = Proc::new(c"igListBox_FnStrPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-        *mut c_void,
-        i32,
-        i32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, *mut c_void, i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, current_item, getter, user_data, items_count, height_in_items) }
 }
 
 /// `igListBox_Str_arr`
 #[inline]
-pub unsafe fn igListBox_Str_arr(
-    label: *const c_char,
-    current_item: *mut i32,
-    items: *const *const c_char,
-    items_count: i32,
-    height_in_items: i32,
-) -> bool {
+pub unsafe fn igListBox_Str_arr(label: *const c_char, current_item: *mut i32, items: *const *const c_char, items_count: i32, height_in_items: i32) -> bool {
     static PROC: Proc = Proc::new(c"igListBox_Str_arr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        *const *const c_char,
-        i32,
-        i32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, *const *const c_char, i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, current_item, items, items_count, height_in_items) }
 }
 
@@ -13586,8 +10954,7 @@ pub unsafe fn igLoadIniSettingsFromDisk(ini_filename: *const c_char) {
 #[inline]
 pub unsafe fn igLoadIniSettingsFromMemory(ini_data: *const c_char, ini_size: usize) {
     static PROC: Proc = Proc::new(c"igLoadIniSettingsFromMemory");
-    let func: unsafe extern "C" fn(*const c_char, usize) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, usize) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ini_data, ini_size) }
 }
 
@@ -13595,8 +10962,7 @@ pub unsafe fn igLoadIniSettingsFromMemory(ini_data: *const c_char, ini_size: usi
 #[inline]
 pub unsafe fn igLocalizeGetMsg(key: ImGuiLocKey) -> *const c_char {
     static PROC: Proc = Proc::new(c"igLocalizeGetMsg");
-    let func: unsafe extern "C" fn(ImGuiLocKey) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiLocKey) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key) }
 }
 
@@ -13604,8 +10970,7 @@ pub unsafe fn igLocalizeGetMsg(key: ImGuiLocKey) -> *const c_char {
 #[inline]
 pub unsafe fn igLocalizeRegisterEntries(entries: *const ImGuiLocEntry, count: i32) {
     static PROC: Proc = Proc::new(c"igLocalizeRegisterEntries");
-    let func: unsafe extern "C" fn(*const ImGuiLocEntry, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiLocEntry, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(entries, count) }
 }
 
@@ -13635,14 +11000,9 @@ pub unsafe fn igLogFinish() {
 
 /// `igLogRenderedText`
 #[inline]
-pub unsafe fn igLogRenderedText(
-    ref_pos: *const ImVec2,
-    text: *const c_char,
-    text_end: *const c_char,
-) {
+pub unsafe fn igLogRenderedText(ref_pos: *const ImVec2, text: *const c_char, text_end: *const c_char) {
     static PROC: Proc = Proc::new(c"igLogRenderedText");
-    let func: unsafe extern "C" fn(*const ImVec2, *const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImVec2, *const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(ref_pos, text, text_end) }
 }
 
@@ -13650,8 +11010,7 @@ pub unsafe fn igLogRenderedText(
 #[inline]
 pub unsafe fn igLogSetNextTextDecoration(prefix: *const c_char, suffix: *const c_char) {
     static PROC: Proc = Proc::new(c"igLogSetNextTextDecoration");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(prefix, suffix) }
 }
 
@@ -13659,8 +11018,7 @@ pub unsafe fn igLogSetNextTextDecoration(prefix: *const c_char, suffix: *const c
 #[inline]
 pub unsafe fn igLogTextV(fmt: *const c_char, args: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igLogTextV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(fmt, args) }
 }
 
@@ -13684,8 +11042,7 @@ pub unsafe fn igLogToClipboard(auto_open_depth: i32) {
 #[inline]
 pub unsafe fn igLogToFile(auto_open_depth: i32, filename: *const c_char) {
     static PROC: Proc = Proc::new(c"igLogToFile");
-    let func: unsafe extern "C" fn(i32, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(auto_open_depth, filename) }
 }
 
@@ -13725,8 +11082,7 @@ pub unsafe fn igMarkItemEdited(id: ImGuiID) {
 #[inline]
 pub unsafe fn igMemAlloc(size: usize) -> *mut c_void {
     static PROC: Proc = Proc::new(c"igMemAlloc");
-    let func: unsafe extern "C" fn(usize) -> *mut c_void =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(usize) -> *mut c_void = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(size) }
 }
 
@@ -13740,49 +11096,25 @@ pub unsafe fn igMemFree(ptr: *mut c_void) {
 
 /// `igMenuItemEx`
 #[inline]
-pub unsafe fn igMenuItemEx(
-    label: *const c_char,
-    icon: *const c_char,
-    shortcut: *const c_char,
-    selected: bool,
-    enabled: bool,
-) -> bool {
+pub unsafe fn igMenuItemEx(label: *const c_char, icon: *const c_char, shortcut: *const c_char, selected: bool, enabled: bool) -> bool {
     static PROC: Proc = Proc::new(c"igMenuItemEx");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const c_char,
-        *const c_char,
-        bool,
-        bool,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *const c_char, bool, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, icon, shortcut, selected, enabled) }
 }
 
 /// `igMenuItem_Bool`
 #[inline]
-pub unsafe fn igMenuItem_Bool(
-    label: *const c_char,
-    shortcut: *const c_char,
-    selected: bool,
-    enabled: bool,
-) -> bool {
+pub unsafe fn igMenuItem_Bool(label: *const c_char, shortcut: *const c_char, selected: bool, enabled: bool) -> bool {
     static PROC: Proc = Proc::new(c"igMenuItem_Bool");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, bool, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, bool, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, shortcut, selected, enabled) }
 }
 
 /// `igMenuItem_BoolPtr`
 #[inline]
-pub unsafe fn igMenuItem_BoolPtr(
-    label: *const c_char,
-    shortcut: *const c_char,
-    p_selected: *mut bool,
-    enabled: bool,
-) -> bool {
+pub unsafe fn igMenuItem_BoolPtr(label: *const c_char, shortcut: *const c_char, p_selected: *mut bool, enabled: bool) -> bool {
     static PROC: Proc = Proc::new(c"igMenuItem_BoolPtr");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut bool, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, *mut bool, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, shortcut, p_selected, enabled) }
 }
 
@@ -13790,8 +11122,7 @@ pub unsafe fn igMenuItem_BoolPtr(
 #[inline]
 pub unsafe fn igMouseButtonToKey(button: ImGuiMouseButton) -> ImGuiKey {
     static PROC: Proc = Proc::new(c"igMouseButtonToKey");
-    let func: unsafe extern "C" fn(ImGuiMouseButton) -> ImGuiKey =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMouseButton) -> ImGuiKey = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(button) }
 }
 
@@ -13823,8 +11154,7 @@ pub unsafe fn igNavInitRequestApplyResult() {
 #[inline]
 pub unsafe fn igNavInitWindow(window: *mut ImGuiWindow, force_reinit: bool) {
     static PROC: Proc = Proc::new(c"igNavInitWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, force_reinit) }
 }
 
@@ -13854,15 +11184,9 @@ pub unsafe fn igNavMoveRequestCancel() {
 
 /// `igNavMoveRequestForward`
 #[inline]
-pub unsafe fn igNavMoveRequestForward(
-    move_dir: ImGuiDir,
-    clip_dir: ImGuiDir,
-    move_flags: ImGuiNavMoveFlags,
-    scroll_flags: ImGuiScrollFlags,
-) {
+pub unsafe fn igNavMoveRequestForward(move_dir: ImGuiDir, clip_dir: ImGuiDir, move_flags: ImGuiNavMoveFlags, scroll_flags: ImGuiScrollFlags) {
     static PROC: Proc = Proc::new(c"igNavMoveRequestForward");
-    let func: unsafe extern "C" fn(ImGuiDir, ImGuiDir, ImGuiNavMoveFlags, ImGuiScrollFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDir, ImGuiDir, ImGuiNavMoveFlags, ImGuiScrollFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(move_dir, clip_dir, move_flags, scroll_flags) }
 }
 
@@ -13870,34 +11194,23 @@ pub unsafe fn igNavMoveRequestForward(
 #[inline]
 pub unsafe fn igNavMoveRequestResolveWithLastItem(result: *mut ImGuiNavItemData) {
     static PROC: Proc = Proc::new(c"igNavMoveRequestResolveWithLastItem");
-    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNavItemData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(result) }
 }
 
 /// `igNavMoveRequestResolveWithPastTreeNode`
 #[inline]
-pub unsafe fn igNavMoveRequestResolveWithPastTreeNode(
-    result: *mut ImGuiNavItemData,
-    tree_node_data: *mut ImGuiNavTreeNodeData,
-) {
+pub unsafe fn igNavMoveRequestResolveWithPastTreeNode(result: *mut ImGuiNavItemData, tree_node_data: *mut ImGuiNavTreeNodeData) {
     static PROC: Proc = Proc::new(c"igNavMoveRequestResolveWithPastTreeNode");
-    let func: unsafe extern "C" fn(*mut ImGuiNavItemData, *mut ImGuiNavTreeNodeData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiNavItemData, *mut ImGuiNavTreeNodeData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(result, tree_node_data) }
 }
 
 /// `igNavMoveRequestSubmit`
 #[inline]
-pub unsafe fn igNavMoveRequestSubmit(
-    move_dir: ImGuiDir,
-    clip_dir: ImGuiDir,
-    move_flags: ImGuiNavMoveFlags,
-    scroll_flags: ImGuiScrollFlags,
-) {
+pub unsafe fn igNavMoveRequestSubmit(move_dir: ImGuiDir, clip_dir: ImGuiDir, move_flags: ImGuiNavMoveFlags, scroll_flags: ImGuiScrollFlags) {
     static PROC: Proc = Proc::new(c"igNavMoveRequestSubmit");
-    let func: unsafe extern "C" fn(ImGuiDir, ImGuiDir, ImGuiNavMoveFlags, ImGuiScrollFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDir, ImGuiDir, ImGuiNavMoveFlags, ImGuiScrollFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(move_dir, clip_dir, move_flags, scroll_flags) }
 }
 
@@ -13905,8 +11218,7 @@ pub unsafe fn igNavMoveRequestSubmit(
 #[inline]
 pub unsafe fn igNavMoveRequestTryWrapping(window: *mut ImGuiWindow, move_flags: ImGuiNavMoveFlags) {
     static PROC: Proc = Proc::new(c"igNavMoveRequestTryWrapping");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiNavMoveFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiNavMoveFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, move_flags) }
 }
 
@@ -13954,8 +11266,7 @@ pub unsafe fn igNextColumn() {
 #[inline]
 pub unsafe fn igOpenPopupEx(id: ImGuiID, popup_flags: ImGuiPopupFlags) {
     static PROC: Proc = Proc::new(c"igOpenPopupEx");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, popup_flags) }
 }
 
@@ -13963,8 +11274,7 @@ pub unsafe fn igOpenPopupEx(id: ImGuiID, popup_flags: ImGuiPopupFlags) {
 #[inline]
 pub unsafe fn igOpenPopupOnItemClick(str_id: *const c_char, popup_flags: ImGuiPopupFlags) {
     static PROC: Proc = Proc::new(c"igOpenPopupOnItemClick");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, popup_flags) }
 }
 
@@ -13972,8 +11282,7 @@ pub unsafe fn igOpenPopupOnItemClick(str_id: *const c_char, popup_flags: ImGuiPo
 #[inline]
 pub unsafe fn igOpenPopup_ID(id: ImGuiID, popup_flags: ImGuiPopupFlags) {
     static PROC: Proc = Proc::new(c"igOpenPopup_ID");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiPopupFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, popup_flags) }
 }
 
@@ -13981,150 +11290,47 @@ pub unsafe fn igOpenPopup_ID(id: ImGuiID, popup_flags: ImGuiPopupFlags) {
 #[inline]
 pub unsafe fn igOpenPopup_Str(str_id: *const c_char, popup_flags: ImGuiPopupFlags) {
     static PROC: Proc = Proc::new(c"igOpenPopup_Str");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiPopupFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id, popup_flags) }
 }
 
 /// `igPlotEx`
 #[inline]
-pub unsafe fn igPlotEx(
-    a0: ImGuiPlotType,
-    a1: *const c_char,
-    a2: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-    a3: *mut c_void,
-    a4: i32,
-    a5: i32,
-    a6: *const c_char,
-    a7: f32,
-    a8: f32,
-    a9: ImVec2,
-) -> i32 {
+pub unsafe fn igPlotEx(a0: ImGuiPlotType, a1: *const c_char, a2: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, a3: *mut c_void, a4: i32, a5: i32, a6: *const c_char, a7: f32, a8: f32, a9: ImVec2) -> i32 {
     static PROC: Proc = Proc::new(c"igPlotEx");
-    let func: unsafe extern "C" fn(
-        ImGuiPlotType,
-        *const c_char,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-        *mut c_void,
-        i32,
-        i32,
-        *const c_char,
-        f32,
-        f32,
-        ImVec2,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiPlotType, *const c_char, Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, *mut c_void, i32, i32, *const c_char, f32, f32, ImVec2) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) }
 }
 
 /// `igPlotHistogram_FloatPtr`
 #[inline]
-pub unsafe fn igPlotHistogram_FloatPtr(
-    a0: *const c_char,
-    a1: *const f32,
-    a2: i32,
-    a3: i32,
-    a4: *const c_char,
-    a5: f32,
-    a6: f32,
-    a7: ImVec2,
-    a8: i32,
-) {
+pub unsafe fn igPlotHistogram_FloatPtr(a0: *const c_char, a1: *const f32, a2: i32, a3: i32, a4: *const c_char, a5: f32, a6: f32, a7: ImVec2, a8: i32) {
     static PROC: Proc = Proc::new(c"igPlotHistogram_FloatPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const f32,
-        i32,
-        i32,
-        *const c_char,
-        f32,
-        f32,
-        ImVec2,
-        i32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const f32, i32, i32, *const c_char, f32, f32, ImVec2, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `igPlotHistogram_FnFloatPtr`
 #[inline]
-pub unsafe fn igPlotHistogram_FnFloatPtr(
-    a0: *const c_char,
-    a1: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-    a2: *mut c_void,
-    a3: i32,
-    a4: i32,
-    a5: *const c_char,
-    a6: f32,
-    a7: f32,
-    a8: ImVec2,
-) {
+pub unsafe fn igPlotHistogram_FnFloatPtr(a0: *const c_char, a1: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, a2: *mut c_void, a3: i32, a4: i32, a5: *const c_char, a6: f32, a7: f32, a8: ImVec2) {
     static PROC: Proc = Proc::new(c"igPlotHistogram_FnFloatPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-        *mut c_void,
-        i32,
-        i32,
-        *const c_char,
-        f32,
-        f32,
-        ImVec2,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, *mut c_void, i32, i32, *const c_char, f32, f32, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `igPlotLines_FloatPtr`
 #[inline]
-pub unsafe fn igPlotLines_FloatPtr(
-    a0: *const c_char,
-    a1: *const f32,
-    a2: i32,
-    a3: i32,
-    a4: *const c_char,
-    a5: f32,
-    a6: f32,
-    a7: ImVec2,
-    a8: i32,
-) {
+pub unsafe fn igPlotLines_FloatPtr(a0: *const c_char, a1: *const f32, a2: i32, a3: i32, a4: *const c_char, a5: f32, a6: f32, a7: ImVec2, a8: i32) {
     static PROC: Proc = Proc::new(c"igPlotLines_FloatPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *const f32,
-        i32,
-        i32,
-        *const c_char,
-        f32,
-        f32,
-        ImVec2,
-        i32,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const f32, i32, i32, *const c_char, f32, f32, ImVec2, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
 /// `igPlotLines_FnFloatPtr`
 #[inline]
-pub unsafe fn igPlotLines_FnFloatPtr(
-    a0: *const c_char,
-    a1: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-    a2: *mut c_void,
-    a3: i32,
-    a4: i32,
-    a5: *const c_char,
-    a6: f32,
-    a7: f32,
-    a8: ImVec2,
-) {
+pub unsafe fn igPlotLines_FnFloatPtr(a0: *const c_char, a1: Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, a2: *mut c_void, a3: i32, a4: i32, a5: *const c_char, a6: f32, a7: f32, a8: ImVec2) {
     static PROC: Proc = Proc::new(c"igPlotLines_FnFloatPtr");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>,
-        *mut c_void,
-        i32,
-        i32,
-        *const c_char,
-        f32,
-        f32,
-        ImVec2,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, Option<unsafe extern "C" fn(*mut c_void, i32) -> f32>, *mut c_void, i32, i32, *const c_char, f32, f32, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8) }
 }
 
@@ -14228,8 +11434,7 @@ pub unsafe fn igPopTextWrapPos() {
 #[inline]
 pub unsafe fn igProgressBar(fraction: f32, size_arg: ImVec2, overlay: *const c_char) {
     static PROC: Proc = Proc::new(c"igProgressBar");
-    let func: unsafe extern "C" fn(f32, ImVec2, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(f32, ImVec2, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(fraction, size_arg, overlay) }
 }
 
@@ -14243,14 +11448,9 @@ pub unsafe fn igPushButtonRepeat(repeat: bool) {
 
 /// `igPushClipRect`
 #[inline]
-pub unsafe fn igPushClipRect(
-    clip_rect_min: ImVec2,
-    clip_rect_max: ImVec2,
-    intersect_with_current_clip_rect: bool,
-) {
+pub unsafe fn igPushClipRect(clip_rect_min: ImVec2, clip_rect_max: ImVec2, intersect_with_current_clip_rect: bool) {
     static PROC: Proc = Proc::new(c"igPushClipRect");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(clip_rect_min, clip_rect_max, intersect_with_current_clip_rect) }
 }
 
@@ -14314,8 +11514,7 @@ pub unsafe fn igPushID_Str(str_id: *const c_char) {
 #[inline]
 pub unsafe fn igPushID_StrStr(str_id_begin: *const c_char, str_id_end: *const c_char) {
     static PROC: Proc = Proc::new(c"igPushID_StrStr");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(str_id_begin, str_id_end) }
 }
 
@@ -14323,8 +11522,7 @@ pub unsafe fn igPushID_StrStr(str_id_begin: *const c_char, str_id_end: *const c_
 #[inline]
 pub unsafe fn igPushItemFlag(option: ImGuiItemFlags, enabled: bool) {
     static PROC: Proc = Proc::new(c"igPushItemFlag");
-    let func: unsafe extern "C" fn(ImGuiItemFlags, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiItemFlags, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(option, enabled) }
 }
 
@@ -14372,8 +11570,7 @@ pub unsafe fn igPushStyleColor_Vec4(idx: ImGuiCol, col: ImVec4) {
 #[inline]
 pub unsafe fn igPushStyleVar_Float(idx: ImGuiStyleVar, val: f32) {
     static PROC: Proc = Proc::new(c"igPushStyleVar_Float");
-    let func: unsafe extern "C" fn(ImGuiStyleVar, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, val) }
 }
 
@@ -14381,8 +11578,7 @@ pub unsafe fn igPushStyleVar_Float(idx: ImGuiStyleVar, val: f32) {
 #[inline]
 pub unsafe fn igPushStyleVar_Vec2(idx: ImGuiStyleVar, val: ImVec2) {
     static PROC: Proc = Proc::new(c"igPushStyleVar_Vec2");
-    let func: unsafe extern "C" fn(ImGuiStyleVar, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiStyleVar, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(idx, val) }
 }
 
@@ -14406,8 +11602,7 @@ pub unsafe fn igPushTextWrapPos(wrap_local_pos_x: f32) {
 #[inline]
 pub unsafe fn igRadioButton_Bool(label: *const c_char, active: bool) -> bool {
     static PROC: Proc = Proc::new(c"igRadioButton_Bool");
-    let func: unsafe extern "C" fn(*const c_char, bool) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, bool) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, active) }
 }
 
@@ -14415,8 +11610,7 @@ pub unsafe fn igRadioButton_Bool(label: *const c_char, active: bool) -> bool {
 #[inline]
 pub unsafe fn igRadioButton_IntPtr(label: *const c_char, v: *mut i32, v_button: i32) -> bool {
     static PROC: Proc = Proc::new(c"igRadioButton_IntPtr");
-    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_button) }
 }
 
@@ -14424,8 +11618,7 @@ pub unsafe fn igRadioButton_IntPtr(label: *const c_char, v: *mut i32, v_button: 
 #[inline]
 pub unsafe fn igRemoveContextHook(context: *mut ImGuiContext, hook_to_remove: ImGuiID) {
     static PROC: Proc = Proc::new(c"igRemoveContextHook");
-    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiContext, ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(context, hook_to_remove) }
 }
 
@@ -14447,45 +11640,25 @@ pub unsafe fn igRender() {
 
 /// `igRenderArrow`
 #[inline]
-pub unsafe fn igRenderArrow(
-    draw_list: *mut ImDrawList,
-    pos: ImVec2,
-    col: ImU32,
-    dir: ImGuiDir,
-    scale: f32,
-) {
+pub unsafe fn igRenderArrow(draw_list: *mut ImDrawList, pos: ImVec2, col: ImU32, dir: ImGuiDir, scale: f32) {
     static PROC: Proc = Proc::new(c"igRenderArrow");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, ImGuiDir, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, ImGuiDir, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, pos, col, dir, scale) }
 }
 
 /// `igRenderArrowDockMenu`
 #[inline]
-pub unsafe fn igRenderArrowDockMenu(
-    draw_list: *mut ImDrawList,
-    p_min: ImVec2,
-    sz: f32,
-    col: ImU32,
-) {
+pub unsafe fn igRenderArrowDockMenu(draw_list: *mut ImDrawList, p_min: ImVec2, sz: f32, col: ImU32) {
     static PROC: Proc = Proc::new(c"igRenderArrowDockMenu");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, f32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, p_min, sz, col) }
 }
 
 /// `igRenderArrowPointingAt`
 #[inline]
-pub unsafe fn igRenderArrowPointingAt(
-    draw_list: *mut ImDrawList,
-    pos: ImVec2,
-    half_sz: ImVec2,
-    direction: ImGuiDir,
-    col: ImU32,
-) {
+pub unsafe fn igRenderArrowPointingAt(draw_list: *mut ImDrawList, pos: ImVec2, half_sz: ImVec2, direction: ImGuiDir, col: ImU32) {
     static PROC: Proc = Proc::new(c"igRenderArrowPointingAt");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImGuiDir, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImGuiDir, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, pos, half_sz, direction, col) }
 }
 
@@ -14493,8 +11666,7 @@ pub unsafe fn igRenderArrowPointingAt(
 #[inline]
 pub unsafe fn igRenderBullet(draw_list: *mut ImDrawList, pos: ImVec2, col: ImU32) {
     static PROC: Proc = Proc::new(c"igRenderBullet");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, pos, col) }
 }
 
@@ -14502,34 +11674,15 @@ pub unsafe fn igRenderBullet(draw_list: *mut ImDrawList, pos: ImVec2, col: ImU32
 #[inline]
 pub unsafe fn igRenderCheckMark(draw_list: *mut ImDrawList, pos: ImVec2, col: ImU32, sz: f32) {
     static PROC: Proc = Proc::new(c"igRenderCheckMark");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImU32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, pos, col, sz) }
 }
 
 /// `igRenderColorRectWithAlphaCheckerboard`
 #[inline]
-pub unsafe fn igRenderColorRectWithAlphaCheckerboard(
-    draw_list: *mut ImDrawList,
-    p_min: ImVec2,
-    p_max: ImVec2,
-    fill_col: ImU32,
-    grid_step: f32,
-    grid_off: ImVec2,
-    rounding: f32,
-    flags: ImDrawFlags,
-) {
+pub unsafe fn igRenderColorRectWithAlphaCheckerboard(draw_list: *mut ImDrawList, p_min: ImVec2, p_max: ImVec2, fill_col: ImU32, grid_step: f32, grid_off: ImVec2, rounding: f32, flags: ImDrawFlags) {
     static PROC: Proc = Proc::new(c"igRenderColorRectWithAlphaCheckerboard");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImVec2,
-        ImVec2,
-        ImU32,
-        f32,
-        ImVec2,
-        f32,
-        ImDrawFlags,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, ImU32, f32, ImVec2, f32, ImDrawFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, p_min, p_max, fill_col, grid_step, grid_off, rounding, flags) }
 }
 
@@ -14543,16 +11696,9 @@ pub unsafe fn igRenderDragDropTargetRect(bb: ImRect, item_clip_rect: ImRect) {
 
 /// `igRenderFrame`
 #[inline]
-pub unsafe fn igRenderFrame(
-    p_min: ImVec2,
-    p_max: ImVec2,
-    fill_col: ImU32,
-    border: bool,
-    rounding: f32,
-) {
+pub unsafe fn igRenderFrame(p_min: ImVec2, p_max: ImVec2, fill_col: ImU32, border: bool, rounding: f32) {
     static PROC: Proc = Proc::new(c"igRenderFrame");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImU32, bool, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImU32, bool, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(p_min, p_max, fill_col, border, rounding) }
 }
 
@@ -14560,24 +11706,15 @@ pub unsafe fn igRenderFrame(
 #[inline]
 pub unsafe fn igRenderFrameBorder(p_min: ImVec2, p_max: ImVec2, rounding: f32) {
     static PROC: Proc = Proc::new(c"igRenderFrameBorder");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(p_min, p_max, rounding) }
 }
 
 /// `igRenderMouseCursor`
 #[inline]
-pub unsafe fn igRenderMouseCursor(
-    pos: ImVec2,
-    scale: f32,
-    mouse_cursor: ImGuiMouseCursor,
-    col_fill: ImU32,
-    col_border: ImU32,
-    col_shadow: ImU32,
-) {
+pub unsafe fn igRenderMouseCursor(pos: ImVec2, scale: f32, mouse_cursor: ImGuiMouseCursor, col_fill: ImU32, col_border: ImU32, col_shadow: ImU32) {
     static PROC: Proc = Proc::new(c"igRenderMouseCursor");
-    let func: unsafe extern "C" fn(ImVec2, f32, ImGuiMouseCursor, ImU32, ImU32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, f32, ImGuiMouseCursor, ImU32, ImU32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos, scale, mouse_cursor, col_fill, col_border, col_shadow) }
 }
 
@@ -14585,155 +11722,71 @@ pub unsafe fn igRenderMouseCursor(
 #[inline]
 pub unsafe fn igRenderNavHighlight(bb: ImRect, id: ImGuiID, flags: ImGuiNavHighlightFlags) {
     static PROC: Proc = Proc::new(c"igRenderNavHighlight");
-    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiNavHighlightFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiNavHighlightFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, flags) }
 }
 
 /// `igRenderPlatformWindowsDefault`
 #[inline]
-pub unsafe fn igRenderPlatformWindowsDefault(
-    platform_render_arg: *mut c_void,
-    renderer_render_arg: *mut c_void,
-) {
+pub unsafe fn igRenderPlatformWindowsDefault(platform_render_arg: *mut c_void, renderer_render_arg: *mut c_void) {
     static PROC: Proc = Proc::new(c"igRenderPlatformWindowsDefault");
-    let func: unsafe extern "C" fn(*mut c_void, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut c_void, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(platform_render_arg, renderer_render_arg) }
 }
 
 /// `igRenderRectFilledRangeH`
 #[inline]
-pub unsafe fn igRenderRectFilledRangeH(
-    draw_list: *mut ImDrawList,
-    rect: ImRect,
-    col: ImU32,
-    x_start_norm: f32,
-    x_end_norm: f32,
-    rounding: f32,
-) {
+pub unsafe fn igRenderRectFilledRangeH(draw_list: *mut ImDrawList, rect: ImRect, col: ImU32, x_start_norm: f32, x_end_norm: f32, rounding: f32) {
     static PROC: Proc = Proc::new(c"igRenderRectFilledRangeH");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImU32, f32, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImU32, f32, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, rect, col, x_start_norm, x_end_norm, rounding) }
 }
 
 /// `igRenderRectFilledWithHole`
 #[inline]
-pub unsafe fn igRenderRectFilledWithHole(
-    draw_list: *mut ImDrawList,
-    outer: ImRect,
-    inner: ImRect,
-    col: ImU32,
-    rounding: f32,
-) {
+pub unsafe fn igRenderRectFilledWithHole(draw_list: *mut ImDrawList, outer: ImRect, inner: ImRect, col: ImU32, rounding: f32) {
     static PROC: Proc = Proc::new(c"igRenderRectFilledWithHole");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImRect, ImU32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImRect, ImU32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, outer, inner, col, rounding) }
 }
 
 /// `igRenderText`
 #[inline]
-pub unsafe fn igRenderText(
-    pos: ImVec2,
-    text: *const c_char,
-    text_end: *const c_char,
-    hide_text_after_hash: bool,
-) {
+pub unsafe fn igRenderText(pos: ImVec2, text: *const c_char, text_end: *const c_char, hide_text_after_hash: bool) {
     static PROC: Proc = Proc::new(c"igRenderText");
-    let func: unsafe extern "C" fn(ImVec2, *const c_char, *const c_char, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, *const c_char, *const c_char, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos, text, text_end, hide_text_after_hash) }
 }
 
 /// `igRenderTextClipped`
 #[inline]
-pub unsafe fn igRenderTextClipped(
-    pos_min: ImVec2,
-    pos_max: ImVec2,
-    text: *const c_char,
-    text_end: *const c_char,
-    text_size_if_known: *const ImVec2,
-    align: ImVec2,
-    clip_rect: *const ImRect,
-) {
+pub unsafe fn igRenderTextClipped(pos_min: ImVec2, pos_max: ImVec2, text: *const c_char, text_end: *const c_char, text_size_if_known: *const ImVec2, align: ImVec2, clip_rect: *const ImRect) {
     static PROC: Proc = Proc::new(c"igRenderTextClipped");
-    let func: unsafe extern "C" fn(
-        ImVec2,
-        ImVec2,
-        *const c_char,
-        *const c_char,
-        *const ImVec2,
-        ImVec2,
-        *const ImRect,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, *const c_char, *const c_char, *const ImVec2, ImVec2, *const ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos_min, pos_max, text, text_end, text_size_if_known, align, clip_rect) }
 }
 
 /// `igRenderTextClippedEx`
 #[inline]
-pub unsafe fn igRenderTextClippedEx(
-    a0: *mut ImDrawList,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: *const c_char,
-    a4: *const c_char,
-    a5: *const ImVec2,
-    a6: ImVec2,
-    a7: *const ImRect,
-) {
+pub unsafe fn igRenderTextClippedEx(a0: *mut ImDrawList, a1: ImVec2, a2: ImVec2, a3: *const c_char, a4: *const c_char, a5: *const ImVec2, a6: ImVec2, a7: *const ImRect) {
     static PROC: Proc = Proc::new(c"igRenderTextClippedEx");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImVec2,
-        ImVec2,
-        *const c_char,
-        *const c_char,
-        *const ImVec2,
-        ImVec2,
-        *const ImRect,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, *const c_char, *const c_char, *const ImVec2, ImVec2, *const ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
 /// `igRenderTextEllipsis`
 #[inline]
-pub unsafe fn igRenderTextEllipsis(
-    a0: *mut ImDrawList,
-    a1: ImVec2,
-    a2: ImVec2,
-    a3: f32,
-    a4: f32,
-    a5: *const c_char,
-    a6: *const c_char,
-    a7: *const ImVec2,
-) {
+pub unsafe fn igRenderTextEllipsis(a0: *mut ImDrawList, a1: ImVec2, a2: ImVec2, a3: f32, a4: f32, a5: *const c_char, a6: *const c_char, a7: *const ImVec2) {
     static PROC: Proc = Proc::new(c"igRenderTextEllipsis");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImVec2,
-        ImVec2,
-        f32,
-        f32,
-        *const c_char,
-        *const c_char,
-        *const ImVec2,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImVec2, ImVec2, f32, f32, *const c_char, *const c_char, *const ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
 /// `igRenderTextWrapped`
 #[inline]
-pub unsafe fn igRenderTextWrapped(
-    pos: ImVec2,
-    text: *const c_char,
-    text_end: *const c_char,
-    wrap_width: f32,
-) {
+pub unsafe fn igRenderTextWrapped(pos: ImVec2, text: *const c_char, text_end: *const c_char, wrap_width: f32) {
     static PROC: Proc = Proc::new(c"igRenderTextWrapped");
-    let func: unsafe extern "C" fn(ImVec2, *const c_char, *const c_char, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, *const c_char, *const c_char, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos, text, text_end, wrap_width) }
 }
 
@@ -14765,8 +11818,7 @@ pub unsafe fn igSaveIniSettingsToDisk(ini_filename: *const c_char) {
 #[inline]
 pub unsafe fn igSaveIniSettingsToMemory(out_ini_size: *mut usize) -> *const c_char {
     static PROC: Proc = Proc::new(c"igSaveIniSettingsToMemory");
-    let func: unsafe extern "C" fn(*mut usize) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut usize) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(out_ini_size) }
 }
 
@@ -14774,8 +11826,7 @@ pub unsafe fn igSaveIniSettingsToMemory(out_ini_size: *mut usize) -> *const c_ch
 #[inline]
 pub unsafe fn igScaleWindowsInViewport(viewport: *mut ImGuiViewportP, scale: f32) {
     static PROC: Proc = Proc::new(c"igScaleWindowsInViewport");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport, scale) }
 }
 
@@ -14783,8 +11834,7 @@ pub unsafe fn igScaleWindowsInViewport(viewport: *mut ImGuiViewportP, scale: f32
 #[inline]
 pub unsafe fn igScrollToBringRectIntoView(window: *mut ImGuiWindow, rect: ImRect) {
     static PROC: Proc = Proc::new(c"igScrollToBringRectIntoView");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, rect) }
 }
 
@@ -14800,22 +11850,15 @@ pub unsafe fn igScrollToItem(flags: ImGuiScrollFlags) {
 #[inline]
 pub unsafe fn igScrollToRect(window: *mut ImGuiWindow, rect: ImRect, flags: ImGuiScrollFlags) {
     static PROC: Proc = Proc::new(c"igScrollToRect");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect, ImGuiScrollFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect, ImGuiScrollFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, rect, flags) }
 }
 
 /// `igScrollToRectEx`
 #[inline]
-pub unsafe fn igScrollToRectEx(
-    a0: *mut ImVec2,
-    a1: *mut ImGuiWindow,
-    a2: ImRect,
-    a3: ImGuiScrollFlags,
-) {
+pub unsafe fn igScrollToRectEx(a0: *mut ImVec2, a1: *mut ImGuiWindow, a2: ImRect, a3: ImGuiScrollFlags) {
     static PROC: Proc = Proc::new(c"igScrollToRectEx");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow, ImRect, ImGuiScrollFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow, ImRect, ImGuiScrollFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -14829,53 +11872,25 @@ pub unsafe fn igScrollbar(axis: ImGuiAxis) {
 
 /// `igScrollbarEx`
 #[inline]
-pub unsafe fn igScrollbarEx(
-    bb: ImRect,
-    id: ImGuiID,
-    axis: ImGuiAxis,
-    p_scroll_v: *mut ImS64,
-    avail_v: ImS64,
-    contents_v: ImS64,
-    flags: ImDrawFlags,
-) -> bool {
+pub unsafe fn igScrollbarEx(bb: ImRect, id: ImGuiID, axis: ImGuiAxis, p_scroll_v: *mut ImS64, avail_v: ImS64, contents_v: ImS64, flags: ImDrawFlags) -> bool {
     static PROC: Proc = Proc::new(c"igScrollbarEx");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        ImGuiAxis,
-        *mut ImS64,
-        ImS64,
-        ImS64,
-        ImDrawFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiAxis, *mut ImS64, ImS64, ImS64, ImDrawFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, axis, p_scroll_v, avail_v, contents_v, flags) }
 }
 
 /// `igSelectable_Bool`
 #[inline]
-pub unsafe fn igSelectable_Bool(
-    label: *const c_char,
-    selected: bool,
-    flags: ImGuiSelectableFlags,
-    size: ImVec2,
-) -> bool {
+pub unsafe fn igSelectable_Bool(label: *const c_char, selected: bool, flags: ImGuiSelectableFlags, size: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igSelectable_Bool");
-    let func: unsafe extern "C" fn(*const c_char, bool, ImGuiSelectableFlags, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, bool, ImGuiSelectableFlags, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, selected, flags, size) }
 }
 
 /// `igSelectable_BoolPtr`
 #[inline]
-pub unsafe fn igSelectable_BoolPtr(
-    label: *const c_char,
-    p_selected: *mut bool,
-    flags: ImGuiSelectableFlags,
-    size: ImVec2,
-) -> bool {
+pub unsafe fn igSelectable_BoolPtr(label: *const c_char, p_selected: *mut bool, flags: ImGuiSelectableFlags, size: ImVec2) -> bool {
     static PROC: Proc = Proc::new(c"igSelectable_BoolPtr");
-    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiSelectableFlags, ImVec2) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut bool, ImGuiSelectableFlags, ImVec2) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, p_selected, flags, size) }
 }
 
@@ -14891,8 +11906,7 @@ pub unsafe fn igSeparator() {
 #[inline]
 pub unsafe fn igSeparatorEx(flags: ImGuiSeparatorFlags, thickness: f32) {
     static PROC: Proc = Proc::new(c"igSeparatorEx");
-    let func: unsafe extern "C" fn(ImGuiSeparatorFlags, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiSeparatorFlags, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags, thickness) }
 }
 
@@ -14906,15 +11920,9 @@ pub unsafe fn igSeparatorText(label: *const c_char) {
 
 /// `igSeparatorTextEx`
 #[inline]
-pub unsafe fn igSeparatorTextEx(
-    id: ImGuiID,
-    label: *const c_char,
-    label_end: *const c_char,
-    extra_width: f32,
-) {
+pub unsafe fn igSeparatorTextEx(id: ImGuiID, label: *const c_char, label_end: *const c_char, extra_width: f32) {
     static PROC: Proc = Proc::new(c"igSeparatorTextEx");
-    let func: unsafe extern "C" fn(ImGuiID, *const c_char, *const c_char, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, *const c_char, *const c_char, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, label, label_end, extra_width) }
 }
 
@@ -14922,8 +11930,7 @@ pub unsafe fn igSeparatorTextEx(
 #[inline]
 pub unsafe fn igSetActiveID(id: ImGuiID, window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igSetActiveID");
-    let func: unsafe extern "C" fn(ImGuiID, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, window) }
 }
 
@@ -14937,14 +11944,9 @@ pub unsafe fn igSetActiveIdUsingAllKeyboardKeys() {
 
 /// `igSetAllocatorFunctions`
 #[inline]
-pub unsafe fn igSetAllocatorFunctions(
-    alloc_func: ImGuiMemAllocFunc,
-    free_func: ImGuiMemFreeFunc,
-    user_data: *mut c_void,
-) {
+pub unsafe fn igSetAllocatorFunctions(alloc_func: ImGuiMemAllocFunc, free_func: ImGuiMemFreeFunc, user_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"igSetAllocatorFunctions");
-    let func: unsafe extern "C" fn(ImGuiMemAllocFunc, ImGuiMemFreeFunc, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiMemAllocFunc, ImGuiMemFreeFunc, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(alloc_func, free_func, user_data) }
 }
 
@@ -14960,8 +11962,7 @@ pub unsafe fn igSetClipboardText(text: *const c_char) {
 #[inline]
 pub unsafe fn igSetColorEditOptions(flags: ImGuiColorEditFlags) {
     static PROC: Proc = Proc::new(c"igSetColorEditOptions");
-    let func: unsafe extern "C" fn(ImGuiColorEditFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiColorEditFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -15001,8 +12002,7 @@ pub unsafe fn igSetCurrentFont(font: *mut ImFont) {
 #[inline]
 pub unsafe fn igSetCurrentViewport(window: *mut ImGuiWindow, viewport: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"igSetCurrentViewport");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, viewport) }
 }
 
@@ -15040,15 +12040,9 @@ pub unsafe fn igSetCursorScreenPos(pos: ImVec2) {
 
 /// `igSetDragDropPayload`
 #[inline]
-pub unsafe fn igSetDragDropPayload(
-    type_: *const c_char,
-    data: *const c_void,
-    sz: usize,
-    cond: ImGuiCond,
-) -> bool {
+pub unsafe fn igSetDragDropPayload(type_: *const c_char, data: *const c_void, sz: usize, cond: ImGuiCond) -> bool {
     static PROC: Proc = Proc::new(c"igSetDragDropPayload");
-    let func: unsafe extern "C" fn(*const c_char, *const c_void, usize, ImGuiCond) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_void, usize, ImGuiCond) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(type_, data, sz, cond) }
 }
 
@@ -15056,8 +12050,7 @@ pub unsafe fn igSetDragDropPayload(
 #[inline]
 pub unsafe fn igSetFocusID(id: ImGuiID, window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igSetFocusID");
-    let func: unsafe extern "C" fn(ImGuiID, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, window) }
 }
 
@@ -15081,8 +12074,7 @@ pub unsafe fn igSetItemDefaultFocus() {
 #[inline]
 pub unsafe fn igSetItemKeyOwner(key: ImGuiKey, flags: ImGuiInputFlags) {
     static PROC: Proc = Proc::new(c"igSetItemKeyOwner");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiInputFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiInputFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, flags) }
 }
 
@@ -15090,8 +12082,7 @@ pub unsafe fn igSetItemKeyOwner(key: ImGuiKey, flags: ImGuiInputFlags) {
 #[inline]
 pub unsafe fn igSetItemTooltipV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igSetItemTooltipV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -15099,21 +12090,15 @@ pub unsafe fn igSetItemTooltipV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igSetKeyOwner(key: ImGuiKey, owner_id: ImGuiID, flags: ImGuiInputFlags) {
     static PROC: Proc = Proc::new(c"igSetKeyOwner");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID, ImGuiInputFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID, ImGuiInputFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, owner_id, flags) }
 }
 
 /// `igSetKeyOwnersForKeyChord`
 #[inline]
-pub unsafe fn igSetKeyOwnersForKeyChord(
-    key: ImGuiKeyChord,
-    owner_id: ImGuiID,
-    flags: ImGuiInputFlags,
-) {
+pub unsafe fn igSetKeyOwnersForKeyChord(key: ImGuiKeyChord, owner_id: ImGuiID, flags: ImGuiInputFlags) {
     static PROC: Proc = Proc::new(c"igSetKeyOwnersForKeyChord");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiID, ImGuiInputFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiID, ImGuiInputFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, owner_id, flags) }
 }
 
@@ -15127,15 +12112,9 @@ pub unsafe fn igSetKeyboardFocusHere(offset: i32) {
 
 /// `igSetLastItemData`
 #[inline]
-pub unsafe fn igSetLastItemData(
-    item_id: ImGuiID,
-    in_flags: ImGuiItemFlags,
-    status_flags: ImGuiItemStatusFlags,
-    item_rect: ImRect,
-) {
+pub unsafe fn igSetLastItemData(item_id: ImGuiID, in_flags: ImGuiItemFlags, status_flags: ImGuiItemStatusFlags, item_rect: ImRect) {
     static PROC: Proc = Proc::new(c"igSetLastItemData");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiItemFlags, ImGuiItemStatusFlags, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiItemFlags, ImGuiItemStatusFlags, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(item_id, in_flags, status_flags, item_rect) }
 }
 
@@ -15157,15 +12136,9 @@ pub unsafe fn igSetNavFocusScope(focus_scope_id: ImGuiID) {
 
 /// `igSetNavID`
 #[inline]
-pub unsafe fn igSetNavID(
-    id: ImGuiID,
-    nav_layer: ImGuiNavLayer,
-    focus_scope_id: ImGuiID,
-    rect_rel: ImRect,
-) {
+pub unsafe fn igSetNavID(id: ImGuiID, nav_layer: ImGuiNavLayer, focus_scope_id: ImGuiID, rect_rel: ImRect) {
     static PROC: Proc = Proc::new(c"igSetNavID");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiNavLayer, ImGuiID, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiNavLayer, ImGuiID, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, nav_layer, focus_scope_id, rect_rel) }
 }
 
@@ -15213,8 +12186,7 @@ pub unsafe fn igSetNextItemOpen(is_open: bool, cond: ImGuiCond) {
 #[inline]
 pub unsafe fn igSetNextItemRefVal(data_type: ImGuiDataType, p_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"igSetNextItemRefVal");
-    let func: unsafe extern "C" fn(ImGuiDataType, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiDataType, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(data_type, p_data) }
 }
 
@@ -15222,8 +12194,7 @@ pub unsafe fn igSetNextItemRefVal(data_type: ImGuiDataType, p_data: *mut c_void)
 #[inline]
 pub unsafe fn igSetNextItemSelectionUserData(selection_user_data: ImGuiSelectionUserData) {
     static PROC: Proc = Proc::new(c"igSetNextItemSelectionUserData");
-    let func: unsafe extern "C" fn(ImGuiSelectionUserData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiSelectionUserData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(selection_user_data) }
 }
 
@@ -15231,8 +12202,7 @@ pub unsafe fn igSetNextItemSelectionUserData(selection_user_data: ImGuiSelection
 #[inline]
 pub unsafe fn igSetNextItemShortcut(key_chord: ImGuiKeyChord, flags: ImGuiInputFlags) {
     static PROC: Proc = Proc::new(c"igSetNextItemShortcut");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, flags) }
 }
 
@@ -15256,8 +12226,7 @@ pub unsafe fn igSetNextWindowBgAlpha(alpha: f32) {
 #[inline]
 pub unsafe fn igSetNextWindowClass(window_class: *const ImGuiWindowClass) {
     static PROC: Proc = Proc::new(c"igSetNextWindowClass");
-    let func: unsafe extern "C" fn(*const ImGuiWindowClass) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiWindowClass) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window_class) }
 }
 
@@ -15281,8 +12250,7 @@ pub unsafe fn igSetNextWindowContentSize(size: ImVec2) {
 #[inline]
 pub unsafe fn igSetNextWindowDockID(dock_id: ImGuiID, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetNextWindowDockID");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(dock_id, cond) }
 }
 
@@ -15298,8 +12266,7 @@ pub unsafe fn igSetNextWindowFocus() {
 #[inline]
 pub unsafe fn igSetNextWindowPos(pos: ImVec2, cond: ImGuiCond, pivot: ImVec2) {
     static PROC: Proc = Proc::new(c"igSetNextWindowPos");
-    let func: unsafe extern "C" fn(ImVec2, ImGuiCond, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImGuiCond, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(pos, cond, pivot) }
 }
 
@@ -15307,8 +12274,7 @@ pub unsafe fn igSetNextWindowPos(pos: ImVec2, cond: ImGuiCond, pivot: ImVec2) {
 #[inline]
 pub unsafe fn igSetNextWindowRefreshPolicy(flags: ImGuiWindowRefreshFlags) {
     static PROC: Proc = Proc::new(c"igSetNextWindowRefreshPolicy");
-    let func: unsafe extern "C" fn(ImGuiWindowRefreshFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiWindowRefreshFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(flags) }
 }
 
@@ -15330,15 +12296,9 @@ pub unsafe fn igSetNextWindowSize(size: ImVec2, cond: ImGuiCond) {
 
 /// `igSetNextWindowSizeConstraints`
 #[inline]
-pub unsafe fn igSetNextWindowSizeConstraints(
-    size_min: ImVec2,
-    size_max: ImVec2,
-    custom_callback: ImGuiSizeCallback,
-    custom_callback_data: *mut c_void,
-) {
+pub unsafe fn igSetNextWindowSizeConstraints(size_min: ImVec2, size_max: ImVec2, custom_callback: ImGuiSizeCallback, custom_callback_data: *mut c_void) {
     static PROC: Proc = Proc::new(c"igSetNextWindowSizeConstraints");
-    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImGuiSizeCallback, *mut c_void) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec2, ImVec2, ImGuiSizeCallback, *mut c_void) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(size_min, size_max, custom_callback, custom_callback_data) }
 }
 
@@ -15360,14 +12320,9 @@ pub unsafe fn igSetScrollFromPosX_Float(local_x: f32, center_x_ratio: f32) {
 
 /// `igSetScrollFromPosX_WindowPtr`
 #[inline]
-pub unsafe fn igSetScrollFromPosX_WindowPtr(
-    window: *mut ImGuiWindow,
-    local_x: f32,
-    center_x_ratio: f32,
-) {
+pub unsafe fn igSetScrollFromPosX_WindowPtr(window: *mut ImGuiWindow, local_x: f32, center_x_ratio: f32) {
     static PROC: Proc = Proc::new(c"igSetScrollFromPosX_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, local_x, center_x_ratio) }
 }
 
@@ -15381,14 +12336,9 @@ pub unsafe fn igSetScrollFromPosY_Float(local_y: f32, center_y_ratio: f32) {
 
 /// `igSetScrollFromPosY_WindowPtr`
 #[inline]
-pub unsafe fn igSetScrollFromPosY_WindowPtr(
-    window: *mut ImGuiWindow,
-    local_y: f32,
-    center_y_ratio: f32,
-) {
+pub unsafe fn igSetScrollFromPosY_WindowPtr(window: *mut ImGuiWindow, local_y: f32, center_y_ratio: f32) {
     static PROC: Proc = Proc::new(c"igSetScrollFromPosY_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, local_y, center_y_ratio) }
 }
 
@@ -15420,8 +12370,7 @@ pub unsafe fn igSetScrollX_Float(scroll_x: f32) {
 #[inline]
 pub unsafe fn igSetScrollX_WindowPtr(window: *mut ImGuiWindow, scroll_x: f32) {
     static PROC: Proc = Proc::new(c"igSetScrollX_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, scroll_x) }
 }
 
@@ -15437,21 +12386,15 @@ pub unsafe fn igSetScrollY_Float(scroll_y: f32) {
 #[inline]
 pub unsafe fn igSetScrollY_WindowPtr(window: *mut ImGuiWindow, scroll_y: f32) {
     static PROC: Proc = Proc::new(c"igSetScrollY_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, scroll_y) }
 }
 
 /// `igSetShortcutRouting`
 #[inline]
-pub unsafe fn igSetShortcutRouting(
-    key_chord: ImGuiKeyChord,
-    flags: ImGuiInputFlags,
-    owner_id: ImGuiID,
-) -> bool {
+pub unsafe fn igSetShortcutRouting(key_chord: ImGuiKeyChord, flags: ImGuiInputFlags, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igSetShortcutRouting");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, flags, owner_id) }
 }
 
@@ -15475,8 +12418,7 @@ pub unsafe fn igSetTabItemClosed(tab_or_docked_window_label: *const c_char) {
 #[inline]
 pub unsafe fn igSetTooltipV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igSetTooltipV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -15484,8 +12426,7 @@ pub unsafe fn igSetTooltipV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igSetWindowClipRectBeforeSetChannel(window: *mut ImGuiWindow, clip_rect: ImRect) {
     static PROC: Proc = Proc::new(c"igSetWindowClipRectBeforeSetChannel");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, clip_rect) }
 }
 
@@ -15501,21 +12442,15 @@ pub unsafe fn igSetWindowCollapsed_Bool(collapsed: bool, cond: ImGuiCond) {
 #[inline]
 pub unsafe fn igSetWindowCollapsed_Str(name: *const c_char, collapsed: bool, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowCollapsed_Str");
-    let func: unsafe extern "C" fn(*const c_char, bool, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, bool, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, collapsed, cond) }
 }
 
 /// `igSetWindowCollapsed_WindowPtr`
 #[inline]
-pub unsafe fn igSetWindowCollapsed_WindowPtr(
-    window: *mut ImGuiWindow,
-    collapsed: bool,
-    cond: ImGuiCond,
-) {
+pub unsafe fn igSetWindowCollapsed_WindowPtr(window: *mut ImGuiWindow, collapsed: bool, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowCollapsed_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, bool, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, collapsed, cond) }
 }
 
@@ -15523,8 +12458,7 @@ pub unsafe fn igSetWindowCollapsed_WindowPtr(
 #[inline]
 pub unsafe fn igSetWindowDock(window: *mut ImGuiWindow, dock_id: ImGuiID, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowDock");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiID, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiID, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, dock_id, cond) }
 }
 
@@ -15564,20 +12498,15 @@ pub unsafe fn igSetWindowHiddenAndSkipItemsForCurrentFrame(window: *mut ImGuiWin
 #[inline]
 pub unsafe fn igSetWindowHitTestHole(window: *mut ImGuiWindow, pos: ImVec2, size: ImVec2) {
     static PROC: Proc = Proc::new(c"igSetWindowHitTestHole");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, pos, size) }
 }
 
 /// `igSetWindowParentWindowForFocusRoute`
 #[inline]
-pub unsafe fn igSetWindowParentWindowForFocusRoute(
-    window: *mut ImGuiWindow,
-    parent_window: *mut ImGuiWindow,
-) {
+pub unsafe fn igSetWindowParentWindowForFocusRoute(window: *mut ImGuiWindow, parent_window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igSetWindowParentWindowForFocusRoute");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, parent_window) }
 }
 
@@ -15585,8 +12514,7 @@ pub unsafe fn igSetWindowParentWindowForFocusRoute(
 #[inline]
 pub unsafe fn igSetWindowPos_Str(name: *const c_char, pos: ImVec2, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowPos_Str");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, pos, cond) }
 }
 
@@ -15602,8 +12530,7 @@ pub unsafe fn igSetWindowPos_Vec2(pos: ImVec2, cond: ImGuiCond) {
 #[inline]
 pub unsafe fn igSetWindowPos_WindowPtr(window: *mut ImGuiWindow, pos: ImVec2, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowPos_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, pos, cond) }
 }
 
@@ -15611,8 +12538,7 @@ pub unsafe fn igSetWindowPos_WindowPtr(window: *mut ImGuiWindow, pos: ImVec2, co
 #[inline]
 pub unsafe fn igSetWindowSize_Str(name: *const c_char, size: ImVec2, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowSize_Str");
-    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(name, size, cond) }
 }
 
@@ -15628,8 +12554,7 @@ pub unsafe fn igSetWindowSize_Vec2(size: ImVec2, cond: ImGuiCond) {
 #[inline]
 pub unsafe fn igSetWindowSize_WindowPtr(window: *mut ImGuiWindow, size: ImVec2, cond: ImGuiCond) {
     static PROC: Proc = Proc::new(c"igSetWindowSize_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImGuiCond) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImVec2, ImGuiCond) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, size, cond) }
 }
 
@@ -15637,81 +12562,39 @@ pub unsafe fn igSetWindowSize_WindowPtr(window: *mut ImGuiWindow, size: ImVec2, 
 #[inline]
 pub unsafe fn igSetWindowViewport(window: *mut ImGuiWindow, viewport: *mut ImGuiViewportP) {
     static PROC: Proc = Proc::new(c"igSetWindowViewport");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiViewportP) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiViewportP) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, viewport) }
 }
 
 /// `igShadeVertsLinearColorGradientKeepAlpha`
 #[inline]
-pub unsafe fn igShadeVertsLinearColorGradientKeepAlpha(
-    draw_list: *mut ImDrawList,
-    vert_start_idx: i32,
-    vert_end_idx: i32,
-    gradient_p0: ImVec2,
-    gradient_p1: ImVec2,
-    col0: ImU32,
-    col1: ImU32,
-) {
+pub unsafe fn igShadeVertsLinearColorGradientKeepAlpha(draw_list: *mut ImDrawList, vert_start_idx: i32, vert_end_idx: i32, gradient_p0: ImVec2, gradient_p1: ImVec2, col0: ImU32, col1: ImU32) {
     static PROC: Proc = Proc::new(c"igShadeVertsLinearColorGradientKeepAlpha");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32, ImVec2, ImVec2, ImU32, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32, ImVec2, ImVec2, ImU32, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, vert_start_idx, vert_end_idx, gradient_p0, gradient_p1, col0, col1) }
 }
 
 /// `igShadeVertsLinearUV`
 #[inline]
-pub unsafe fn igShadeVertsLinearUV(
-    draw_list: *mut ImDrawList,
-    vert_start_idx: i32,
-    vert_end_idx: i32,
-    a: ImVec2,
-    b: ImVec2,
-    uv_a: ImVec2,
-    uv_b: ImVec2,
-    clamp: bool,
-) {
+pub unsafe fn igShadeVertsLinearUV(draw_list: *mut ImDrawList, vert_start_idx: i32, vert_end_idx: i32, a: ImVec2, b: ImVec2, uv_a: ImVec2, uv_b: ImVec2, clamp: bool) {
     static PROC: Proc = Proc::new(c"igShadeVertsLinearUV");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        i32,
-        i32,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        ImVec2,
-        bool,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32, ImVec2, ImVec2, ImVec2, ImVec2, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, vert_start_idx, vert_end_idx, a, b, uv_a, uv_b, clamp) }
 }
 
 /// `igShadeVertsTransformPos`
 #[inline]
-pub unsafe fn igShadeVertsTransformPos(
-    draw_list: *mut ImDrawList,
-    vert_start_idx: i32,
-    vert_end_idx: i32,
-    pivot_in: ImVec2,
-    cos_a: f32,
-    sin_a: f32,
-    pivot_out: ImVec2,
-) {
+pub unsafe fn igShadeVertsTransformPos(draw_list: *mut ImDrawList, vert_start_idx: i32, vert_end_idx: i32, pivot_in: ImVec2, cos_a: f32, sin_a: f32, pivot_out: ImVec2) {
     static PROC: Proc = Proc::new(c"igShadeVertsTransformPos");
-    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32, ImVec2, f32, f32, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, i32, i32, ImVec2, f32, f32, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, vert_start_idx, vert_end_idx, pivot_in, cos_a, sin_a, pivot_out) }
 }
 
 /// `igShortcut_ID`
 #[inline]
-pub unsafe fn igShortcut_ID(
-    key_chord: ImGuiKeyChord,
-    flags: ImGuiInputFlags,
-    owner_id: ImGuiID,
-) -> bool {
+pub unsafe fn igShortcut_ID(key_chord: ImGuiKeyChord, flags: ImGuiInputFlags, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igShortcut_ID");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, flags, owner_id) }
 }
 
@@ -15719,8 +12602,7 @@ pub unsafe fn igShortcut_ID(
 #[inline]
 pub unsafe fn igShortcut_Nil(key_chord: ImGuiKeyChord, flags: ImGuiInputFlags) -> bool {
     static PROC: Proc = Proc::new(c"igShortcut_Nil");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiInputFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, flags) }
 }
 
@@ -15792,8 +12674,7 @@ pub unsafe fn igShowStyleEditor(ref_: *mut ImGuiStyle) {
 #[inline]
 pub unsafe fn igShowStyleSelector(label: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"igShowStyleSelector");
-    let func: unsafe extern "C" fn(*const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label) }
 }
 
@@ -15809,8 +12690,7 @@ pub unsafe fn igShowUserGuide() {
 #[inline]
 pub unsafe fn igShrinkWidths(items: *mut ImGuiShrinkWidthItem, count: i32, width_excess: f32) {
     static PROC: Proc = Proc::new(c"igShrinkWidths");
-    let func: unsafe extern "C" fn(*mut ImGuiShrinkWidthItem, i32, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiShrinkWidthItem, i32, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(items, count, width_excess) }
 }
 
@@ -15824,277 +12704,97 @@ pub unsafe fn igShutdown() {
 
 /// `igSliderAngle`
 #[inline]
-pub unsafe fn igSliderAngle(
-    label: *const c_char,
-    v_rad: *mut f32,
-    v_degrees_min: f32,
-    v_degrees_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderAngle(label: *const c_char, v_rad: *mut f32, v_degrees_min: f32, v_degrees_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderAngle");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v_rad, v_degrees_min, v_degrees_max, format, flags) }
 }
 
 /// `igSliderBehavior`
 #[inline]
-pub unsafe fn igSliderBehavior(
-    bb: ImRect,
-    id: ImGuiID,
-    data_type: ImGuiDataType,
-    p_v: *mut c_void,
-    p_min: *const c_void,
-    p_max: *const c_void,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-    out_grab_bb: *mut ImRect,
-) -> bool {
+pub unsafe fn igSliderBehavior(bb: ImRect, id: ImGuiID, data_type: ImGuiDataType, p_v: *mut c_void, p_min: *const c_void, p_max: *const c_void, format: *const c_char, flags: ImGuiSliderFlags, out_grab_bb: *mut ImRect) -> bool {
     static PROC: Proc = Proc::new(c"igSliderBehavior");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-        *mut ImRect,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiDataType, *mut c_void, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags, *mut ImRect) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, data_type, p_v, p_min, p_max, format, flags, out_grab_bb) }
 }
 
 /// `igSliderFloat`
 #[inline]
-pub unsafe fn igSliderFloat(
-    label: *const c_char,
-    v: *mut f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderFloat(label: *const c_char, v: *mut f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderFloat");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderFloat2`
 #[inline]
-pub unsafe fn igSliderFloat2(
-    label: *const c_char,
-    v: *mut f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderFloat2(label: *const c_char, v: *mut f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderFloat2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderFloat3`
 #[inline]
-pub unsafe fn igSliderFloat3(
-    label: *const c_char,
-    v: *mut f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderFloat3(label: *const c_char, v: *mut f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderFloat3");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderFloat4`
 #[inline]
-pub unsafe fn igSliderFloat4(
-    label: *const c_char,
-    v: *mut f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderFloat4(label: *const c_char, v: *mut f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderFloat4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderInt`
 #[inline]
-pub unsafe fn igSliderInt(
-    label: *const c_char,
-    v: *mut i32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderInt(label: *const c_char, v: *mut i32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderInt");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderInt2`
 #[inline]
-pub unsafe fn igSliderInt2(
-    label: *const c_char,
-    v: *mut i32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderInt2(label: *const c_char, v: *mut i32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderInt2");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderInt3`
 #[inline]
-pub unsafe fn igSliderInt3(
-    label: *const c_char,
-    v: *mut i32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderInt3(label: *const c_char, v: *mut i32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderInt3");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderInt4`
 #[inline]
-pub unsafe fn igSliderInt4(
-    label: *const c_char,
-    v: *mut i32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderInt4(label: *const c_char, v: *mut i32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderInt4");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        *mut i32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *mut i32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, v, v_min, v_max, format, flags) }
 }
 
 /// `igSliderScalar`
 #[inline]
-pub unsafe fn igSliderScalar(
-    label: *const c_char,
-    data_type: ImGuiDataType,
-    p_data: *mut c_void,
-    p_min: *const c_void,
-    p_max: *const c_void,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderScalar(label: *const c_char, data_type: ImGuiDataType, p_data: *mut c_void, p_min: *const c_void, p_max: *const c_void, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderScalar");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, data_type, p_data, p_min, p_max, format, flags) }
 }
 
 /// `igSliderScalarN`
 #[inline]
-pub unsafe fn igSliderScalarN(
-    label: *const c_char,
-    data_type: ImGuiDataType,
-    p_data: *mut c_void,
-    components: i32,
-    p_min: *const c_void,
-    p_max: *const c_void,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igSliderScalarN(label: *const c_char, data_type: ImGuiDataType, p_data: *mut c_void, components: i32, p_min: *const c_void, p_max: *const c_void, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igSliderScalarN");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        i32,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiDataType, *mut c_void, i32, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, data_type, p_data, components, p_min, p_max, format, flags) }
 }
 
@@ -16102,8 +12802,7 @@ pub unsafe fn igSliderScalarN(
 #[inline]
 pub unsafe fn igSmallButton(label: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"igSmallButton");
-    let func: unsafe extern "C" fn(*const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label) }
 }
 
@@ -16117,31 +12816,9 @@ pub unsafe fn igSpacing() {
 
 /// `igSplitterBehavior`
 #[inline]
-pub unsafe fn igSplitterBehavior(
-    a0: ImRect,
-    a1: ImGuiID,
-    a2: ImGuiAxis,
-    a3: *mut f32,
-    a4: *mut f32,
-    a5: f32,
-    a6: f32,
-    a7: f32,
-    a8: f32,
-    a9: ImU32,
-) -> bool {
+pub unsafe fn igSplitterBehavior(a0: ImRect, a1: ImGuiID, a2: ImGuiAxis, a3: *mut f32, a4: *mut f32, a5: f32, a6: f32, a7: f32, a8: f32, a9: ImU32) -> bool {
     static PROC: Proc = Proc::new(c"igSplitterBehavior");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        ImGuiAxis,
-        *mut f32,
-        *mut f32,
-        f32,
-        f32,
-        f32,
-        f32,
-        ImU32,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, ImGuiAxis, *mut f32, *mut f32, f32, f32, f32, f32, ImU32) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) }
 }
 
@@ -16155,14 +12832,9 @@ pub unsafe fn igStartMouseMovingWindow(window: *mut ImGuiWindow) {
 
 /// `igStartMouseMovingWindowOrNode`
 #[inline]
-pub unsafe fn igStartMouseMovingWindowOrNode(
-    window: *mut ImGuiWindow,
-    node: *mut ImGuiDockNode,
-    undock: bool,
-) {
+pub unsafe fn igStartMouseMovingWindowOrNode(window: *mut ImGuiWindow, node: *mut ImGuiDockNode, undock: bool) {
     static PROC: Proc = Proc::new(c"igStartMouseMovingWindowOrNode");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiDockNode, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, *mut ImGuiDockNode, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, node, undock) }
 }
 
@@ -16192,14 +12864,9 @@ pub unsafe fn igStyleColorsLight(dst: *mut ImGuiStyle) {
 
 /// `igTabBarAddTab`
 #[inline]
-pub unsafe fn igTabBarAddTab(
-    tab_bar: *mut ImGuiTabBar,
-    tab_flags: ImGuiTabItemFlags,
-    window: *mut ImGuiWindow,
-) {
+pub unsafe fn igTabBarAddTab(tab_bar: *mut ImGuiTabBar, tab_flags: ImGuiTabItemFlags, window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igTabBarAddTab");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiTabItemFlags, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiTabItemFlags, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab_flags, window) }
 }
 
@@ -16207,19 +12874,15 @@ pub unsafe fn igTabBarAddTab(
 #[inline]
 pub unsafe fn igTabBarCloseTab(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem) {
     static PROC: Proc = Proc::new(c"igTabBarCloseTab");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab) }
 }
 
 /// `igTabBarFindMostRecentlySelectedTabForActiveWindow`
 #[inline]
-pub unsafe fn igTabBarFindMostRecentlySelectedTabForActiveWindow(
-    tab_bar: *mut ImGuiTabBar,
-) -> *mut ImGuiTabItem {
+pub unsafe fn igTabBarFindMostRecentlySelectedTabForActiveWindow(tab_bar: *mut ImGuiTabBar) -> *mut ImGuiTabItem {
     static PROC: Proc = Proc::new(c"igTabBarFindMostRecentlySelectedTabForActiveWindow");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> *mut ImGuiTabItem =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> *mut ImGuiTabItem = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar) }
 }
 
@@ -16227,8 +12890,7 @@ pub unsafe fn igTabBarFindMostRecentlySelectedTabForActiveWindow(
 #[inline]
 pub unsafe fn igTabBarFindTabByID(tab_bar: *mut ImGuiTabBar, tab_id: ImGuiID) -> *mut ImGuiTabItem {
     static PROC: Proc = Proc::new(c"igTabBarFindTabByID");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiID) -> *mut ImGuiTabItem =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiID) -> *mut ImGuiTabItem = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab_id) }
 }
 
@@ -16236,8 +12898,7 @@ pub unsafe fn igTabBarFindTabByID(tab_bar: *mut ImGuiTabBar, tab_id: ImGuiID) ->
 #[inline]
 pub unsafe fn igTabBarFindTabByOrder(tab_bar: *mut ImGuiTabBar, order: i32) -> *mut ImGuiTabItem {
     static PROC: Proc = Proc::new(c"igTabBarFindTabByOrder");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, i32) -> *mut ImGuiTabItem =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, i32) -> *mut ImGuiTabItem = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, order) }
 }
 
@@ -16245,20 +12906,15 @@ pub unsafe fn igTabBarFindTabByOrder(tab_bar: *mut ImGuiTabBar, order: i32) -> *
 #[inline]
 pub unsafe fn igTabBarGetCurrentTab(tab_bar: *mut ImGuiTabBar) -> *mut ImGuiTabItem {
     static PROC: Proc = Proc::new(c"igTabBarGetCurrentTab");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> *mut ImGuiTabItem =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> *mut ImGuiTabItem = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar) }
 }
 
 /// `igTabBarGetTabName`
 #[inline]
-pub unsafe fn igTabBarGetTabName(
-    tab_bar: *mut ImGuiTabBar,
-    tab: *mut ImGuiTabItem,
-) -> *const c_char {
+pub unsafe fn igTabBarGetTabName(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem) -> *const c_char {
     static PROC: Proc = Proc::new(c"igTabBarGetTabName");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab) }
 }
 
@@ -16266,8 +12922,7 @@ pub unsafe fn igTabBarGetTabName(
 #[inline]
 pub unsafe fn igTabBarGetTabOrder(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem) -> i32 {
     static PROC: Proc = Proc::new(c"igTabBarGetTabOrder");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) -> i32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab) }
 }
 
@@ -16275,8 +12930,7 @@ pub unsafe fn igTabBarGetTabOrder(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabI
 #[inline]
 pub unsafe fn igTabBarProcessReorder(tab_bar: *mut ImGuiTabBar) -> bool {
     static PROC: Proc = Proc::new(c"igTabBarProcessReorder");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar) }
 }
 
@@ -16284,8 +12938,7 @@ pub unsafe fn igTabBarProcessReorder(tab_bar: *mut ImGuiTabBar) -> bool {
 #[inline]
 pub unsafe fn igTabBarQueueFocus(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem) {
     static PROC: Proc = Proc::new(c"igTabBarQueueFocus");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab) }
 }
 
@@ -16293,21 +12946,15 @@ pub unsafe fn igTabBarQueueFocus(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabIt
 #[inline]
 pub unsafe fn igTabBarQueueReorder(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem, offset: i32) {
     static PROC: Proc = Proc::new(c"igTabBarQueueReorder");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab, offset) }
 }
 
 /// `igTabBarQueueReorderFromMousePos`
 #[inline]
-pub unsafe fn igTabBarQueueReorderFromMousePos(
-    tab_bar: *mut ImGuiTabBar,
-    tab: *mut ImGuiTabItem,
-    mouse_pos: ImVec2,
-) {
+pub unsafe fn igTabBarQueueReorderFromMousePos(tab_bar: *mut ImGuiTabBar, tab: *mut ImGuiTabItem, mouse_pos: ImVec2) {
     static PROC: Proc = Proc::new(c"igTabBarQueueReorderFromMousePos");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *mut ImGuiTabItem, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab, mouse_pos) }
 }
 
@@ -16315,22 +12962,15 @@ pub unsafe fn igTabBarQueueReorderFromMousePos(
 #[inline]
 pub unsafe fn igTabBarRemoveTab(tab_bar: *mut ImGuiTabBar, tab_id: ImGuiID) {
     static PROC: Proc = Proc::new(c"igTabBarRemoveTab");
-    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, tab_id) }
 }
 
 /// `igTabItemBackground`
 #[inline]
-pub unsafe fn igTabItemBackground(
-    draw_list: *mut ImDrawList,
-    bb: ImRect,
-    flags: ImGuiTabItemFlags,
-    col: ImU32,
-) {
+pub unsafe fn igTabItemBackground(draw_list: *mut ImDrawList, bb: ImRect, flags: ImGuiTabItemFlags, col: ImU32) {
     static PROC: Proc = Proc::new(c"igTabItemBackground");
-    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImGuiTabItemFlags, ImU32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImGuiTabItemFlags, ImU32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(draw_list, bb, flags, col) }
 }
 
@@ -16338,8 +12978,7 @@ pub unsafe fn igTabItemBackground(
 #[inline]
 pub unsafe fn igTabItemButton(label: *const c_char, flags: ImGuiTabItemFlags) -> bool {
     static PROC: Proc = Proc::new(c"igTabItemButton");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiTabItemFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTabItemFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags) }
 }
 
@@ -16347,8 +12986,7 @@ pub unsafe fn igTabItemButton(label: *const c_char, flags: ImGuiTabItemFlags) ->
 #[inline]
 pub unsafe fn igTabItemCalcSize_Str(a0: *mut ImVec2, a1: *const c_char, a2: bool) {
     static PROC: Proc = Proc::new(c"igTabItemCalcSize_Str");
-    let func: unsafe extern "C" fn(*mut ImVec2, *const c_char, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *const c_char, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -16356,58 +12994,23 @@ pub unsafe fn igTabItemCalcSize_Str(a0: *mut ImVec2, a1: *const c_char, a2: bool
 #[inline]
 pub unsafe fn igTabItemCalcSize_WindowPtr(a0: *mut ImVec2, a1: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igTabItemCalcSize_WindowPtr");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
 /// `igTabItemEx`
 #[inline]
-pub unsafe fn igTabItemEx(
-    tab_bar: *mut ImGuiTabBar,
-    label: *const c_char,
-    p_open: *mut bool,
-    flags: ImGuiTabItemFlags,
-    docked_window: *mut ImGuiWindow,
-) -> bool {
+pub unsafe fn igTabItemEx(tab_bar: *mut ImGuiTabBar, label: *const c_char, p_open: *mut bool, flags: ImGuiTabItemFlags, docked_window: *mut ImGuiWindow) -> bool {
     static PROC: Proc = Proc::new(c"igTabItemEx");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiTabBar,
-        *const c_char,
-        *mut bool,
-        ImGuiTabItemFlags,
-        *mut ImGuiWindow,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTabBar, *const c_char, *mut bool, ImGuiTabItemFlags, *mut ImGuiWindow) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(tab_bar, label, p_open, flags, docked_window) }
 }
 
 /// `igTabItemLabelAndCloseButton`
 #[inline]
-pub unsafe fn igTabItemLabelAndCloseButton(
-    a0: *mut ImDrawList,
-    a1: ImRect,
-    a2: ImGuiTabItemFlags,
-    a3: ImVec2,
-    a4: *const c_char,
-    a5: ImGuiID,
-    a6: ImGuiID,
-    a7: bool,
-    a8: *mut bool,
-    a9: *mut bool,
-) {
+pub unsafe fn igTabItemLabelAndCloseButton(a0: *mut ImDrawList, a1: ImRect, a2: ImGuiTabItemFlags, a3: ImVec2, a4: *const c_char, a5: ImGuiID, a6: ImGuiID, a7: bool, a8: *mut bool, a9: *mut bool) {
     static PROC: Proc = Proc::new(c"igTabItemLabelAndCloseButton");
-    let func: unsafe extern "C" fn(
-        *mut ImDrawList,
-        ImRect,
-        ImGuiTabItemFlags,
-        ImVec2,
-        *const c_char,
-        ImGuiID,
-        ImGuiID,
-        bool,
-        *mut bool,
-        *mut bool,
-    ) = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImDrawList, ImRect, ImGuiTabItemFlags, ImVec2, *const c_char, ImGuiID, ImGuiID, bool, *mut bool, *mut bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) }
 }
 
@@ -16421,16 +13024,9 @@ pub unsafe fn igTableAngledHeadersRow() {
 
 /// `igTableAngledHeadersRowEx`
 #[inline]
-pub unsafe fn igTableAngledHeadersRowEx(
-    row_id: ImGuiID,
-    angle: f32,
-    max_label_width: f32,
-    data: *const ImGuiTableHeaderData,
-    data_count: i32,
-) {
+pub unsafe fn igTableAngledHeadersRowEx(row_id: ImGuiID, angle: f32, max_label_width: f32, data: *const ImGuiTableHeaderData, data_count: i32) {
     static PROC: Proc = Proc::new(c"igTableAngledHeadersRowEx");
-    let func: unsafe extern "C" fn(ImGuiID, f32, f32, *const ImGuiTableHeaderData, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, f32, f32, *const ImGuiTableHeaderData, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(row_id, angle, max_label_width, data, data_count) }
 }
 
@@ -16446,8 +13042,7 @@ pub unsafe fn igTableBeginApplyRequests(table: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn igTableBeginCell(table: *mut ImGuiTable, column_n: i32) {
     static PROC: Proc = Proc::new(c"igTableBeginCell");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column_n) }
 }
 
@@ -16455,8 +13050,7 @@ pub unsafe fn igTableBeginCell(table: *mut ImGuiTable, column_n: i32) {
 #[inline]
 pub unsafe fn igTableBeginContextMenuPopup(table: *mut ImGuiTable) -> bool {
     static PROC: Proc = Proc::new(c"igTableBeginContextMenuPopup");
-    let func: unsafe extern "C" fn(*mut ImGuiTable) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table) }
 }
 
@@ -16464,8 +13058,7 @@ pub unsafe fn igTableBeginContextMenuPopup(table: *mut ImGuiTable) -> bool {
 #[inline]
 pub unsafe fn igTableBeginInitMemory(table: *mut ImGuiTable, columns_count: i32) {
     static PROC: Proc = Proc::new(c"igTableBeginInitMemory");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, columns_count) }
 }
 
@@ -16487,13 +13080,9 @@ pub unsafe fn igTableDrawBorders(table: *mut ImGuiTable) {
 
 /// `igTableDrawDefaultContextMenu`
 #[inline]
-pub unsafe fn igTableDrawDefaultContextMenu(
-    table: *mut ImGuiTable,
-    flags_for_section_to_display: ImGuiTableFlags,
-) {
+pub unsafe fn igTableDrawDefaultContextMenu(table: *mut ImGuiTable, flags_for_section_to_display: ImGuiTableFlags) {
     static PROC: Proc = Proc::new(c"igTableDrawDefaultContextMenu");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, ImGuiTableFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, ImGuiTableFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, flags_for_section_to_display) }
 }
 
@@ -16517,8 +13106,7 @@ pub unsafe fn igTableEndRow(table: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn igTableFindByID(id: ImGuiID) -> *mut ImGuiTable {
     static PROC: Proc = Proc::new(c"igTableFindByID");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiTable =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiTable = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
@@ -16526,8 +13114,7 @@ pub unsafe fn igTableFindByID(id: ImGuiID) -> *mut ImGuiTable {
 #[inline]
 pub unsafe fn igTableFixColumnSortDirection(table: *mut ImGuiTable, column: *mut ImGuiTableColumn) {
     static PROC: Proc = Proc::new(c"igTableFixColumnSortDirection");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, *mut ImGuiTableColumn) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, *mut ImGuiTableColumn) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column) }
 }
 
@@ -16551,8 +13138,7 @@ pub unsafe fn igTableGcCompactTransientBuffers_TablePtr(table: *mut ImGuiTable) 
 #[inline]
 pub unsafe fn igTableGcCompactTransientBuffers_TableTempDataPtr(table: *mut ImGuiTableTempData) {
     static PROC: Proc = Proc::new(c"igTableGcCompactTransientBuffers_TableTempDataPtr");
-    let func: unsafe extern "C" fn(*mut ImGuiTableTempData) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableTempData) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table) }
 }
 
@@ -16560,8 +13146,7 @@ pub unsafe fn igTableGcCompactTransientBuffers_TableTempDataPtr(table: *mut ImGu
 #[inline]
 pub unsafe fn igTableGetBoundSettings(table: *mut ImGuiTable) -> *mut ImGuiTableSettings {
     static PROC: Proc = Proc::new(c"igTableGetBoundSettings");
-    let func: unsafe extern "C" fn(*mut ImGuiTable) -> *mut ImGuiTableSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable) -> *mut ImGuiTableSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table) }
 }
 
@@ -16569,8 +13154,7 @@ pub unsafe fn igTableGetBoundSettings(table: *mut ImGuiTable) -> *mut ImGuiTable
 #[inline]
 pub unsafe fn igTableGetCellBgRect(a0: *mut ImRect, a1: *const ImGuiTable, a2: i32) {
     static PROC: Proc = Proc::new(c"igTableGetCellBgRect");
-    let func: unsafe extern "C" fn(*mut ImRect, *const ImGuiTable, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *const ImGuiTable, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -16586,8 +13170,7 @@ pub unsafe fn igTableGetColumnCount() -> i32 {
 #[inline]
 pub unsafe fn igTableGetColumnFlags(column_n: i32) -> ImGuiTableColumnFlags {
     static PROC: Proc = Proc::new(c"igTableGetColumnFlags");
-    let func: unsafe extern "C" fn(i32) -> ImGuiTableColumnFlags =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32) -> ImGuiTableColumnFlags = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(column_n) }
 }
 
@@ -16603,56 +13186,39 @@ pub unsafe fn igTableGetColumnIndex() -> i32 {
 #[inline]
 pub unsafe fn igTableGetColumnName_Int(column_n: i32) -> *const c_char {
     static PROC: Proc = Proc::new(c"igTableGetColumnName_Int");
-    let func: unsafe extern "C" fn(i32) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(column_n) }
 }
 
 /// `igTableGetColumnName_TablePtr`
 #[inline]
-pub unsafe fn igTableGetColumnName_TablePtr(
-    table: *const ImGuiTable,
-    column_n: i32,
-) -> *const c_char {
+pub unsafe fn igTableGetColumnName_TablePtr(table: *const ImGuiTable, column_n: i32) -> *const c_char {
     static PROC: Proc = Proc::new(c"igTableGetColumnName_TablePtr");
-    let func: unsafe extern "C" fn(*const ImGuiTable, i32) -> *const c_char =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiTable, i32) -> *const c_char = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column_n) }
 }
 
 /// `igTableGetColumnNextSortDirection`
 #[inline]
-pub unsafe fn igTableGetColumnNextSortDirection(
-    column: *mut ImGuiTableColumn,
-) -> ImGuiSortDirection {
+pub unsafe fn igTableGetColumnNextSortDirection(column: *mut ImGuiTableColumn) -> ImGuiSortDirection {
     static PROC: Proc = Proc::new(c"igTableGetColumnNextSortDirection");
-    let func: unsafe extern "C" fn(*mut ImGuiTableColumn) -> ImGuiSortDirection =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTableColumn) -> ImGuiSortDirection = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(column) }
 }
 
 /// `igTableGetColumnResizeID`
 #[inline]
-pub unsafe fn igTableGetColumnResizeID(
-    table: *mut ImGuiTable,
-    column_n: i32,
-    instance_no: i32,
-) -> ImGuiID {
+pub unsafe fn igTableGetColumnResizeID(table: *mut ImGuiTable, column_n: i32, instance_no: i32) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igTableGetColumnResizeID");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32, i32) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32, i32) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column_n, instance_no) }
 }
 
 /// `igTableGetColumnWidthAuto`
 #[inline]
-pub unsafe fn igTableGetColumnWidthAuto(
-    table: *mut ImGuiTable,
-    column: *mut ImGuiTableColumn,
-) -> f32 {
+pub unsafe fn igTableGetColumnWidthAuto(table: *mut ImGuiTable, column: *mut ImGuiTableColumn) -> f32 {
     static PROC: Proc = Proc::new(c"igTableGetColumnWidthAuto");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, *mut ImGuiTableColumn) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, *mut ImGuiTableColumn) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column) }
 }
 
@@ -16690,13 +13256,9 @@ pub unsafe fn igTableGetHoveredRow() -> i32 {
 
 /// `igTableGetInstanceData`
 #[inline]
-pub unsafe fn igTableGetInstanceData(
-    table: *mut ImGuiTable,
-    instance_no: i32,
-) -> *mut ImGuiTableInstanceData {
+pub unsafe fn igTableGetInstanceData(table: *mut ImGuiTable, instance_no: i32) -> *mut ImGuiTableInstanceData {
     static PROC: Proc = Proc::new(c"igTableGetInstanceData");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) -> *mut ImGuiTableInstanceData =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) -> *mut ImGuiTableInstanceData = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, instance_no) }
 }
 
@@ -16704,8 +13266,7 @@ pub unsafe fn igTableGetInstanceData(
 #[inline]
 pub unsafe fn igTableGetInstanceID(table: *mut ImGuiTable, instance_no: i32) -> ImGuiID {
     static PROC: Proc = Proc::new(c"igTableGetInstanceID");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) -> ImGuiID =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) -> ImGuiID = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, instance_no) }
 }
 
@@ -16713,8 +13274,7 @@ pub unsafe fn igTableGetInstanceID(table: *mut ImGuiTable, instance_no: i32) -> 
 #[inline]
 pub unsafe fn igTableGetMaxColumnWidth(table: *const ImGuiTable, column_n: i32) -> f32 {
     static PROC: Proc = Proc::new(c"igTableGetMaxColumnWidth");
-    let func: unsafe extern "C" fn(*const ImGuiTable, i32) -> f32 =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const ImGuiTable, i32) -> f32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column_n) }
 }
 
@@ -16730,8 +13290,7 @@ pub unsafe fn igTableGetRowIndex() -> i32 {
 #[inline]
 pub unsafe fn igTableGetSortSpecs() -> *mut ImGuiTableSortSpecs {
     static PROC: Proc = Proc::new(c"igTableGetSortSpecs");
-    let func: unsafe extern "C" fn() -> *mut ImGuiTableSortSpecs =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn() -> *mut ImGuiTableSortSpecs = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func() }
 }
 
@@ -16779,8 +13338,7 @@ pub unsafe fn igTableNextColumn() -> bool {
 #[inline]
 pub unsafe fn igTableNextRow(row_flags: ImGuiTableRowFlags, min_row_height: f32) {
     static PROC: Proc = Proc::new(c"igTableNextRow");
-    let func: unsafe extern "C" fn(ImGuiTableRowFlags, f32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiTableRowFlags, f32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(row_flags, min_row_height) }
 }
 
@@ -16836,8 +13394,7 @@ pub unsafe fn igTableSaveSettings(table: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn igTableSetBgColor(target: ImGuiTableBgTarget, color: ImU32, column_n: i32) {
     static PROC: Proc = Proc::new(c"igTableSetBgColor");
-    let func: unsafe extern "C" fn(ImGuiTableBgTarget, ImU32, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiTableBgTarget, ImU32, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(target, color, column_n) }
 }
 
@@ -16859,14 +13416,9 @@ pub unsafe fn igTableSetColumnIndex(column_n: i32) -> bool {
 
 /// `igTableSetColumnSortDirection`
 #[inline]
-pub unsafe fn igTableSetColumnSortDirection(
-    column_n: i32,
-    sort_direction: ImGuiSortDirection,
-    append_to_sort_specs: bool,
-) {
+pub unsafe fn igTableSetColumnSortDirection(column_n: i32, sort_direction: ImGuiSortDirection, append_to_sort_specs: bool) {
     static PROC: Proc = Proc::new(c"igTableSetColumnSortDirection");
-    let func: unsafe extern "C" fn(i32, ImGuiSortDirection, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(i32, ImGuiSortDirection, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(column_n, sort_direction, append_to_sort_specs) }
 }
 
@@ -16890,8 +13442,7 @@ pub unsafe fn igTableSetColumnWidthAutoAll(table: *mut ImGuiTable) {
 #[inline]
 pub unsafe fn igTableSetColumnWidthAutoSingle(table: *mut ImGuiTable, column_n: i32) {
     static PROC: Proc = Proc::new(c"igTableSetColumnWidthAutoSingle");
-    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTable, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(table, column_n) }
 }
 
@@ -16907,8 +13458,7 @@ pub unsafe fn igTableSettingsAddSettingsHandler() {
 #[inline]
 pub unsafe fn igTableSettingsCreate(id: ImGuiID, columns_count: i32) -> *mut ImGuiTableSettings {
     static PROC: Proc = Proc::new(c"igTableSettingsCreate");
-    let func: unsafe extern "C" fn(ImGuiID, i32) -> *mut ImGuiTableSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, i32) -> *mut ImGuiTableSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, columns_count) }
 }
 
@@ -16916,22 +13466,15 @@ pub unsafe fn igTableSettingsCreate(id: ImGuiID, columns_count: i32) -> *mut ImG
 #[inline]
 pub unsafe fn igTableSettingsFindByID(id: ImGuiID) -> *mut ImGuiTableSettings {
     static PROC: Proc = Proc::new(c"igTableSettingsFindByID");
-    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiTableSettings =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID) -> *mut ImGuiTableSettings = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id) }
 }
 
 /// `igTableSetupColumn`
 #[inline]
-pub unsafe fn igTableSetupColumn(
-    label: *const c_char,
-    flags: ImGuiTableColumnFlags,
-    init_width_or_weight: f32,
-    user_id: ImGuiID,
-) {
+pub unsafe fn igTableSetupColumn(label: *const c_char, flags: ImGuiTableColumnFlags, init_width_or_weight: f32, user_id: ImGuiID) {
     static PROC: Proc = Proc::new(c"igTableSetupColumn");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiTableColumnFlags, f32, ImGuiID) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTableColumnFlags, f32, ImGuiID) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags, init_width_or_weight, user_id) }
 }
 
@@ -17009,49 +13552,17 @@ pub unsafe fn igTempInputIsActive(id: ImGuiID) -> bool {
 
 /// `igTempInputScalar`
 #[inline]
-pub unsafe fn igTempInputScalar(
-    bb: ImRect,
-    id: ImGuiID,
-    label: *const c_char,
-    data_type: ImGuiDataType,
-    p_data: *mut c_void,
-    format: *const c_char,
-    p_clamp_min: *const c_void,
-    p_clamp_max: *const c_void,
-) -> bool {
+pub unsafe fn igTempInputScalar(bb: ImRect, id: ImGuiID, label: *const c_char, data_type: ImGuiDataType, p_data: *mut c_void, format: *const c_char, p_clamp_min: *const c_void, p_clamp_max: *const c_void) -> bool {
     static PROC: Proc = Proc::new(c"igTempInputScalar");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        *const c_char,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_char,
-        *const c_void,
-        *const c_void,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, *const c_char, ImGuiDataType, *mut c_void, *const c_char, *const c_void, *const c_void) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, label, data_type, p_data, format, p_clamp_min, p_clamp_max) }
 }
 
 /// `igTempInputText`
 #[inline]
-pub unsafe fn igTempInputText(
-    bb: ImRect,
-    id: ImGuiID,
-    label: *const c_char,
-    buf: *mut c_char,
-    buf_size: i32,
-    flags: ImGuiInputTextFlags,
-) -> bool {
+pub unsafe fn igTempInputText(bb: ImRect, id: ImGuiID, label: *const c_char, buf: *mut c_char, buf_size: i32, flags: ImGuiInputTextFlags) -> bool {
     static PROC: Proc = Proc::new(c"igTempInputText");
-    let func: unsafe extern "C" fn(
-        ImRect,
-        ImGuiID,
-        *const c_char,
-        *mut c_char,
-        i32,
-        ImGuiInputTextFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImRect, ImGuiID, *const c_char, *mut c_char, i32, ImGuiInputTextFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(bb, id, label, buf, buf_size, flags) }
 }
 
@@ -17059,8 +13570,7 @@ pub unsafe fn igTempInputText(
 #[inline]
 pub unsafe fn igTestKeyOwner(key: ImGuiKey, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igTestKeyOwner");
-    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKey, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key, owner_id) }
 }
 
@@ -17068,8 +13578,7 @@ pub unsafe fn igTestKeyOwner(key: ImGuiKey, owner_id: ImGuiID) -> bool {
 #[inline]
 pub unsafe fn igTestShortcutRouting(key_chord: ImGuiKeyChord, owner_id: ImGuiID) -> bool {
     static PROC: Proc = Proc::new(c"igTestShortcutRouting");
-    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiID) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiKeyChord, ImGuiID) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(key_chord, owner_id) }
 }
 
@@ -17077,8 +13586,7 @@ pub unsafe fn igTestShortcutRouting(key_chord: ImGuiKeyChord, owner_id: ImGuiID)
 #[inline]
 pub unsafe fn igTextColoredV(a0: ImVec4, a1: *const c_char, a2: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igTextColoredV");
-    let func: unsafe extern "C" fn(ImVec4, *const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImVec4, *const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -17086,8 +13594,7 @@ pub unsafe fn igTextColoredV(a0: ImVec4, a1: *const c_char, a2: VaList<'_>) {
 #[inline]
 pub unsafe fn igTextDisabledV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igTextDisabledV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -17095,8 +13602,7 @@ pub unsafe fn igTextDisabledV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igTextEx(text: *const c_char, text_end: *const c_char, flags: ImGuiTextFlags) {
     static PROC: Proc = Proc::new(c"igTextEx");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiTextFlags) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, ImGuiTextFlags) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(text, text_end, flags) }
 }
 
@@ -17104,8 +13610,7 @@ pub unsafe fn igTextEx(text: *const c_char, text_end: *const c_char, flags: ImGu
 #[inline]
 pub unsafe fn igTextUnformatted(text: *const c_char, text_end: *const c_char) {
     static PROC: Proc = Proc::new(c"igTextUnformatted");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(text, text_end) }
 }
 
@@ -17113,8 +13618,7 @@ pub unsafe fn igTextUnformatted(text: *const c_char, text_end: *const c_char) {
 #[inline]
 pub unsafe fn igTextV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igTextV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
@@ -17122,75 +13626,39 @@ pub unsafe fn igTextV(a0: *const c_char, a1: VaList<'_>) {
 #[inline]
 pub unsafe fn igTextWrappedV(a0: *const c_char, a1: VaList<'_>) {
     static PROC: Proc = Proc::new(c"igTextWrappedV");
-    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, VaList<'_>) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1) }
 }
 
 /// `igTranslateWindowsInViewport`
 #[inline]
-pub unsafe fn igTranslateWindowsInViewport(
-    viewport: *mut ImGuiViewportP,
-    old_pos: ImVec2,
-    new_pos: ImVec2,
-) {
+pub unsafe fn igTranslateWindowsInViewport(viewport: *mut ImGuiViewportP, old_pos: ImVec2, new_pos: ImVec2) {
     static PROC: Proc = Proc::new(c"igTranslateWindowsInViewport");
-    let func: unsafe extern "C" fn(*mut ImGuiViewportP, ImVec2, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiViewportP, ImVec2, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(viewport, old_pos, new_pos) }
 }
 
 /// `igTreeNodeBehavior`
 #[inline]
-pub unsafe fn igTreeNodeBehavior(
-    id: ImGuiID,
-    flags: ImGuiTreeNodeFlags,
-    label: *const c_char,
-    label_end: *const c_char,
-) -> bool {
+pub unsafe fn igTreeNodeBehavior(id: ImGuiID, flags: ImGuiTreeNodeFlags, label: *const c_char, label_end: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeBehavior");
-    let func: unsafe extern "C" fn(
-        ImGuiID,
-        ImGuiTreeNodeFlags,
-        *const c_char,
-        *const c_char,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiTreeNodeFlags, *const c_char, *const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, flags, label, label_end) }
 }
 
 /// `igTreeNodeExV_Ptr`
 #[inline]
-pub unsafe fn igTreeNodeExV_Ptr(
-    a0: *const c_void,
-    a1: ImGuiTreeNodeFlags,
-    a2: *const c_char,
-    a3: VaList<'_>,
-) -> bool {
+pub unsafe fn igTreeNodeExV_Ptr(a0: *const c_void, a1: ImGuiTreeNodeFlags, a2: *const c_char, a3: VaList<'_>) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeExV_Ptr");
-    let func: unsafe extern "C" fn(
-        *const c_void,
-        ImGuiTreeNodeFlags,
-        *const c_char,
-        VaList<'_>,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_void, ImGuiTreeNodeFlags, *const c_char, VaList<'_>) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
 /// `igTreeNodeExV_Str`
 #[inline]
-pub unsafe fn igTreeNodeExV_Str(
-    a0: *const c_char,
-    a1: ImGuiTreeNodeFlags,
-    a2: *const c_char,
-    a3: VaList<'_>,
-) -> bool {
+pub unsafe fn igTreeNodeExV_Str(a0: *const c_char, a1: ImGuiTreeNodeFlags, a2: *const c_char, a3: VaList<'_>) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeExV_Str");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImGuiTreeNodeFlags,
-        *const c_char,
-        VaList<'_>,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTreeNodeFlags, *const c_char, VaList<'_>) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3) }
 }
 
@@ -17198,8 +13666,7 @@ pub unsafe fn igTreeNodeExV_Str(
 #[inline]
 pub unsafe fn igTreeNodeEx_Str(label: *const c_char, flags: ImGuiTreeNodeFlags) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeEx_Str");
-    let func: unsafe extern "C" fn(*const c_char, ImGuiTreeNodeFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImGuiTreeNodeFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, flags) }
 }
 
@@ -17215,8 +13682,7 @@ pub unsafe fn igTreeNodeSetOpen(id: ImGuiID, open: bool) {
 #[inline]
 pub unsafe fn igTreeNodeUpdateNextOpen(id: ImGuiID, flags: ImGuiTreeNodeFlags) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeUpdateNextOpen");
-    let func: unsafe extern "C" fn(ImGuiID, ImGuiTreeNodeFlags) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(ImGuiID, ImGuiTreeNodeFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(id, flags) }
 }
 
@@ -17224,8 +13690,7 @@ pub unsafe fn igTreeNodeUpdateNextOpen(id: ImGuiID, flags: ImGuiTreeNodeFlags) -
 #[inline]
 pub unsafe fn igTreeNodeV_Ptr(a0: *const c_void, a1: *const c_char, a2: VaList<'_>) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeV_Ptr");
-    let func: unsafe extern "C" fn(*const c_void, *const c_char, VaList<'_>) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_void, *const c_char, VaList<'_>) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -17233,8 +13698,7 @@ pub unsafe fn igTreeNodeV_Ptr(a0: *const c_void, a1: *const c_char, a2: VaList<'
 #[inline]
 pub unsafe fn igTreeNodeV_Str(a0: *const c_char, a1: *const c_char, a2: VaList<'_>) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNodeV_Str");
-    let func: unsafe extern "C" fn(*const c_char, *const c_char, VaList<'_>) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, *const c_char, VaList<'_>) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -17242,8 +13706,7 @@ pub unsafe fn igTreeNodeV_Str(a0: *const c_char, a1: *const c_char, a2: VaList<'
 #[inline]
 pub unsafe fn igTreeNode_Str(label: *const c_char) -> bool {
     static PROC: Proc = Proc::new(c"igTreeNode_Str");
-    let func: unsafe extern "C" fn(*const c_char) -> bool =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label) }
 }
 
@@ -17281,59 +13744,25 @@ pub unsafe fn igTreePush_Str(str_id: *const c_char) {
 
 /// `igTypingSelectFindBestLeadingMatch`
 #[inline]
-pub unsafe fn igTypingSelectFindBestLeadingMatch(
-    req: *mut ImGuiTypingSelectRequest,
-    items_count: i32,
-    get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-    user_data: *mut c_void,
-) -> i32 {
+pub unsafe fn igTypingSelectFindBestLeadingMatch(req: *mut ImGuiTypingSelectRequest, items_count: i32, get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, user_data: *mut c_void) -> i32 {
     static PROC: Proc = Proc::new(c"igTypingSelectFindBestLeadingMatch");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiTypingSelectRequest,
-        i32,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-        *mut c_void,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectRequest, i32, Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, *mut c_void) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(req, items_count, get_item_name_func, user_data) }
 }
 
 /// `igTypingSelectFindMatch`
 #[inline]
-pub unsafe fn igTypingSelectFindMatch(
-    req: *mut ImGuiTypingSelectRequest,
-    items_count: i32,
-    get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-    user_data: *mut c_void,
-    nav_item_idx: i32,
-) -> i32 {
+pub unsafe fn igTypingSelectFindMatch(req: *mut ImGuiTypingSelectRequest, items_count: i32, get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, user_data: *mut c_void, nav_item_idx: i32) -> i32 {
     static PROC: Proc = Proc::new(c"igTypingSelectFindMatch");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiTypingSelectRequest,
-        i32,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-        *mut c_void,
-        i32,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectRequest, i32, Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, *mut c_void, i32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(req, items_count, get_item_name_func, user_data, nav_item_idx) }
 }
 
 /// `igTypingSelectFindNextSingleCharMatch`
 #[inline]
-pub unsafe fn igTypingSelectFindNextSingleCharMatch(
-    req: *mut ImGuiTypingSelectRequest,
-    items_count: i32,
-    get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-    user_data: *mut c_void,
-    nav_item_idx: i32,
-) -> i32 {
+pub unsafe fn igTypingSelectFindNextSingleCharMatch(req: *mut ImGuiTypingSelectRequest, items_count: i32, get_item_name_func: Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, user_data: *mut c_void, nav_item_idx: i32) -> i32 {
     static PROC: Proc = Proc::new(c"igTypingSelectFindNextSingleCharMatch");
-    let func: unsafe extern "C" fn(
-        *mut ImGuiTypingSelectRequest,
-        i32,
-        Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>,
-        *mut c_void,
-        i32,
-    ) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiTypingSelectRequest, i32, Option<unsafe extern "C" fn(*mut c_void, i32) -> *const c_char>, *mut c_void, i32) -> i32 = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(req, items_count, get_item_name_func, user_data, nav_item_idx) }
 }
 
@@ -17387,14 +13816,9 @@ pub unsafe fn igUpdatePlatformWindows() {
 
 /// `igUpdateWindowParentAndRootLinks`
 #[inline]
-pub unsafe fn igUpdateWindowParentAndRootLinks(
-    window: *mut ImGuiWindow,
-    flags: ImGuiWindowFlags,
-    parent_window: *mut ImGuiWindow,
-) {
+pub unsafe fn igUpdateWindowParentAndRootLinks(window: *mut ImGuiWindow, flags: ImGuiWindowFlags, parent_window: *mut ImGuiWindow) {
     static PROC: Proc = Proc::new(c"igUpdateWindowParentAndRootLinks");
-    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiWindowFlags, *mut ImGuiWindow) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImGuiWindow, ImGuiWindowFlags, *mut ImGuiWindow) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(window, flags, parent_window) }
 }
 
@@ -17408,75 +13832,25 @@ pub unsafe fn igUpdateWindowSkipRefresh(window: *mut ImGuiWindow) {
 
 /// `igVSliderFloat`
 #[inline]
-pub unsafe fn igVSliderFloat(
-    label: *const c_char,
-    size: ImVec2,
-    v: *mut f32,
-    v_min: f32,
-    v_max: f32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igVSliderFloat(label: *const c_char, size: ImVec2, v: *mut f32, v_min: f32, v_max: f32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igVSliderFloat");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImVec2,
-        *mut f32,
-        f32,
-        f32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, *mut f32, f32, f32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, size, v, v_min, v_max, format, flags) }
 }
 
 /// `igVSliderInt`
 #[inline]
-pub unsafe fn igVSliderInt(
-    label: *const c_char,
-    size: ImVec2,
-    v: *mut i32,
-    v_min: i32,
-    v_max: i32,
-    format: *const c_char,
-    flags: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igVSliderInt(label: *const c_char, size: ImVec2, v: *mut i32, v_min: i32, v_max: i32, format: *const c_char, flags: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igVSliderInt");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImVec2,
-        *mut i32,
-        i32,
-        i32,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, *mut i32, i32, i32, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(label, size, v, v_min, v_max, format, flags) }
 }
 
 /// `igVSliderScalar`
 #[inline]
-pub unsafe fn igVSliderScalar(
-    a0: *const c_char,
-    a1: ImVec2,
-    a2: ImGuiDataType,
-    a3: *mut c_void,
-    a4: *const c_void,
-    a5: *const c_void,
-    a6: *const c_char,
-    a7: ImGuiSliderFlags,
-) -> bool {
+pub unsafe fn igVSliderScalar(a0: *const c_char, a1: ImVec2, a2: ImGuiDataType, a3: *mut c_void, a4: *const c_void, a5: *const c_void, a6: *const c_char, a7: ImGuiSliderFlags) -> bool {
     static PROC: Proc = Proc::new(c"igVSliderScalar");
-    let func: unsafe extern "C" fn(
-        *const c_char,
-        ImVec2,
-        ImGuiDataType,
-        *mut c_void,
-        *const c_void,
-        *const c_void,
-        *const c_char,
-        ImGuiSliderFlags,
-    ) -> bool = unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, ImVec2, ImGuiDataType, *mut c_void, *const c_void, *const c_void, *const c_char, ImGuiSliderFlags) -> bool = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2, a3, a4, a5, a6, a7) }
 }
 
@@ -17484,8 +13858,7 @@ pub unsafe fn igVSliderScalar(
 #[inline]
 pub unsafe fn igValue_Bool(prefix: *const c_char, b: bool) {
     static PROC: Proc = Proc::new(c"igValue_Bool");
-    let func: unsafe extern "C" fn(*const c_char, bool) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, bool) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(prefix, b) }
 }
 
@@ -17493,8 +13866,7 @@ pub unsafe fn igValue_Bool(prefix: *const c_char, b: bool) {
 #[inline]
 pub unsafe fn igValue_Float(prefix: *const c_char, v: f32, float_format: *const c_char) {
     static PROC: Proc = Proc::new(c"igValue_Float");
-    let func: unsafe extern "C" fn(*const c_char, f32, *const c_char) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, f32, *const c_char) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(prefix, v, float_format) }
 }
 
@@ -17502,8 +13874,7 @@ pub unsafe fn igValue_Float(prefix: *const c_char, v: f32, float_format: *const 
 #[inline]
 pub unsafe fn igValue_Int(prefix: *const c_char, v: i32) {
     static PROC: Proc = Proc::new(c"igValue_Int");
-    let func: unsafe extern "C" fn(*const c_char, i32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, i32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(prefix, v) }
 }
 
@@ -17511,8 +13882,7 @@ pub unsafe fn igValue_Int(prefix: *const c_char, v: i32) {
 #[inline]
 pub unsafe fn igValue_Uint(prefix: *const c_char, v: u32) {
     static PROC: Proc = Proc::new(c"igValue_Uint");
-    let func: unsafe extern "C" fn(*const c_char, u32) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*const c_char, u32) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(prefix, v) }
 }
 
@@ -17520,8 +13890,7 @@ pub unsafe fn igValue_Uint(prefix: *const c_char, v: u32) {
 #[inline]
 pub unsafe fn igWindowPosRelToAbs(a0: *mut ImVec2, a1: *mut ImGuiWindow, a2: ImVec2) {
     static PROC: Proc = Proc::new(c"igWindowPosRelToAbs");
-    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow, ImVec2) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImVec2, *mut ImGuiWindow, ImVec2) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -17529,8 +13898,7 @@ pub unsafe fn igWindowPosRelToAbs(a0: *mut ImVec2, a1: *mut ImGuiWindow, a2: ImV
 #[inline]
 pub unsafe fn igWindowRectAbsToRel(a0: *mut ImRect, a1: *mut ImGuiWindow, a2: ImRect) {
     static PROC: Proc = Proc::new(c"igWindowRectAbsToRel");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
 
@@ -17538,10 +13906,10 @@ pub unsafe fn igWindowRectAbsToRel(a0: *mut ImRect, a1: *mut ImGuiWindow, a2: Im
 #[inline]
 pub unsafe fn igWindowRectRelToAbs(a0: *mut ImRect, a1: *mut ImGuiWindow, a2: ImRect) {
     static PROC: Proc = Proc::new(c"igWindowRectRelToAbs");
-    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImRect) =
-        unsafe { core::mem::transmute(PROC.get()) };
+    let func: unsafe extern "C" fn(*mut ImRect, *mut ImGuiWindow, ImRect) = unsafe { core::mem::transmute(PROC.get()) };
     unsafe { func(a0, a1, a2) }
 }
+
 
 // ---- skipped
 // typedef ImBitArray_ImGuiKey_NamedKey_COUNT__lessImGuiKey_NamedKey_BEGIN ImBitArrayForNamedKeys
