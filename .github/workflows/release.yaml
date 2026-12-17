@@ -36,3 +36,30 @@ jobs:
           name: ${{ env.MOD_NAME }}${{ matrix.suffix }}
           path: |
             ./build/
+
+  # One job for all variants, because they go into the same release.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Zip the artifacts
+        run: |
+          gh run download "$GITHUB_RUN_ID" --dir mods
+          for mod in mods/*/; do
+            name=$(basename "$mod")
+            (cd "$mod" && zip -r "$GITHUB_WORKSPACE/$name-$TAG.zip" SKSE)
+          done
+
+      - name: Publish the release
+        run: |
+          args=(--verify-tag --title "$TAG" --generate-notes)
+          # 0.1.1-beta.1
+          if [[ "$TAG" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$TAG" ./*.zip "${args[@]}"
